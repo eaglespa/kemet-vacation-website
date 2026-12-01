@@ -28,7 +28,7 @@ const reviews = [
     id: 3,
     name: "Emma Richardson",
     country: "🇬🇧 United Kingdom",
-    text: "The Nile cruise was like stepping back in time, but with 5-star comfort. Waking up to temple views from my suite window - unforgettable. Tamara the AI concierge made planning effortless.",
+    text: "The Nile cruise was like stepping back in time, but with 5-star comfort. Waking up to temple views from my suite window - unforgettable. Ram the AI concierge made planning effortless.",
     rating: 5,
     trip: "Nile Cruise: Luxor to Aswan",
     platform: "Booking.com",

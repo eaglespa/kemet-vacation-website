@@ -2068,9 +2068,9 @@ export const whatsappNumbers = [
 // AI Concierge Responses
 export const aiResponses = {
   greeting: [
-    "Welcome to the world of KEMET VACATION. I am Tamara, your personal curator for Egyptian luxury. How may I assist you in crafting an unforgettable journey today?",
-    "Greetings! I am Tamara. It would be my distinct pleasure to help you navigate our portfolio of exclusive Egyptian experiences. Where shall we begin?",
-    "A pleasure to meet you. I am Tamara, your dedicated concierge. Are you seeking the serenity of the Red Sea or the timeless grandeur of our ancient monuments?"
+    "Welcome to the world of KEMET VACATION. I am Ram, your personal curator for Egyptian luxury. How may I assist you in crafting an unforgettable journey today?",
+    "Greetings! I am Ram. It would be my distinct pleasure to help you navigate our portfolio of exclusive Egyptian experiences. Where shall we begin?",
+    "A pleasure to meet you. I am Ram, your dedicated concierge. Are you seeking the serenity of the Red Sea or the timeless grandeur of our ancient monuments?"
   ],
   recommendations: [
     "Given your refined tastes, I would highly recommend our Private Yacht Charter. Navigating the crystalline waters of the Red Sea at sunset is an experience of unparalleled grace.",
