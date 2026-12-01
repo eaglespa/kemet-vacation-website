@@ -70,14 +70,14 @@ export default function Hero() {
     <section 
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-[#0a1b38] via-[#07132a] to-[#0c1f42] flex flex-col justify-between"
+      className="relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-[#12335c] via-[#174270] to-[#0e2a4d] flex flex-col justify-between"
       style={{ perspective: 1200 }}
     >
       {/* Dynamic 3D Cursor Spotlight Beacon */}
       <div
         className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
         style={{
-          background: `radial-gradient(750px circle at ${mousePos.x}px ${mousePos.y}px, rgba(245,158,11,0.12), rgba(6,182,212,0.08) 40%, transparent 80%)`,
+          background: `radial-gradient(750px circle at ${mousePos.x}px ${mousePos.y}px, rgba(253,224,71,0.16), rgba(56,189,248,0.12) 40%, transparent 80%)`,
         }}
       />
 
@@ -86,21 +86,21 @@ export default function Hero() {
         className="absolute inset-0 z-0 scale-105"
         style={{ y: yParallax, opacity: opacityParallax }}
       >
-        <div className="absolute inset-0 z-0 overflow-hidden bg-gradient-to-b from-[#0a1b38] via-[#07132a] to-[#0c1f42]" aria-hidden="true">
+        <div className="absolute inset-0 z-0 overflow-hidden bg-gradient-to-b from-[#12335c] via-[#174270] to-[#0e2a4d]" aria-hidden="true">
           {/* Volumetric Glowing Light Shafts & Radiant Aura Orbs */}
-          <div className="absolute top-1/4 -left-20 w-[650px] h-[650px] bg-gradient-to-tr from-cyan-400/30 via-teal-300/15 to-transparent rounded-full blur-[130px] pointer-events-none animate-pulse-glow" />
-          <div className="absolute top-1/3 right-0 w-[750px] h-[750px] bg-gradient-to-bl from-amber-400/25 via-yellow-300/15 to-transparent rounded-full blur-[150px] pointer-events-none animate-float-slow" />
-          <div className="absolute -bottom-20 left-1/3 w-[550px] h-[550px] bg-sky-400/20 rounded-full blur-[130px] pointer-events-none" />
+          <div className="absolute top-1/4 -left-20 w-[650px] h-[650px] bg-gradient-to-tr from-cyan-300/40 via-sky-200/20 to-transparent rounded-full blur-[130px] pointer-events-none animate-pulse-glow" />
+          <div className="absolute -top-10 right-0 w-[800px] h-[800px] bg-gradient-to-bl from-amber-200/35 via-yellow-100/20 to-transparent rounded-full blur-[150px] pointer-events-none animate-float-slow" />
+          <div className="absolute -bottom-20 left-1/3 w-[550px] h-[550px] bg-sky-300/30 rounded-full blur-[130px] pointer-events-none" />
           
           <div className="absolute inset-0 animate-ken-burns">
             <div 
-              className="absolute inset-0 bg-cover bg-center -z-10 transition-opacity duration-1000 bg-[url('/images/hero.webp')] opacity-80 brightness-105"
+              className="absolute inset-0 bg-cover bg-center -z-10 transition-opacity duration-1000 bg-[url('/images/hero.webp')] opacity-95 brightness-115 contrast-105"
             />
           </div>
 
           {/* Luxury Multi-layer Radiant Gradient Overlays */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#07132a]/75 via-[#07132a]/30 to-[#07132a]/50" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#07132a]/80 via-[#07132a]/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0e294b]/55 via-[#133863]/15 to-sky-900/20" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0e294b]/60 via-[#12355e]/20 to-transparent" />
           
           {/* Subtle grid line overlay */}
           <div 
@@ -125,7 +125,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-              className="inline-flex items-center gap-3 px-4 py-2 rounded-full mb-6 border border-amber-400/40 bg-gradient-to-r from-amber-500/20 via-slate-900/60 to-cyan-950/40 backdrop-blur-xl shadow-[0_0_30px_rgba(245,158,11,0.3)] group cursor-pointer hover:border-amber-400/70 transition-all duration-300"
+              className="inline-flex items-center gap-3 px-4 py-2 rounded-full mb-6 border border-amber-300/50 bg-gradient-to-r from-amber-400/25 via-sky-900/45 to-cyan-900/35 backdrop-blur-xl shadow-[0_0_30px_rgba(251,191,36,0.3)] group cursor-pointer hover:border-amber-300/80 transition-all duration-300"
             >
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
@@ -171,7 +171,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-              className="text-base sm:text-lg text-slate-300 max-w-xl mb-8 leading-relaxed font-normal"
+              className="text-base sm:text-lg text-slate-100 max-w-xl mb-8 leading-relaxed font-normal drop-shadow-sm"
             >
               {t('hero.subtitle')}
             </motion.p>
@@ -214,7 +214,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.8 }}
               whileHover={{ y: -4, scale: 1.01 }}
-              className="flex flex-wrap items-center gap-5 sm:gap-7 px-5 sm:px-7 py-4 rounded-3xl w-fit backdrop-blur-2xl bg-slate-900/60 border border-white/25 hover:border-amber-400/50 shadow-[0_20px_50px_rgba(0,0,0,0.4)] relative overflow-hidden group cursor-pointer transition-all duration-500"
+              className="flex flex-wrap items-center gap-5 sm:gap-7 px-5 sm:px-7 py-4 rounded-3xl w-fit backdrop-blur-2xl bg-slate-900/40 border border-white/30 hover:border-amber-300/60 shadow-[0_20px_50px_rgba(14,41,75,0.35)] relative overflow-hidden group cursor-pointer transition-all duration-500"
             >
               {/* Ambient Inner Shimmer */}
               <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent group-hover:animate-sweep pointer-events-none" />
