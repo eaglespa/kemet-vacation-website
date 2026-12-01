@@ -1,7 +1,9 @@
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { Link } from 'react-router';
 import { useApp } from '@/context/AppContext';
-import { ChevronRight, MapPin, Waves, Sun, Moon, CloudRain, Cloud, Wind, DollarSign, Euro, Sparkles, Compass, Star } from 'lucide-react';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { trips } from '@/data/trips';
+import { ChevronLeft, ChevronRight, MapPin, Waves, Sun, Moon, CloudRain, Cloud, Wind, DollarSign, Euro, Sparkles, Compass, Star } from 'lucide-react';
+import { motion, useScroll, useTransform, AnimatePresence, useReducedMotion } from 'framer-motion';
 
 export default function Hero() {
   const { t, weather, formatPrice } = useApp();
@@ -37,7 +39,49 @@ export default function Hero() {
       .catch((err) => console.error('Failed to fetch EGP rate', err));
   }, []);
 
+  const shouldReduceMotion = useReducedMotion();
   const [sloganIndex, setSloganIndex] = useState(0);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [slideDirection, setSlideDirection] = useState(1);
+  const [isSliderPaused, setIsSliderPaused] = useState(false);
+
+  const tripPairs = useMemo(() => {
+    const pairs: typeof trips[] = [];
+    for (let i = 0; i < trips.length; i += 2) {
+      const pair = trips.slice(i, i + 2);
+      if (pair.length === 1 && trips.length > 1) {
+        pair.push(trips[0]);
+      }
+      pairs.push(pair);
+    }
+    return pairs;
+  }, []);
+
+  const nextSlide = useCallback(() => {
+    setSlideDirection(1);
+    setSlideIndex((prev) => (prev + 1) % tripPairs.length);
+  }, [tripPairs.length]);
+
+  const prevSlide = useCallback(() => {
+    setSlideDirection(-1);
+    setSlideIndex((prev) => (prev - 1 + tripPairs.length) % tripPairs.length);
+  }, [tripPairs.length]);
+
+  useEffect(() => {
+    if (!isVisible || isSliderPaused || shouldReduceMotion || tripPairs.length <= 1) return;
+    const timer = setInterval(nextSlide, 2000);
+    return () => clearInterval(timer);
+  }, [isVisible, isSliderPaused, shouldReduceMotion, tripPairs.length, nextSlide]);
+
+  // Preload next slide images for smooth transitions
+  useEffect(() => {
+    if (tripPairs.length <= 1) return;
+    const nextPair = tripPairs[(slideIndex + 1) % tripPairs.length];
+    nextPair.forEach((trip) => {
+      const img = new Image();
+      img.src = trip.image;
+    });
+  }, [slideIndex, tripPairs]);
 
   const slogans = useMemo(() => [
     t('hero.title'),
@@ -274,114 +318,147 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* Right Column: 2 Luxury 3D Video Experience Cards with Tilt */}
-          <motion.div 
+          {/* Right Column: 2-by-2 Sliding Trip Showcase (All Trips) */}
+          <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
+            onMouseEnter={() => setIsSliderPaused(true)}
+            onMouseLeave={() => setIsSliderPaused(false)}
+            onFocus={() => setIsSliderPaused(true)}
+            onBlur={() => setIsSliderPaused(false)}
             style={{
-              transform: `rotateY(${mousePos.normX * -6}deg) rotateX(${mousePos.normY * 6}deg)`,
+              transform: shouldReduceMotion
+                ? undefined
+                : `rotateY(${mousePos.normX * -5}deg) rotateX(${mousePos.normY * 5}deg)`,
               transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
             }}
-            className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5"
+            className="lg:col-span-5 flex flex-col gap-3"
           >
-            {/* Card 1: Red Sea & Yacht Video Card */}
-            <motion.div
-              whileHover={{ scale: 1.05, y: -8 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={scrollToTrips}
-              className="group relative rounded-3xl overflow-hidden aspect-[4/5] p-5 flex flex-col justify-between border border-cyan-400/40 hover:border-cyan-300 shadow-[0_20px_50px_rgba(6,182,212,0.25)] hover:shadow-[0_25px_70px_rgba(6,182,212,0.5)] cursor-pointer transition-all duration-500 bg-slate-900/40"
-            >
-              {/* Autoplaying Seamless Loop Video */}
-              <video
-                ref={(el) => {
-                  if (el) {
-                    el.muted = true;
-                    el.play().catch(() => {});
+            <div className="relative overflow-hidden">
+              <AnimatePresence mode="wait" custom={slideDirection}>
+                <motion.div
+                  key={slideIndex}
+                  custom={slideDirection}
+                  initial={
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: slideDirection > 0 ? 56 : -56 }
                   }
-                }}
-                src="/videos/1.mp4"
-                poster="/images/beach-resort.jpg"
-                preload="auto"
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 brightness-110"
-              />
-              
-              {/* Rich Gradient Vignette */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0e294b]/75 via-transparent to-transparent transition-all duration-500" />
-              
-              {/* Top Live Badge */}
-              <div className="relative z-10 flex justify-between items-start">
-                <span className="px-3 py-1 rounded-full text-[10px] uppercase font-black tracking-widest text-cyan-200 bg-cyan-950/80 backdrop-blur-md border border-cyan-400/50 shadow-lg flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
-                  Red Sea Live
-                </span>
-              </div>
-
-              {/* Bottom Details */}
-              <div className="relative z-10">
-                <span className="text-[10px] uppercase font-bold text-cyan-300 tracking-wider">Luxury Diving &amp; Mega Yachts</span>
-                <h4 className="text-lg font-black text-white mb-1 group-hover:text-cyan-200 transition-colors drop-shadow-md">Hurghada Reefs</h4>
-                <div className="flex items-center justify-between pt-1 border-t border-white/15">
-                  <span className="text-xs text-white/80">{t('trips.price')} <strong className="text-white text-sm font-black">{formatPrice(65)}</strong></span>
-                  <div className="w-7 h-7 rounded-full bg-cyan-500/30 border border-cyan-400/50 flex items-center justify-center group-hover:bg-cyan-400 group-hover:text-black transition-all">
-                    <ChevronRight className="w-4 h-4 text-cyan-200 group-hover:text-black transition-colors" />
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Card 2: Pharaonic Heritage & Pyramids Video Card */}
-            <motion.div
-              whileHover={{ scale: 1.05, y: -8 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={scrollToTrips}
-              className="group relative rounded-3xl overflow-hidden aspect-[4/5] p-5 flex flex-col justify-between border border-amber-400/50 hover:border-amber-300 shadow-[0_20px_50px_rgba(245,158,11,0.25)] hover:shadow-[0_25px_70px_rgba(245,158,11,0.5)] cursor-pointer transition-all duration-500 bg-slate-900/40"
-            >
-              {/* Autoplaying Seamless Loop Video */}
-              <video
-                ref={(el) => {
-                  if (el) {
-                    el.muted = true;
-                    el.play().catch(() => {});
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={
+                    shouldReduceMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: slideDirection > 0 ? -56 : 56 }
                   }
-                }}
-                src="/videos/2.mp4"
-                poster="/images/pyramids.jpg"
-                preload="auto"
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 brightness-110"
-              />
-              
-              {/* Rich Gradient Vignette */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0e294b]/75 via-transparent to-transparent transition-all duration-500" />
-              
-              {/* Top Live Badge */}
-              <div className="relative z-10 flex justify-between items-start">
-                <span className="px-3 py-1 rounded-full text-[10px] uppercase font-black tracking-widest text-amber-200 bg-amber-950/80 backdrop-blur-md border border-amber-400/50 shadow-lg flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
-                  VIP Access
-                </span>
-              </div>
+                  transition={{ duration: shouldReduceMotion ? 0.15 : 0.38, ease: [0.22, 1, 0.36, 1] }}
+                  className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5"
+                >
+                  {tripPairs[slideIndex]?.map((trip, cardIdx) => {
+                    const isCyan = cardIdx === 0;
+                    return (
+                      <Link
+                        key={trip.id}
+                        to={`/trip/${trip.id}`}
+                        className={`group relative rounded-3xl overflow-hidden aspect-[4/5] p-5 flex flex-col justify-between border ${
+                          isCyan
+                            ? 'border-cyan-400/45 hover:border-cyan-300 shadow-[0_20px_50px_rgba(6,182,212,0.25)] hover:shadow-[0_25px_70px_rgba(6,182,212,0.5)]'
+                            : 'border-amber-400/50 hover:border-amber-300 shadow-[0_20px_50px_rgba(245,158,11,0.25)] hover:shadow-[0_25px_70px_rgba(245,158,11,0.5)]'
+                        } cursor-pointer transition-all duration-500 bg-slate-900/40`}
+                      >
+                        <img
+                          src={trip.image}
+                          alt={trip.title}
+                          loading="eager"
+                          className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 brightness-105"
+                        />
 
-              {/* Bottom Details */}
-              <div className="relative z-10">
-                <span className="text-[10px] uppercase font-bold text-amber-300 tracking-wider">Private Egyptologist Tours</span>
-                <h4 className="text-lg font-black text-white mb-1 group-hover:text-amber-200 transition-colors drop-shadow-md">Giza &amp; Luxor Temples</h4>
-                <div className="flex items-center justify-between pt-1 border-t border-white/15">
-                  <span className="text-xs text-white/80">{t('trips.price')} <strong className="text-white text-sm font-black">{formatPrice(85)}</strong></span>
-                  <div className="w-7 h-7 rounded-full bg-amber-500/30 border border-amber-400/50 flex items-center justify-center group-hover:bg-amber-400 group-hover:text-black transition-all">
-                    <ChevronRight className="w-4 h-4 text-amber-200 group-hover:text-black transition-colors" />
-                  </div>
-                </div>
+                        {/* Rich Gradient Vignette */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0e294b]/85 via-[#0e294b]/25 to-transparent transition-all duration-500" />
+
+                        {/* Top Location Badge */}
+                        <div className="relative z-10 flex justify-between items-start gap-2">
+                          <span
+                            className={`px-3 py-1 rounded-full text-[10px] uppercase font-black tracking-widest backdrop-blur-md border shadow-lg flex items-center gap-1.5 ${
+                              isCyan
+                                ? 'text-cyan-200 bg-cyan-950/80 border-cyan-400/50'
+                                : 'text-amber-200 bg-amber-950/80 border-amber-400/50'
+                            }`}
+                          >
+                            <span
+                              className={`w-1.5 h-1.5 rounded-full animate-ping ${
+                                isCyan ? 'bg-cyan-400' : 'bg-amber-400'
+                              }`}
+                            />
+                            {trip.location}
+                          </span>
+                        </div>
+
+                        {/* Bottom Details */}
+                        <div className="relative z-10">
+                          <span
+                            className={`text-[10px] uppercase font-bold tracking-wider block mb-0.5 ${
+                              isCyan ? 'text-cyan-300' : 'text-amber-300'
+                            }`}
+                          >
+                            {trip.category} · {trip.duration}
+                          </span>
+                          <h4
+                            className={`text-base sm:text-lg font-black text-white mb-2 leading-snug line-clamp-2 transition-colors drop-shadow-md ${
+                              isCyan ? 'group-hover:text-cyan-200' : 'group-hover:text-amber-200'
+                            }`}
+                          >
+                            {trip.title}
+                          </h4>
+                          <div className="flex items-center justify-between pt-2 border-t border-white/15">
+                            <span className="text-xs text-white/85">
+                              {t('trips.price')}{' '}
+                              <strong className="text-white text-sm font-black">
+                                {formatPrice(trip.price)}
+                              </strong>
+                            </span>
+                            <div
+                              className={`w-7 h-7 rounded-full border flex items-center justify-center transition-all ${
+                                isCyan
+                                  ? 'bg-cyan-500/30 border-cyan-400/50 text-cyan-200 group-hover:bg-cyan-400 group-hover:text-black'
+                                  : 'bg-amber-500/30 border-amber-400/50 text-amber-200 group-hover:bg-amber-400 group-hover:text-black'
+                              }`}
+                            >
+                              <ChevronRight className="w-4 h-4 transition-colors" />
+                            </div>
+                          </div>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Compact Slider Controls */}
+            <div className="flex items-center justify-between px-1">
+              <span className="text-[11px] font-bold tracking-widest uppercase text-white/70">
+                {String(slideIndex + 1).padStart(2, '0')} / {String(tripPairs.length).padStart(2, '0')} · {trips.length} Experiences
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={prevSlide}
+                  aria-label="Previous trips slide"
+                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={nextSlide}
+                  aria-label="Next trips slide"
+                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
               </div>
-            </motion.div>
+            </div>
           </motion.div>
         </div>
       </div>
