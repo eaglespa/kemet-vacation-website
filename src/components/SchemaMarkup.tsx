@@ -17,8 +17,6 @@ export default function SchemaMarkup() {
   const { t } = useTranslation();
   const availableLanguage = supportedLngs.map(l => languageNames[l] || l);
 
-  const orgTotalReviews = trips.reduce((sum, t) => sum + t.reviews, 0);
-
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
@@ -36,18 +34,27 @@ export default function SchemaMarkup() {
       "postalCode": "84511",
       "addressCountry": "EG"
     },
-    "telephone": "+201065206833",
+    "telephone": "+201224278490",
     "email": "hello@kemetvacation.com",
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+201065206833",
-      "contactType": "customer service",
-      "areaServed": ["EG", "US", "GB", "DE", "FR", "RU", "IT", "ES", "CH", "AT", "NL", "BE", "AE", "SA"],
-      "availableLanguage": availableLanguage
-    },
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "telephone": "+201224278490",
+        "contactType": "sales",
+        "areaServed": ["EG", "US", "GB", "DE", "FR", "RU", "IT", "ES", "CH", "AT", "NL", "BE", "AE", "SA"],
+        "availableLanguage": availableLanguage
+      },
+      {
+        "@type": "ContactPoint",
+        "telephone": "+201133619446",
+        "contactType": "customer support",
+        "areaServed": ["EG", "US", "GB", "DE", "FR", "RU", "IT", "ES", "CH", "AT", "NL", "BE", "AE", "SA"],
+        "availableLanguage": availableLanguage
+      }
+    ],
     "priceRange": "$$$$",
     "currenciesAccepted": "USD, EUR, GBP, EGP",
-    "paymentAccepted": "Cash, Credit Card, WhatsApp Pay, Wire Transfer",
+    "paymentAccepted": "Cash, Credit Card, Wire Transfer",
     "openingHours": "Mo-Su 00:00-24:00",
     "geo": {
       "@type": "GeoCoordinates",
@@ -91,13 +98,7 @@ export default function SchemaMarkup() {
       "https://www.facebook.com/vacationinegypt",
       "https://www.youtube.com/@vacationinegypt",
       "https://www.tripadvisor.com/vacationinegypt"
-    ],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": orgTotalReviews,
-      "bestRating": "5"
-    }
+    ]
   };
 
   const websiteSchema = {
@@ -119,7 +120,7 @@ export default function SchemaMarkup() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "name": "KEMET VACATION — Luxury Egyptian Experiences",
-    "description": "40 curated luxury travel experiences across Egypt's most extraordinary destinations",
+    "description": "52 curated luxury travel experiences across Egypt's most extraordinary destinations",
     "itemListElement": trips.map((trip, index) => ({
       "@type": "ListItem",
       "position": index + 1,
@@ -149,12 +150,6 @@ export default function SchemaMarkup() {
             "@type": "Organization",
             "name": "KEMET VACATION"
           }
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": trip.rating,
-          "reviewCount": trip.reviews,
-          "bestRating": 5
         }
       }
     }))

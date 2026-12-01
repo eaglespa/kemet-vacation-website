@@ -45,7 +45,7 @@ export default function Home() {
           className="w-full h-full object-cover brightness-105 contrast-105"
           poster="/images/hero-redsea.jpg"
         >
-          <source src="/videos/vacation.mp4" type="video/mp4" />
+          <source src="/videos/Vacation.mp4" type="video/mp4" />
         </video>
         {/* Subtle luminous ambient gradient */}
         <div className="absolute inset-0 bg-gradient-to-b from-sky-950/20 via-transparent to-slate-950/30" />

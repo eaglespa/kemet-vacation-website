@@ -1,13 +1,17 @@
 # KEMET VACATION
 
-> Luxury tours, private Red Sea yacht charters, Nile cruises, VIP Cairo Pyramids access, and bespoke multi-day expeditions across Egypt. Based in Hurghada, Red Sea Governorate, Egypt.
+> Luxury tours, private Red Sea yacht charters, Nile cruises, VIP Cairo Pyramids access, and bespoke multi-day expeditions across Egypt. Based at Hurghada Marina Boulevard, Hurghada, Red Sea Governorate 84511, Egypt.
 
 ## Official Links & Discovery
-- [Homepage](https://kemetvacation.com/): Main landing page with all curated experiences, live booking, and AI concierge.
+- [Homepage](https://kemetvacation.com/): Main landing page with 52 curated experiences, live booking, and AI concierge.
 - [Private Transfers & Luxury Fleet](https://kemetvacation.com/transportation): Private airport transfers and VIP chauffeur services across Egypt.
-- [Sitemap](https://kemetvacation.com/sitemap.xml): Full XML sitemap of all 62 indexed pages and trips.
-- [Privacy Policy](https://kemetvacation.com/privacy): Privacy and cookie policy.
-- [Terms of Service](https://kemetvacation.com/terms): Booking terms and service conditions.
+- [About Us](https://kemetvacation.com/about): Company overview, licensed guides, and operations in Egypt.
+- [Contact Us](https://kemetvacation.com/contact): Direct reservations, concierge, and Hurghada Marina office details.
+- [Frequently Asked Questions](https://kemetvacation.com/faq): Answers on weather, visas, safety, currency, booking, and meals.
+- [Travel Insights & Guides](https://kemetvacation.com/blog): Expert guides for Hurghada, Cairo, Luxor, Aswan, and the Red Sea (10 editorial articles covering weather, diving, Nile cruises, visas, and packing).
+- [Sitemap](https://kemetvacation.com/sitemap.xml): Full XML sitemap of pages and trips in the sitemap.
+- [Privacy Policy](https://kemetvacation.com/privacy): Privacy, data retention, and cookie policy.
+- [Terms of Service](https://kemetvacation.com/terms): Booking terms, deposits, cancellations, and governing law.
 
 ## Destinations
 - [Hurghada Tours](https://kemetvacation.com/city/hurghada): Red Sea yacht charters, scuba diving, snorkeling at Giftun Island, Dolphin House, and desert safaris.
@@ -20,20 +24,23 @@
 ## Contact & Booking
 - Website: https://kemetvacation.com/
 - Email: hello@kemetvacation.com
-- Phone / WhatsApp: +20 122 427 8490 • +20 113 36 19 446
-- Location: Hurghada, Red Sea Governorate, Egypt
+- Sales & VIP Concierge (Phone / WhatsApp): +20 122 427 8490
+- Reservations & Support (Phone / WhatsApp): +20 113 36 19 446
+- Address: Hurghada Marina Boulevard, Hurghada, Red Sea Governorate 84511, Egypt
+- Hours: Mo-Su 00:00-24:00
 - AI Concierge: 24/7 interactive trip planner ("Tamara") on the website
 
 ## Services & Key Facts
-- 40+ curated luxury travel experiences across Egypt
-- Multi-currency support: USD, EUR, GBP, EGP, RUB, CNY, JPY, AUD, CAD, CHF
-- 32 supported languages: English, Arabic, German, French, Russian, Spanish, Italian, Portuguese, Chinese, Japanese, Korean, Polish, Dutch, Turkish, Swedish, and more
+- 52 curated luxury travel experiences across Egypt (base prices from €30 to €740 EUR per person)
+- Accepted payment currencies: USD, EUR, GBP, EGP (display conversion available in USD, EUR, GBP, EGP, RUB, CNY, JPY, AUD, CAD, CHF)
+- 32 UI languages in the language switcher (primary full-SEO locales: EN, AR, DE, FR, ES, RU)
 - Licensed Egyptologist guides and PADI/CMAS certified diving instructors
 - Private air-conditioned VIP transfers included with most experiences
 
 ## Frequently Asked Questions
-- **What is the best time to visit Hurghada?** Year-round. Best diving: March–November. Best weather: October–April.
-- **Do I need a visa for Egypt?** Most nationalities can obtain a visa on arrival at Hurghada or Cairo airports.
-- **Is Egypt safe for tourists?** Yes. Hurghada, Luxor, Cairo, and major tourist areas are well-secured for international visitors.
-- **What currency should I bring?** USD, EUR, and GBP are widely accepted alongside Egyptian Pounds (EGP).
-- **How fast do you confirm bookings?** All bookings are confirmed via WhatsApp within 2 hours.
+- **What is the best time to visit Hurghada?** Hurghada is beautiful year-round. For diving, March to November offers the best visibility. For cooler weather, October to April is ideal.
+- **Do I need a visa for Egypt?** Most nationalities can obtain a visa on arrival at Hurghada or Cairo airports. We recommend checking current requirements for your specific country.
+- **Is it safe to travel in Egypt?** Yes, Egypt is very safe for tourists, especially in major areas like Hurghada, Luxor, and Cairo. Our private transfers ensure your comfort and security.
+- **What currency should I bring to Egypt?** While the Egyptian Pound (EGP) is the local currency, USD, EUR, and GBP are widely accepted at tourist sites and hotels. We recommend bringing cash for markets and smaller vendors.
+- **How do I book a trip with KEMET VACATION?** You can book directly through our website, via WhatsApp, or by engaging our AI concierge, Tamara. We typically confirm bookings within 2 hours.
+- **Are meals included in the trips?** Meal inclusions vary by trip and are clearly listed in each trip description. Most day trips include lunch, and our Nile Cruise packages are fully all-inclusive.

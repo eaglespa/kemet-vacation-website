@@ -138,7 +138,7 @@ export default function Hero() {
               <span className="w-px h-3.5 bg-white/20 hidden sm:inline" />
               <span className="text-[11px] text-amber-200 font-bold uppercase tracking-wider hidden sm:flex items-center gap-1">
                 <Star className="w-3 h-3 fill-current text-amber-400" />
-                Rated 4.9/5
+                Private VIP · 32 Languages
               </span>
             </motion.div>
    

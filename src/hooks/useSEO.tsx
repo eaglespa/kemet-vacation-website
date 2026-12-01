@@ -55,17 +55,10 @@ export function useSEO(cityName?: string, trip?: Trip) {
         "seller": {
           "@type": "TravelAgency",
           "name": "KEMET VACATION",
-          "telephone": "+201065206833",
+          "telephone": "+201224278490",
           "url": "https://kemetvacation.com",
           "image": "https://kemetvacation.com/logo.jpg"
         }
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": trip.rating || 4.9,
-        "reviewCount": trip.reviews || 150,
-        "bestRating": 5,
-        "worstRating": 1
       },
       "itinerary": {
         "@type": "ItemList",
@@ -100,6 +93,25 @@ export function useSEO(cityName?: string, trip?: Trip) {
           "position": 3,
           "name": trip.title,
           "item": `https://kemetvacation.com/trip/${trip.id}`
+        }
+      ]
+    });
+  } else if (cityName) {
+    jsonLdData.push({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://kemetvacation.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": `${cityName} Experiences`,
+          "item": `https://kemetvacation.com/city/${cityName.toLowerCase().replace(/\s+/g, '-')}`
         }
       ]
     });

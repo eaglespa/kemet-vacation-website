@@ -132,7 +132,7 @@ export default function CityPage() {
             className="w-full h-full object-cover opacity-70"
             poster="/images/hero-redsea.jpg"
           >
-            <source src="/videos/vacation.mp4" type="video/mp4" />
+            <source src="/videos/Vacation.mp4" type="video/mp4" />
           </video>
           {/* Brighter overlay — video stays very prominent */}
           <div className="absolute inset-0 bg-gradient-to-b from-[#04060C]/75 via-[#04060C]/45 to-[#04060C]/80 backdrop-blur-[0.5px]" />

@@ -2000,7 +2000,7 @@ export interface HotOffer {
 export const hotOffers: HotOffer[] = [
   {
     id: "offer-1",
-    title: "Abu Simbel Day Trip by Plane from Cairo",
+    title: "Abu Simbel Private Flight Offer (Save 10%)",
     originalPrice: 415,
     discountedPrice: 375,
     discount: 10,

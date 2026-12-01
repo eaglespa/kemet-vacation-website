@@ -103,10 +103,12 @@ export default function PrivacyPolicy() {
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-ink mb-4">6. Contact Us</h2>
+              <h2 className="text-xl font-bold text-ink mb-4">6. Data Retention, Your Rights &amp; Contact Us</h2>
               <p>
-                If you have any questions about this privacy policy or our privacy practices, please contact 
-                us at: <span className="text-gold">hello@kemetvacation.com</span>
+                We retain booking and inquiry records only as long as needed to fulfill your travel arrangements and
+                comply with applicable Egyptian and international legal obligations. You may request access to,
+                correction of, or deletion of your personal data at any time by contacting our privacy team at:{' '}
+                <a href="mailto:hello@kemetvacation.com" className="text-gold underline">hello@kemetvacation.com</a>.
               </p>
             </section>
           </div>

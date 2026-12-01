@@ -1,0 +1,179 @@
+import Navigation from '@/components/Navigation';
+import Footer from '@/sections/Footer';
+import { blogPosts } from '@/data/trips';
+import { Calendar, ArrowLeft, BookOpen } from 'lucide-react';
+import { Helmet } from 'react-helmet-async';
+import { Link, useParams } from 'react-router';
+
+export function slugifyBlogTitle(title: string) {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+export default function BlogPage() {
+  const { slug } = useParams();
+  const activePost = slug
+    ? blogPosts.find((p) => slugifyBlogTitle(p.title) === slug || String(p.id) === slug)
+    : undefined;
+
+  if (slug && activePost) {
+    const postUrl = `https://kemetvacation.com/blog/${slugifyBlogTitle(activePost.title)}`;
+    const articleSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: activePost.title,
+      description: activePost.excerpt,
+      image: `https://kemetvacation.com${activePost.image}`,
+      datePublished: activePost.date,
+      author: { '@type': 'Organization', name: 'KEMET VACATION' },
+      publisher: {
+        '@type': 'Organization',
+        name: 'KEMET VACATION',
+        logo: { '@type': 'ImageObject', url: 'https://kemetvacation.com/logo.jpg' },
+      },
+      mainEntityOfPage: postUrl,
+    };
+
+    const breadcrumbSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://kemetvacation.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://kemetvacation.com/blog' },
+        { '@type': 'ListItem', position: 3, name: activePost.title, item: postUrl },
+      ],
+    };
+
+    return (
+      <div className="min-h-screen bg-navy text-ink">
+        <Helmet>
+          <title>{activePost.title} | KEMET VACATION</title>
+          <meta name="description" content={activePost.excerpt} />
+          <meta name="robots" content="index, follow" />
+          <link rel="canonical" href={postUrl} />
+          <meta property="og:title" content={`${activePost.title} | KEMET VACATION`} />
+          <meta property="og:description" content={activePost.excerpt} />
+          <meta property="og:type" content="article" />
+          <meta property="og:site_name" content="KEMET VACATION" />
+          <meta property="og:url" content={postUrl} />
+          <meta property="og:image" content={`https://kemetvacation.com${activePost.image}`} />
+          <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
+          <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+        </Helmet>
+
+        <Navigation />
+
+        <main id="main-content" className="pt-32 pb-24 section-padding">
+          <article className="max-w-3xl mx-auto space-y-6">
+            <nav aria-label="Breadcrumb" className="text-sm text-ink/60 flex items-center gap-2">
+              <Link to="/" className="hover:text-gold transition-colors">Home</Link>
+              <span>/</span>
+              <Link to="/blog" className="hover:text-gold transition-colors">Travel Insights</Link>
+              <span>/</span>
+              <span className="text-ink font-medium truncate">{activePost.title}</span>
+            </nav>
+
+            <div className="glass-strong p-8 md:p-10 rounded-3xl border border-ink/10 space-y-6">
+              <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-gold">
+                <span>{activePost.category}</span>
+                <span>•</span>
+                <span className="inline-flex items-center gap-1">
+                  <Calendar className="w-3.5 h-3.5" />
+                  {activePost.date}
+                </span>
+              </div>
+
+              <h1 className="text-3xl md:text-4xl font-bold leading-tight">{activePost.title}</h1>
+
+              <img
+                src={activePost.image}
+                alt={activePost.title}
+                className="w-full h-72 md:h-96 object-cover rounded-2xl"
+              />
+
+              <p className="text-ink/80 text-lg leading-relaxed">{activePost.excerpt}</p>
+
+              <div className="pt-4 border-t border-ink/10 flex flex-wrap items-center justify-between gap-4">
+                <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-gold hover:underline">
+                  <ArrowLeft className="w-4 h-4" />
+                  Back to All Guides
+                </Link>
+                <div className="flex gap-3">
+                  <Link to="/city/hurghada" className="text-sm text-ink/70 hover:text-gold">Hurghada Tours</Link>
+                  <Link to="/city/cairo" className="text-sm text-ink/70 hover:text-gold">Cairo Tours</Link>
+                  <Link to="/city/luxor" className="text-sm text-ink/70 hover:text-gold">Luxor Tours</Link>
+                </div>
+              </div>
+            </div>
+          </article>
+        </main>
+
+        <Footer />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-navy text-ink">
+      <Helmet>
+        <title>Egypt Travel Guides &amp; Insights | KEMET VACATION</title>
+        <meta
+          name="description"
+          content="Read KEMET VACATION travel guides covering Hurghada weather, Egypt visas, Red Sea diving, Cairo itineraries, and Nile cruises."
+        />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://kemetvacation.com/blog" />
+        <meta property="og:title" content="Egypt Travel Guides & Insights | KEMET VACATION" />
+        <meta property="og:description" content="Expert guides for Hurghada, Cairo, Luxor, Aswan, and the Red Sea." />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="KEMET VACATION" />
+        <meta property="og:url" content="https://kemetvacation.com/blog" />
+        <meta property="og:image" content="https://kemetvacation.com/logo.jpg" />
+      </Helmet>
+
+      <Navigation />
+
+      <main id="main-content" className="pt-32 pb-24 section-padding">
+        <div className="max-w-6xl mx-auto space-y-8">
+          <nav aria-label="Breadcrumb" className="text-sm text-ink/60 flex items-center gap-2">
+            <Link to="/" className="hover:text-gold transition-colors">Home</Link>
+            <span>/</span>
+            <span className="text-ink font-medium">Travel Insights</span>
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <BookOpen className="w-7 h-7 text-gold" />
+            <h1 className="text-3xl md:text-5xl font-bold">Travel Insights &amp; Guides</h1>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {blogPosts.map((post) => {
+              const postSlug = slugifyBlogTitle(post.title);
+              return (
+                <Link
+                  key={post.id}
+                  to={`/blog/${postSlug}`}
+                  className="glass-strong rounded-2xl border border-ink/10 overflow-hidden hover:border-gold/50 transition-all flex flex-col"
+                >
+                  <img src={post.image} alt={post.title} loading="lazy" className="w-full h-48 object-cover" />
+                  <div className="p-6 flex-1 flex flex-col justify-between space-y-3">
+                    <div>
+                      <span className="text-xs font-bold uppercase tracking-wider text-gold">{post.category}</span>
+                      <h2 className="text-lg font-bold mt-1">{post.title}</h2>
+                      <p className="text-sm text-ink/70 mt-2 line-clamp-3">{post.excerpt}</p>
+                    </div>
+                    <span className="text-xs text-ink/50">{post.date}</span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}

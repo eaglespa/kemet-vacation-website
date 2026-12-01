@@ -70,6 +70,7 @@ export default function NotFound() {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.5 }}
+            className="space-y-6"
           >
             <Link 
               to="/"
@@ -78,6 +79,13 @@ export default function NotFound() {
               <ArrowLeft className="w-5 h-5" />
               Return to Oasis
             </Link>
+            <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-ink/70">
+              <Link to="/city/hurghada" className="hover:text-gold transition-colors">Hurghada Tours</Link>
+              <Link to="/city/cairo" className="hover:text-gold transition-colors">Cairo Tours</Link>
+              <Link to="/city/luxor" className="hover:text-gold transition-colors">Luxor Tours</Link>
+              <Link to="/transportation" className="hover:text-gold transition-colors">Private Transfers</Link>
+              <Link to="/faq" className="hover:text-gold transition-colors">FAQ</Link>
+            </div>
           </motion.div>
         </div>
       </main>

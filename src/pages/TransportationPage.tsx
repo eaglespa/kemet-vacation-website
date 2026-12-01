@@ -162,7 +162,7 @@ Thank you! I look forward to your confirmation. 🙏`;
     "provider": {
       "@type": "TravelAgency",
       "name": "KEMET VACATION",
-      "telephone": "+201065206833",
+      "telephone": "+201224278490",
       "url": "https://kemetvacation.com",
       "image": "https://kemetvacation.com/logo.jpg"
     },
@@ -218,7 +218,7 @@ Thank you! I look forward to your confirmation. 🙏`;
             className="w-full h-full object-cover"
             poster="/images/hero-redsea.jpg"
           >
-            <source src="/videos/vacation.mp4" type="video/mp4" />
+            <source src="/videos/Vacation.mp4" type="video/mp4" />
           </video>
           <div className="absolute inset-0 bg-black/40" />
         </div>

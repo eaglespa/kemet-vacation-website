@@ -69,10 +69,12 @@ export default function TermsOfService() {
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-ink mb-4">4. Payment and Cancellations</h2>
+              <h2 className="text-xl font-bold text-ink mb-4">4. Payment, Deposits and Cancellations</h2>
               <p>
-                Payment terms and cancellation policies vary by trip and service. Please refer to the specific 
-                terms provided at the time of booking.
+                Confirmed bookings may require a deposit or full payment depending on the selected tour, Nile cruise,
+                or private yacht charter. Standard day-trip cancellations made at least 24 hours before pickup are
+                eligible for rescheduling or refund unless otherwise stated for domestic flights, Nile cruises, or
+                bespoke charters. Specific deposit and cancellation windows are confirmed in writing at booking.
               </p>
             </section>
 

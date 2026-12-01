@@ -217,6 +217,23 @@ export default function Footer() {
                   </motion.button>
                 </motion.li>
               ))}
+              {[
+                { label: 'About Us', to: '/about' },
+                { label: 'Travel Insights (Blog)', to: '/blog' },
+                { label: 'FAQ', to: '/faq' },
+                { label: 'Contact Us', to: '/contact' },
+              ].map((routeLink) => (
+                <li key={routeLink.to}>
+                  <Link
+                    to={routeLink.to}
+                    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                    className="flex items-center gap-2 text-white/40 hover:text-gold transition-colors text-sm group"
+                  >
+                    <ChevronRight className="w-3 h-3 text-gold/50 group-hover:text-gold transition-colors" />
+                    {routeLink.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -298,8 +315,8 @@ export default function Footer() {
                 >
                   <Phone className="w-4 h-4 text-gold" />
                 </motion.div>
-                <a href="tel:+201065206833" className="text-white/40 hover:text-gold text-sm transition-colors">
-                  +20 106 520 6833
+                <a href="tel:+201224278490" className="text-white/40 hover:text-gold text-sm transition-colors">
+                  +20 122 427 8490
                 </a>
               </li>
               <li className="flex items-center gap-3 group">

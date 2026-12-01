@@ -160,7 +160,7 @@ export default function Navigation() {
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-7">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-6">
             <div 
               className="relative"
               onMouseEnter={() => setIsTripsHovered(true)}
@@ -210,6 +210,23 @@ export default function Navigation() {
                 <span>{link.label}</span>
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-teal-400 to-cyan-500 group-hover:w-full transition-all duration-300" />
               </button>
+            ))}
+
+            {[
+              { label: 'Blog', to: '/blog' },
+              { label: 'FAQ', to: '/faq' },
+              { label: 'About', to: '/about' },
+              { label: 'Contact', to: '/contact' },
+            ].map((routeLink) => (
+              <Link
+                key={routeLink.to}
+                to={routeLink.to}
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                className="relative text-xs font-extrabold text-white/80 hover:text-cyan-400 transition-colors tracking-widest uppercase cursor-pointer py-1 group"
+              >
+                <span>{routeLink.label}</span>
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-teal-400 to-cyan-500 group-hover:w-full transition-all duration-300" />
+              </Link>
             ))}
 
             {/* Language Switcher */}
@@ -389,6 +406,23 @@ export default function Navigation() {
                 )}
               </div>
             ))}
+            <div className="pt-2 border-t border-white/10 grid grid-cols-2 gap-2">
+              {[
+                { label: 'About Us', to: '/about' },
+                { label: 'Travel Blog', to: '/blog' },
+                { label: 'FAQ', to: '/faq' },
+                { label: 'Contact Us', to: '/contact' },
+              ].map((routeLink) => (
+                <Link
+                  key={routeLink.to}
+                  to={routeLink.to}
+                  onClick={() => { setIsMobileMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                  className="text-sm font-medium text-white/75 hover:text-gold py-1.5"
+                >
+                  {routeLink.label}
+                </Link>
+              ))}
+            </div>
             {/* Mobile Language Selector */}
             <div className="pt-4 border-t border-white/10 space-y-2">
               <div className="flex items-center justify-between px-1">

@@ -28,15 +28,13 @@ const PrivacyPolicy = lazy(() => import('@/pages/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('@/pages/TermsOfService'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 const TransportationPage = lazy(() => import('@/pages/TransportationPage'));
+const AboutPage = lazy(() => import('@/pages/AboutPage'));
+const ContactPage = lazy(() => import('@/pages/ContactPage'));
+const FAQPage = lazy(() => import('@/pages/FAQPage'));
+const BlogPage = lazy(() => import('@/pages/BlogPage'));
 
 export default function App() {
-  const [phase, setPhase] = useState<'loading' | 'fading' | 'done'>(() => {
-    try {
-      return sessionStorage.getItem('hasSeenIntro') === 'true' ? 'done' : 'loading';
-    } catch {
-      return 'loading';
-    }
-  });
+  const [phase, setPhase] = useState<'loading' | 'fading' | 'done'>('done');
 
   useEffect(() => {
     if (phase === 'done') return;
@@ -96,6 +94,11 @@ export default function App() {
             <Route path="/city/:cityName" element={<CityPage />} />
             <Route path="/trip/:tripId" element={<TripPage />} />
             <Route path="/transportation" element={<TransportationPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/faq" element={<FAQPage />} />
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/:slug" element={<BlogPage />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/terms" element={<TermsOfService />} />
             <Route path="*" element={<NotFound />} />
