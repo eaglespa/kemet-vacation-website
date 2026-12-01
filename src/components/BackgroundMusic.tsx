@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 /**
  * BackgroundMusic
  * ---------------
- * Plays /videos/song.mpeg on loop at low volume as ambient site music.
+ * Plays /videos/song.mp3 on loop at low volume as ambient site music.
  *
  * Browser autoplay policy:
  *  Modern browsers block audio autoplay until the user has interacted
@@ -15,48 +15,55 @@ import { useEffect, useRef, useState } from 'react';
  */
 export default function BackgroundMusic() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const userPausedRef = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [visible, setVisible] = useState(false);
-  const [ready, setReady] = useState(false);
 
   /* ── initialise audio element ── */
   useEffect(() => {
-    const audio = new Audio('/videos/song.mpeg');
+    const audio = new Audio('/videos/song.mp3');
     audio.loop = true;
     audio.volume = 0.25;
     audio.preload = 'auto';
     audioRef.current = audio;
 
-    const onCanPlay = () => setReady(true);
-    audio.addEventListener('canplaythrough', onCanPlay);
+    const onPlay = () => setPlaying(true);
+    const onPause = () => setPlaying(false);
+    audio.addEventListener('play', onPlay);
+    audio.addEventListener('pause', onPause);
 
-    /* Attempt autoplay immediately */
-    const tryPlay = () => {
-      audio
-        .play()
-        .then(() => setPlaying(true))
-        .catch(() => {
-          /* Autoplay blocked — wait for first user gesture */
-          const onGesture = () => {
-            audio
-              .play()
-              .then(() => setPlaying(true))
-              .catch(() => {/* silently ignore */});
-          };
-          window.addEventListener('click', onGesture, { once: true });
-          window.addEventListener('touchstart', onGesture, { once: true });
-          window.addEventListener('keydown', onGesture, { once: true });
-        });
+    const removeGestureListeners = () => {
+      window.removeEventListener('pointerdown', onGesture);
+      window.removeEventListener('click', onGesture);
+      window.removeEventListener('touchstart', onGesture);
+      window.removeEventListener('keydown', onGesture);
     };
 
-    tryPlay();
+    const onGesture = () => {
+      removeGestureListeners();
+      if (userPausedRef.current) return;
+      audio.play().catch(() => {/* silently ignore */});
+    };
+
+    /* Attempt autoplay immediately */
+    audio
+      .play()
+      .catch(() => {
+        /* Autoplay blocked — wait for first user gesture */
+        window.addEventListener('pointerdown', onGesture, { once: true });
+        window.addEventListener('click', onGesture, { once: true });
+        window.addEventListener('touchstart', onGesture, { once: true });
+        window.addEventListener('keydown', onGesture, { once: true });
+      });
 
     /* Fade-in the toggle button after 1.5 s */
     const revealTimer = setTimeout(() => setVisible(true), 1500);
 
     return () => {
       clearTimeout(revealTimer);
-      audio.removeEventListener('canplaythrough', onCanPlay);
+      removeGestureListeners();
+      audio.removeEventListener('play', onPlay);
+      audio.removeEventListener('pause', onPause);
       audio.pause();
       audio.src = '';
     };
@@ -66,14 +73,12 @@ export default function BackgroundMusic() {
   const toggle = () => {
     const audio = audioRef.current;
     if (!audio) return;
-    if (playing) {
+    if (!audio.paused) {
+      userPausedRef.current = true;
       audio.pause();
-      setPlaying(false);
     } else {
-      audio
-        .play()
-        .then(() => setPlaying(true))
-        .catch(() => {});
+      userPausedRef.current = false;
+      audio.play().catch(() => {});
     }
   };
 

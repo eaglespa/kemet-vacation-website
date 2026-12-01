@@ -294,16 +294,24 @@ export default function Hero() {
             >
               {/* Autoplaying Seamless Loop Video */}
               <video
+                ref={(el) => {
+                  if (el) {
+                    el.muted = true;
+                    el.play().catch(() => {});
+                  }
+                }}
                 src="/videos/1.mp4"
+                poster="/images/beach-resort.jpg"
+                preload="auto"
                 autoPlay
                 loop
                 muted
                 playsInline
-                className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 brightness-105"
+                className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 brightness-110"
               />
               
               {/* Rich Gradient Vignette */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#07132a]/90 via-[#07132a]/20 to-transparent group-hover:via-transparent transition-all duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0e294b]/75 via-transparent to-transparent transition-all duration-500" />
               
               {/* Top Live Badge */}
               <div className="relative z-10 flex justify-between items-start">
@@ -335,16 +343,24 @@ export default function Hero() {
             >
               {/* Autoplaying Seamless Loop Video */}
               <video
+                ref={(el) => {
+                  if (el) {
+                    el.muted = true;
+                    el.play().catch(() => {});
+                  }
+                }}
                 src="/videos/2.mp4"
+                poster="/images/pyramids.jpg"
+                preload="auto"
                 autoPlay
                 loop
                 muted
                 playsInline
-                className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 brightness-105"
+                className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 brightness-110"
               />
               
               {/* Rich Gradient Vignette */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#07132a]/90 via-[#07132a]/20 to-transparent group-hover:via-transparent transition-all duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0e294b]/75 via-transparent to-transparent transition-all duration-500" />
               
               {/* Top Live Badge */}
               <div className="relative z-10 flex justify-between items-start">
