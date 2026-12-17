@@ -87,7 +87,7 @@ export default function Blog() {
                           <span>{post.date}</span>
                         </div>
                         <h3 className="text-xl font-bold text-white mb-3 group-hover:text-teal-300 transition-colors line-clamp-2 leading-snug">
-                          {post.title}
+                          <a href={`/blog/${post.slug}`}>{post.title}</a>
                         </h3>
                         <p className="text-slate-400 text-xs leading-relaxed line-clamp-3 mb-6 font-normal">
                           {post.excerpt}
