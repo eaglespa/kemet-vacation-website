@@ -13,7 +13,7 @@ export default function BookingEngine({ trip }: { trip: Trip; onClose: () => voi
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language?.split('-')[0] || 'en';
 
-  const whatsappNumber = (whatsappNumbers && whatsappNumbers[0]) ? whatsappNumbers[0].replace('+', '') : '201065206833';
+  const whatsappNumber = (whatsappNumbers && whatsappNumbers[0]) ? whatsappNumbers[0].replace('+', '') : '201131312402';
 
   // Generate next 14 days for the date selector
   const dates = Array.from({ length: 14 }).map((_, i) => {

@@ -153,7 +153,7 @@ export default function MomentsStories() {
   };
 
   const handleWhatsAppBooking = (story: MomentStory) => {
-    const rawNumber = whatsappNumbers[0] || '+201065206833';
+    const rawNumber = whatsappNumbers[0] || '+201131312402';
     const cleanNumber = rawNumber.replace(/[^0-9]/g, '');
     const msg = encodeURIComponent(
       `Hello VIP Concierge! ✨\n\nI was watching the guest moments reel for *${story.title}* (${story.location}).\n\nI would like to reserve this private VIP experience. Please share available dates and pricing!`

@@ -13,7 +13,7 @@ export default function ContactPage() {
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const text = `Hello KEMET VACATION!\nName: ${name || 'Guest'}\nEmail: ${email || 'N/A'}\n\n${message}`;
-    window.open(`https://wa.me/201065206833?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/201131312402?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
   const breadcrumbSchema = {
@@ -77,7 +77,7 @@ export default function ContactPage() {
                   <Phone className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold text-ink">Sales &amp; VIP Concierge</p>
-                    <a href="tel:+201065206833" className="text-gold hover:underline">+20 106 520 6833</a>
+                    <a href="tel:+201131312402" className="text-gold hover:underline">+20 113 131 2402</a>
                   </div>
                 </div>
 
@@ -85,7 +85,7 @@ export default function ContactPage() {
                   <Phone className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold text-ink">Reservations &amp; Support</p>
-                    <a href="tel:+201065206833" className="text-gold hover:underline">+20 106 520 6833</a>
+                    <a href="tel:+201131312402" className="text-gold hover:underline">+20 113 131 2402</a>
                   </div>
                 </div>
 
@@ -110,7 +110,7 @@ export default function ContactPage() {
 
               <div className="pt-2 flex flex-wrap gap-3">
                 <a
-                  href="https://wa.me/201065206833"
+                  href="https://wa.me/201131312402"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors"
@@ -119,7 +119,7 @@ export default function ContactPage() {
                   WhatsApp Concierge
                 </a>
                 <a
-                  href="https://wa.me/201065206833"
+                  href="https://wa.me/201131312402"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-ink/20 hover:border-gold text-ink font-semibold text-sm transition-colors"

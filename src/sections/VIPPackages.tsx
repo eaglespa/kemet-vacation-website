@@ -25,7 +25,7 @@ export default function VIPPackages() {
   const [activeDayIndex, setActiveDayIndex] = useState<number>(0);
 
   const handleWhatsAppBooking = (pkg: VIPPackage) => {
-    const rawNumber = whatsappNumbers[0] || '+201065206833';
+    const rawNumber = whatsappNumbers[0] || '+201131312402';
     const cleanNumber = rawNumber.replace(/[^0-9]/g, '');
     const message = encodeURIComponent(
       `Hello VIP Concierge! ✨\n\nI am interested in reserving the signature multi-day package:\n*${pkg.title}* (${pkg.duration}).\n\nPlease provide me with current VIP availability, private flight details, and luxury accommodation options for my travel dates.\n\nThank you!`

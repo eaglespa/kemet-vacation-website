@@ -98,7 +98,7 @@ export default function Blog() {
                     <div className="px-7 pb-7 pt-0">
                       <button 
                         onClick={() => {
-                          const number = '201065206833';
+                          const number = '201131312402';
                           const msg = encodeURIComponent(`Hello KEMET VACATION! 🇪🇬\n\nI was reading your travel insight: *"${post.title}"* and would love expert recommendations for planning this journey.`);
                           window.open(`https://wa.me/${number}?text=${msg}`, '_blank');
                         }}
