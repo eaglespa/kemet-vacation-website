@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/build-ram-knowledge.mjs && tsc -b && vite build",
+    "build": "node scripts/build-ram-knowledge.mjs && node scripts/generate-seo.mjs && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview", "ram:knowledge": "node scripts/build-ram-knowledge.mjs"
   },
