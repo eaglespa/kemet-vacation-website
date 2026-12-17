@@ -286,6 +286,14 @@ export default function Hero() {
 
               <div className="hidden sm:block w-px h-8 bg-white/20 relative z-10" />
 
+              {/* Sea Temp — real Open-Meteo Marine value, updated hourly */}
+              <div className="flex items-center gap-3 relative z-10" title={weather.seaTempUpdated ? `Red Sea surface temperature, updated ${weather.seaTempUpdated.slice(11, 16)} Cairo time (Open-Meteo Marine)` : 'Red Sea surface temperature (Open-Meteo Marine)'}>
+                <Waves className="w-8 h-8 text-cyan-300 animate-pulse-glow drop-shadow-[0_0_12px_rgba(6,182,212,0.8)]" />
+                <div className="flex flex-col">
+                  <span className="text-white font-extrabold text-xl tracking-tight leading-none drop-shadow-md">{weather.seaTemp !== null ? `${weather.seaTemp}°C` : '—°C'}</span>
+                  <span className="text-cyan-300 text-[11px] font-bold uppercase tracking-wider mt-1">{t('weather.sea')}{weather.seaTempUpdated ? ` · ${weather.seaTempUpdated.slice(11, 16)}` : ''}</span>
+                </div>
+              </div>
 
               {exchangeRates.eur && (
                 <>

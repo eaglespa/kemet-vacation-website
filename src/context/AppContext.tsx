@@ -18,7 +18,7 @@ interface AppContextType {
   setIsSearchOpen: (open: boolean) => void;
   selectedTrip: string | null;
   setSelectedTrip: (trip: string | null) => void;
-  weather: { temp: number; condition: string; windSpeed: number; seaStatus: string };
+  weather: { temp: number; condition: string; seaTemp: number | null; seaTempUpdated: string | null; windSpeed: number; seaStatus: string };
   wishlist: string[];
   toggleWishlist: (id: string) => void;
 }
@@ -33,9 +33,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [isWhatsAppOpen, setIsWhatsAppOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [selectedTrip, setSelectedTrip] = useState<string | null>(null);
-  const [weather, setWeather] = useState({
+  const [weather, setWeather] = useState<{ temp: number; condition: string; seaTemp: number | null; seaTempUpdated: string | null; windSpeed: number; seaStatus: string }>({
     temp: 28,
     condition: 'Sunny',
+    seaTemp: null,
+    seaTempUpdated: null,
     windSpeed: 14,
     seaStatus: 'Crystal Calm'
   });
@@ -58,7 +60,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
-    // Fetch real weather from Open-Meteo for Hurghada (updates every 3 hours)
+    // Fetch real weather from Open-Meteo for Hurghada (updates every 1 hour)
     const fetchWeather = async () => {
       try {
         const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=27.2574&longitude=33.8129&current_weather=true');
@@ -79,20 +81,60 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             seaCond = 'Moderate Swell';
           }
 
-          setWeather({
+          setWeather(prev => ({
+            ...prev,
             temp: Math.round(w.temperature),
             condition: conditionStr,
             windSpeed: wind,
             seaStatus: seaCond
-          });
+          }));
         }
       } catch (e) {
         console.error('Failed to fetch weather', e);
       }
     };
 
+    // Real Red Sea surface temperature (Open-Meteo Marine, hourly).
+    // Cached for 1 hour; stale cache is shown with its real time if fetch fails.
+    const SEA_CACHE_KEY = 'kemetvacation-sea-temp';
+    const applySea = (value: number, timeIso: string) => {
+      setWeather(prev => ({ ...prev, seaTemp: value, seaTempUpdated: timeIso }));
+    };
+    const fetchSeaTemp = async () => {
+      try {
+        const cachedRaw = localStorage.getItem(SEA_CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (typeof cached?.value === 'number' && cached?.time) {
+            applySea(cached.value, cached.time);
+            if (Date.now() - new Date(cached.time).getTime() < 3600000) return;
+          }
+        }
+      } catch (e) { /* ignore bad cache */ }
+      try {
+        const res = await fetch('https://marine-api.open-meteo.com/v1/marine?latitude=27.2579&longitude=33.8116&hourly=sea_surface_temperature&timezone=Africa%2FCairo&forecast_days=2');
+        const data = await res.json();
+        const times: string[] = data?.hourly?.time || [];
+        const values: (number | null)[] = data?.hourly?.sea_surface_temperature || [];
+        const nowCairo = new Date(new Date().toLocaleString('en-US', { timeZone: 'Africa/Cairo' }));
+        let idx = -1;
+        for (let i = 0; i < times.length; i++) {
+          if (new Date(times[i]) <= nowCairo && typeof values[i] === 'number') idx = i;
+        }
+        if (idx >= 0 && typeof values[idx] === 'number') {
+          const value = Math.round((values[idx] as number) * 10) / 10;
+          const time = times[idx];
+          applySea(value, time);
+          try { localStorage.setItem(SEA_CACHE_KEY, JSON.stringify({ value, time })); } catch (e) {}
+        }
+      } catch (e) {
+        console.error('Failed to fetch sea temperature', e);
+      }
+    };
+
     fetchWeather();
-    const weatherInterval = setInterval(fetchWeather, 10800000); // 3 hours in ms
+    fetchSeaTemp();
+    const weatherInterval = setInterval(() => { fetchWeather(); fetchSeaTemp(); }, 3600000); // 1 hour in ms
 
     return () => clearInterval(weatherInterval);
   }, []);
