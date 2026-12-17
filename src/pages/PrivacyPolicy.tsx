@@ -107,8 +107,7 @@ export default function PrivacyPolicy() {
               <p>
                 We retain booking and inquiry records only as long as needed to fulfill your travel arrangements and
                 comply with applicable Egyptian and international legal obligations. You may request access to,
-                correction of, or deletion of your personal data at any time by contacting our privacy team at:{' '}
-                <a href="mailto:hello@kemetvacation.com" className="text-gold underline">hello@kemetvacation.com</a>.
+                correction of, or deletion of your personal data at any time by contacting our privacy team.
               </p>
             </section>
           </div>
