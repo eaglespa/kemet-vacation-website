@@ -14,8 +14,9 @@ import { Mic, MicOff, Send, Volume2, VolumeX, X } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { trips } from '@/data/trips';
 import {
-  detectLanguage, frameFor, localizeDuration, localizedPackageSummary,
-  localizedTripSummary, norm, pickVoice, transportLine,
+  chunkSpeechText, detectLanguage, frameFor, hasVoiceFor, isIgnorableSpeechError,
+  isMicDeniedError, localizeDuration, localizedPackageSummary,
+  localizedTripSummary, norm, pickVoice, recognitionLocale, transportLine,
 } from './ramLanguage';
 import * as packagesModule from '@/data/packages';
 import * as transportModule from '@/data/transportation';
@@ -231,6 +232,8 @@ export default function AIChat() {
   const speakTokenRef = useRef(0);
   const leadRef = useRef<Lead>({});
   const leadLangRef = useRef<string | null>(null);
+  const lastLangRef = useRef<string | null>(null); // conversation language for mic/TTS
+  const recogTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const awaitingRef = useRef<typeof awaiting>(null);
   leadRef.current = lead;
   awaitingRef.current = awaiting;
@@ -313,23 +316,24 @@ export default function AIChat() {
       if (speakingRef.current === msg.id) { speakTokenRef.current++; synth.cancel(); setSpeaking(null); return; }
       const token = ++speakTokenRef.current;
       synth.cancel();
-      const clean = msg.text.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, '').replace(/https?:\/\/\S+/g, '');
       const locale = LOCALES[msg.lang] || 'en-US';
       // Chunk long answers: Chrome cuts a single utterance after ~15s.
-      const chunks: string[] = [];
-      for (const part of clean.split(/(?<=[.!?。！？])\s+|\n+/)) {
-        let rest = part.trim();
-        while (rest.length > 180) {
-          const cut = rest.lastIndexOf(' ', 180);
-          chunks.push(rest.slice(0, cut > 60 ? cut : 180));
-          rest = rest.slice(cut > 60 ? cut + 1 : 180).trim();
-        }
-        if (rest) chunks.push(rest);
-      }
+      const chunks = chunkSpeechText(msg.text);
       if (!chunks.length) return;
       const start = () => {
         if (token !== speakTokenRef.current) return;
         const voices = voicesRef.current.length ? voicesRef.current : synth.getVoices();
+        // A loaded voice list with no voice for this language would speak in
+        // the wrong voice (gibberish): say so in text instead. An empty list
+        // means voices are still loading, so utter.lang gets its chance.
+        if (voices.length && msg.lang !== 'en' && !hasVoiceFor(voices, msg.lang, locale)) {
+          voiceModeRef.current = false;
+          setSpeaking(null);
+          setMessages((prev) => prev.some((m) => m.id === msg.id + 0.5)
+            ? prev
+            : [...prev, { id: msg.id + 0.5, role: 'bot' as const, text: stringsFor(msg.lang)[13], lang: msg.lang }]);
+          return;
+        }
         const voice = pickVoice(voices, msg.lang, locale);
         setSpeaking(msg.id);
         chunks.forEach((chunk, i) => {
@@ -340,7 +344,11 @@ export default function AIChat() {
           if (i === chunks.length - 1) {
             utter.onend = () => { if (token === speakTokenRef.current) setSpeaking(null); };
           }
-          utter.onerror = () => { if (token === speakTokenRef.current) setSpeaking(null); };
+          // Only the last chunk ends the speaking state; an interrupted
+          // middle chunk must not clear it while later chunks still play.
+          if (i === chunks.length - 1) {
+            utter.onerror = () => { if (token === speakTokenRef.current) setSpeaking(null); };
+          }
           synth.speak(utter);
         });
       };
@@ -521,22 +529,39 @@ export default function AIChat() {
     if (!value) return;
     if (!fromVoice) voiceModeRef.current = false; // typed = no auto-speak
     setInput('');
-    setMessages((p) => [...p, { id: idRef.current++, role: 'user', text: value, lang: detectLanguage(value, language) }]);
+    const detected = detectLanguage(value, language);
+    lastLangRef.current = detected;
+    setMessages((p) => [...p, { id: idRef.current++, role: 'user', text: value, lang: detected }]);
     setTyping(true);
     setTimeout(() => { setTyping(false); answer(value); }, 450);
   };
 
+  const stopVoice = () => {
+    if (recogTimerRef.current) { clearTimeout(recogTimerRef.current); recogTimerRef.current = null; }
+    try { recogRef.current?.stop(); } catch { /* already ended */ }
+    setListening(false);
+  };
+
   const startVoice = () => {
+    if (listening) return; // double-tap guard: never run two recognizers
     const Ctor = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!Ctor) { pushBot(t[13], language); return; }
+    if (!Ctor) { voiceModeRef.current = false; pushBot(t[13], language); return; }
     try {
       const recog = new Ctor();
       recogRef.current = recog;
-      recog.lang = LOCALES[language] || 'en-US';
+      // Follow the conversation language, not only the site language: a
+      // guest writing German on the English site is heard in German.
+      recog.lang = recognitionLocale(lastLangRef.current, language);
       recog.interimResults = true;
+      recog.continuous = false;
       recog.maxAlternatives = 1;
       voiceModeRef.current = true;
       let sentFinal = false; // duplicate guard: repeated final events send once
+      // Stuck-mic guard: no result and no end event within 15s -> reset, so
+      // the mic button never stays red forever.
+      recogTimerRef.current = setTimeout(() => {
+        if (!sentFinal) { voiceModeRef.current = false; stopVoice(); }
+      }, 15000);
       recog.onresult = (event: any) => {
         let transcript = '';
         let final = false;
@@ -545,18 +570,34 @@ export default function AIChat() {
           if (result.isFinal) final = true;
         }
         setInput(transcript);
-        if (final && transcript.trim() && !sentFinal) { sentFinal = true; setListening(false); try { recog.stop(); } catch { /* already ended */ } send(transcript, true); }
+        if (final && transcript.trim() && !sentFinal) {
+          sentFinal = true;
+          if (recogTimerRef.current) { clearTimeout(recogTimerRef.current); recogTimerRef.current = null; }
+          setListening(false);
+          try { recog.stop(); } catch { /* already ended */ }
+          send(transcript, true);
+        }
       };
       recog.onerror = (event: { error?: string }) => {
+        if (recogTimerRef.current) { clearTimeout(recogTimerRef.current); recogTimerRef.current = null; }
         setListening(false);
-        if (event?.error === 'not-allowed' || event?.error === 'service-not-allowed') {
-          pushBot(MIC_DENIED[language] || MIC_DENIED.en, language);
-        } else if (event?.error !== 'no-speech' && event?.error !== 'aborted') pushBot(t[13], language);
+        if (isMicDeniedError(event?.error)) {
+          voiceModeRef.current = false;
+          const micLang = lastLangRef.current || language;
+          pushBot(MIC_DENIED[micLang] || MIC_DENIED.en, micLang);
+        } else if (!isIgnorableSpeechError(event?.error)) {
+          voiceModeRef.current = false;
+          pushBot(t[13], language);
+        }
       };
-      recog.onend = () => setListening(false);
+      recog.onend = () => {
+        if (recogTimerRef.current) { clearTimeout(recogTimerRef.current); recogTimerRef.current = null; }
+        setListening(false);
+      };
       setListening(true);
       recog.start();
     } catch {
+      voiceModeRef.current = false;
       setListening(false);
       pushBot(t[13], language);
     }
@@ -573,7 +614,7 @@ export default function AIChat() {
           <div className="text-lg font-bold tracking-[0.2em] text-amber-300">RAM</div>
           <div className="truncate text-xs text-white/70">{t[0]} · <span className="text-emerald-400">● {t[28]}</span></div>
         </div>
-        <button type="button" onClick={() => { speakTokenRef.current++; window.speechSynthesis?.cancel(); setSpeaking(null); onClose(); }} aria-label="RAM" className="rounded-full p-2 text-white/70 transition hover:bg-white/10 hover:text-white">
+        <button type="button" onClick={() => { speakTokenRef.current++; window.speechSynthesis?.cancel(); setSpeaking(null); stopVoice(); onClose(); }} aria-label="RAM" className="rounded-full p-2 text-white/70 transition hover:bg-white/10 hover:text-white">
           <X className="h-5 w-5" />
         </button>
       </div>
@@ -639,7 +680,7 @@ export default function AIChat() {
       </div>
 
       <form className="flex items-center gap-2 border-t border-white/10 p-3" onSubmit={(e) => { e.preventDefault(); send(); }}>
-        <button type="button" onClick={listening ? () => recogRef.current?.stop() : startVoice}
+        <button type="button" onClick={listening ? stopVoice : startVoice} aria-pressed={listening}
           aria-label={speechSupported ? t[12] : t[13]} title={speechSupported ? t[12] : t[13]}
           className={listening
             ? 'shrink-0 rounded-full bg-red-500 p-3 text-white'

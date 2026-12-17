@@ -292,3 +292,69 @@ export function pickVoice<T extends VoiceLike>(voices: T[], lang: string, locale
   if (!pool.length) return undefined;
   return pool.find((v) => v.default) || pool.find((v) => v.localService) || pool[0];
 }
+
+// ---------------------------------------------------------------------------
+// Voice guards (pure, unit-tested): recognition locale choice, TTS text
+// cleaning/chunking, and speech-error classification.
+// ---------------------------------------------------------------------------
+
+export const RAM_LOCALES: Record<string, string> = {
+  ar: 'ar-EG', bg: 'bg-BG', cs: 'cs-CZ', da: 'da-DK', de: 'de-DE', el: 'el-GR',
+  en: 'en-US', es: 'es-ES', fi: 'fi-FI', fr: 'fr-FR', hi: 'hi-IN',
+  hu: 'hu-HU', id: 'id-ID', it: 'it-IT', ja: 'ja-JP', kk: 'kk-KZ', ko: 'ko-KR',
+  lt: 'lt-LT', nl: 'nl-NL', no: 'nb-NO', pl: 'pl-PL', pt: 'pt-PT', ro: 'ro-RO',
+  ru: 'ru-RU', sk: 'sk-SK', sr: 'sr-RS', sv: 'sv-SE', tr: 'tr-TR', uk: 'uk-UA',
+  vi: 'vi-VN', zh: 'zh-CN',
+};
+
+// Recognition follows the conversation language (what the guest last wrote /
+// RAM last answered), not only the site language. Unknown or Hebrew input
+// falls back to the site language, then English — RAM carries no Hebrew.
+export function recognitionLocale(conversationLang?: string | null, siteLang?: string): string {
+  const conv = (conversationLang || '').split('-')[0].toLowerCase();
+  if (RAM_LOCALES[conv]) return RAM_LOCALES[conv];
+  const site = (siteLang || '').split('-')[0].toLowerCase();
+  return RAM_LOCALES[site] || 'en-US';
+}
+
+export function cleanSpeechText(text: string): string {
+  return (text || '')
+    .replace(/https?:\/\/\S+/g, ' ')
+    .replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, ' ')
+    .replace(/[*_`#>]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// Chunk long answers: Chrome cuts a single utterance after ~15 seconds.
+// Splits on sentence ends first, then on spaces; never mid-word unless a
+// single token is longer than the limit.
+export function chunkSpeechText(text: string, max = 180): string[] {
+  const clean = cleanSpeechText(text);
+  if (!clean) return [];
+  const chunks: string[] = [];
+  for (const part of clean.split(/(?<=[.!?。！？])\s+/)) {
+    let rest = part.trim();
+    while (rest.length > max) {
+      const cut = rest.lastIndexOf(' ', max);
+      const at = cut > 60 ? cut : max;
+      chunks.push(rest.slice(0, at).trim());
+      rest = rest.slice(at).trim();
+    }
+    if (rest) chunks.push(rest);
+  }
+  return chunks.filter(Boolean);
+}
+
+// True only when a loaded voice list actually has a voice for the language.
+// An empty list means "not loaded yet" — callers may still try utter.lang.
+export function hasVoiceFor<T extends VoiceLike>(voices: T[], lang: string, locale: string): boolean {
+  return voices.length > 0 && pickVoice(voices, lang, locale) !== undefined;
+}
+
+export const isMicDeniedError = (error?: string): boolean =>
+  error === 'not-allowed' || error === 'service-not-allowed';
+
+// Errors that need no message: the guest said nothing, or we stopped it.
+export const isIgnorableSpeechError = (error?: string): boolean =>
+  error === 'no-speech' || error === 'aborted';

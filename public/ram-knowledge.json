@@ -1,6 +1,6 @@
 {
   "name": "RAM",
-  "generatedAt": "2026-12-17T23:39:20.667Z",
+  "generatedAt": "2026-12-17T23:44:50.923Z",
   "refresh": "twice daily (GitHub Action cron + build-time regeneration + 12h runtime cache)",
   "whatsapp": "+201131312402",
   "languages": [
@@ -152,7 +152,7 @@
     {
       "id": "pharaohs-village-al-azhar-park-cairo",
       "title": "Pharaohs Village & Al Azhar Park: Cairo Family Day Tour",
-      "description": "A living-history boat trip through ancient Egypt, followed by Cairo's favourite green escape â€” motorboat Nile crossing, licensed guide, and transfers included.",
+      "description": "A living-history boat trip through ancient Egypt, followed by Cairo's favourite green escape — motorboat Nile crossing, licensed guide, and transfers included.",
       "category": "Historical",
       "duration": "Full Day",
       "price": 59,
@@ -163,7 +163,7 @@
     {
       "id": "alexandria-day-trip-from-cairo",
       "title": "Alexandria Day Trip from Cairo: Pearl of the Mediterranean",
-      "description": "Catacombs, Roman pillar, Ottoman fortress and the Bibliotheca Alexandrina â€” four defining Mediterranean landmarks with lunch, guide, and transfers included.",
+      "description": "Catacombs, Roman pillar, Ottoman fortress and the Bibliotheca Alexandrina — four defining Mediterranean landmarks with lunch, guide, and transfers included.",
       "category": "Historical",
       "duration": "Full Day",
       "price": 85,
@@ -174,7 +174,7 @@
     {
       "id": "cairo-museum-citadel-khan-el-khalili",
       "title": "Cairo Day Tour: Egyptian Museum, Citadel of Saladin & Khan el-Khalili",
-      "description": "A relaxed, small-group introduction to Cairo's ancient treasures and old-world bazaar â€” Egyptian Museum, Citadel of Saladin, and Khan el-Khalili with lunch and guide included.",
+      "description": "A relaxed, small-group introduction to Cairo's ancient treasures and old-world bazaar — Egyptian Museum, Citadel of Saladin, and Khan el-Khalili with lunch and guide included.",
       "category": "Historical",
       "duration": "Full Day",
       "price": 52,
@@ -185,7 +185,7 @@
     {
       "id": "cairo-pyramids-grand-egyptian-museum-gem",
       "title": "Cairo Pyramids & Grand Egyptian Museum Tour",
-      "description": "Giza's three pyramids, the Great Sphinx, Valley Temple and the world's largest Tutankhamun collection at the new Grand Egyptian Museum (GEM) â€” lunch, guide, and transfers included.",
+      "description": "Giza's three pyramids, the Great Sphinx, Valley Temple and the world's largest Tutankhamun collection at the new Grand Egyptian Museum (GEM) — lunch, guide, and transfers included.",
       "category": "Historical",
       "duration": "Full Day",
       "price": 52,
@@ -196,7 +196,7 @@
     {
       "id": "coptic-quarter-old-cairo-heritage",
       "title": "Coptic Quarter & Old Cairo: Christian Heritage Day Tour",
-      "description": "The Hanging Church, Abu Serga, El Zeitoun and the Tree of the Blessed Virgin Mary â€” four landmarks central to Egypt's Christian heritage with lunch and guide included.",
+      "description": "The Hanging Church, Abu Serga, El Zeitoun and the Tree of the Blessed Virgin Mary — four landmarks central to Egypt's Christian heritage with lunch and guide included.",
       "category": "Historical",
       "duration": "Full Day",
       "price": 48,
@@ -207,7 +207,7 @@
     {
       "id": "nile-dinner-cruise-cairo-oriental-show",
       "title": "Nile Dinner Cruise in Cairo with Oriental Show",
-      "description": "Dinner, live music and a Tanoura & belly dance performance aboard a luxury 5-star cruise ship on the illuminated Nile â€” open buffet and transfers included.",
+      "description": "Dinner, live music and a Tanoura & belly dance performance aboard a luxury 5-star cruise ship on the illuminated Nile — open buffet and transfers included.",
       "category": "Cruise",
       "duration": "3 hours",
       "price": 69,
@@ -218,7 +218,7 @@
     {
       "id": "fayum-oasis-waterfalls-lakes-day-trip",
       "title": "Fayum Oasis Day Trip from Cairo: Waterfalls, Lakes & Ancient Ruins",
-      "description": "Egypt's only waterfalls, Lake Qarun, Qasr Qarun Temple, and Wadi El Rayan Valley of the Whales â€” lunch, guide, and transfers included.",
+      "description": "Egypt's only waterfalls, Lake Qarun, Qasr Qarun Temple, and Wadi El Rayan Valley of the Whales — lunch, guide, and transfers included.",
       "category": "Adventure",
       "duration": "Full Day",
       "price": 69,
@@ -229,7 +229,7 @@
     {
       "id": "pyramids-memphis-saqqara-full-story",
       "title": "Pyramids, Memphis & Saqqara Tour: Cairo's Full Pyramid Story",
-      "description": "From Giza's icons to the Step Pyramid that started it all â€” small group tour (up to 7 people) exploring Giza Pyramids, ancient capital of Memphis, and Djoser's Step Pyramid in Saqqara with lunch and guide included.",
+      "description": "From Giza's icons to the Step Pyramid that started it all — small group tour (up to 7 people) exploring Giza Pyramids, ancient capital of Memphis, and Djoser's Step Pyramid in Saqqara with lunch and guide included.",
       "category": "Historical",
       "duration": "Full Day",
       "price": 62,
@@ -240,7 +240,7 @@
     {
       "id": "pyramids-sound-and-light-show-cairo",
       "title": "Sound and Light Show at the Pyramids: Cairo Evening Tour",
-      "description": "A 45-minute laser, music and narration spectacle telling the story of Giza after dark through the voice of the Sphinx â€” show tickets and hotel transfers included.",
+      "description": "A 45-minute laser, music and narration spectacle telling the story of Giza after dark through the voice of the Sphinx — show tickets and hotel transfers included.",
       "category": "Historical",
       "duration": "2 hours",
       "price": 47,
@@ -251,7 +251,7 @@
     {
       "id": "cairo-private-day-trip-from-hurghada",
       "title": "Cairo Day Trip from Hurghada: Museum, Citadel & Old Cairo (Private Tour)",
-      "description": "A private VIP day tour from Hurghada to Cairo for up to 7 guests â€” your choice of the Grand Egyptian Museum or Tahrir Museum, Citadel of Saladin, Coptic Old Cairo & Khan el-Khalili with lunch and private guide included.",
+      "description": "A private VIP day tour from Hurghada to Cairo for up to 7 guests — your choice of the Grand Egyptian Museum or Tahrir Museum, Citadel of Saladin, Coptic Old Cairo & Khan el-Khalili with lunch and private guide included.",
       "category": "Historical",
       "duration": "Full Day",
       "price": 115,
@@ -273,7 +273,7 @@
     {
       "id": "hurghada-morning-quad-tour-atv-safari",
       "title": "Hurghada Morning Quad Tour: 3-Hour Desert ATV Safari",
-      "description": "Ride the dunes and visit an authentic Bedouin village on a 3-hour Eastern Desert ATV quad safari with camel ride, guide, and hotel transfers included â€” no licence required.",
+      "description": "Ride the dunes and visit an authentic Bedouin village on a 3-hour Eastern Desert ATV quad safari with camel ride, guide, and hotel transfers included — no licence required.",
       "category": "Adventure",
       "duration": "3 hours",
       "price": 30,
@@ -284,7 +284,7 @@
     {
       "id": "luxor-east-west-bank-2-day-tour-hurghada",
       "title": "Luxor East & West Bank: 2-Day Tour from Hurghada",
-      "description": "A 2-day small-group tour covering both East & West Banks of Luxor â€” Karnak, Luxor Temple, Valley of the Kings and Hatshepsut Temple â€” with overnight 4-star hotel, breakfast, lunch, guide and transfers included.",
+      "description": "A 2-day small-group tour covering both East & West Banks of Luxor — Karnak, Luxor Temple, Valley of the Kings and Hatshepsut Temple — with overnight 4-star hotel, breakfast, lunch, guide and transfers included.",
       "category": "Historical",
       "duration": "2 Days / 1 Night",
       "price": 209,
@@ -295,7 +295,7 @@
     {
       "id": "dolphin-house-snorkeling-trip-hurghada",
       "title": "Dolphin House Snorkeling Trip from Hurghada",
-      "description": "Full-day boat trip to Sha'ab El Erg (Dolphin House) to swim near wild spinner dolphins and explore two Red Sea coral reefs â€” snorkeling gear, buffet lunch and hotel transfers all included.",
+      "description": "Full-day boat trip to Sha'ab El Erg (Dolphin House) to swim near wild spinner dolphins and explore two Red Sea coral reefs — snorkeling gear, buffet lunch and hotel transfers all included.",
       "category": "Sea",
       "duration": "Full Day (approx. 8 hours)",
       "price": 39,
@@ -306,7 +306,7 @@
     {
       "id": "cairo-day-trip-hurghada-by-flight-pyramids",
       "title": "Cairo Day Trip from Hurghada by Flight: Pyramids, Sphinx & Grand Museum",
-      "description": "Skip the 10-hour round-trip drive â€” fly from Hurghada to Cairo for the day. Pyramids of Giza, Great Sphinx and Grand Egyptian Museum with return flights, private guide, lunch and transfers all included.",
+      "description": "Skip the 10-hour round-trip drive — fly from Hurghada to Cairo for the day. Pyramids of Giza, Great Sphinx and Grand Egyptian Museum with return flights, private guide, lunch and transfers all included.",
       "category": "Historical",
       "duration": "Full Day",
       "price": 345,
@@ -317,7 +317,7 @@
     {
       "id": "dendera-abydos-day-trip-hurghada",
       "title": "Dendera & Abydos Day Trip from Hurghada",
-      "description": "A single full-day trip from Hurghada to two of Upper Egypt's best-preserved temples â€” the Dendera Zodiac and Abydos King List â€” with Egyptologist guide, lunch and transfers included.",
+      "description": "A single full-day trip from Hurghada to two of Upper Egypt's best-preserved temples — the Dendera Zodiac and Abydos King List — with Egyptologist guide, lunch and transfers included.",
       "category": "Historical",
       "duration": "Full Day (approx. 14 hours)",
       "price": 150,
@@ -328,7 +328,7 @@
     {
       "id": "orange-bay-snorkeling-trip-hurghada",
       "title": "Orange Bay Snorkeling Trip from Hurghada",
-      "description": "A full-day Red Sea boat trip to Orange Bay ('Egyptian Maldives') on the Giftun Islands â€” two coral reef snorkeling stops, white-sand beach time, buffet lunch and hotel transfers all included.",
+      "description": "A full-day Red Sea boat trip to Orange Bay ('Egyptian Maldives') on the Giftun Islands — two coral reef snorkeling stops, white-sand beach time, buffet lunch and hotel transfers all included.",
       "category": "Sea",
       "duration": "Full Day",
       "price": 35,
@@ -339,7 +339,7 @@
     {
       "id": "st-anthony-st-paul-monasteries-hurghada",
       "title": "St. Anthony & St. Paul Monasteries Day Trip from Hurghada",
-      "description": "A full-day cultural and spiritual journey from Hurghada to two of the world's oldest working Christian monasteries, hidden in the Red Sea mountains â€” with resident monk guides, entrance fees, lunch and transfers included.",
+      "description": "A full-day cultural and spiritual journey from Hurghada to two of the world's oldest working Christian monasteries, hidden in the Red Sea mountains — with resident monk guides, entrance fees, lunch and transfers included.",
       "category": "Historical",
       "duration": "Full Day",
       "price": 54,
@@ -350,7 +350,7 @@
     {
       "id": "hurghada-super-safari-quad-buggy-jeep-bbq",
       "title": "Hurghada Super Safari: Quad, Buggy, Jeep & BBQ Dinner",
-      "description": "Three desert vehicles in one evening â€” quad bike, dune buggy and 4x4 jeep â€” plus a Bedouin village visit, camel ride, freshly grilled BBQ dinner and a live folklore show under the Eastern Desert stars.",
+      "description": "Three desert vehicles in one evening — quad bike, dune buggy and 4x4 jeep — plus a Bedouin village visit, camel ride, freshly grilled BBQ dinner and a live folklore show under the Eastern Desert stars.",
       "category": "Adventure",
       "duration": "6-7 hours (Afternoon & Evening)",
       "price": 39,
@@ -361,7 +361,7 @@
     {
       "id": "paradise-island-snorkeling-trip-hurghada",
       "title": "Paradise Island Snorkeling Trip from Hurghada",
-      "description": "A relaxed full-day Red Sea boat trip from Hurghada â€” two guided coral reef snorkeling stops, free time on Paradise Island's iconic white sandbar, and an on-board buffet lunch included.",
+      "description": "A relaxed full-day Red Sea boat trip from Hurghada — two guided coral reef snorkeling stops, free time on Paradise Island's iconic white sandbar, and an on-board buffet lunch included.",
       "category": "Sea",
       "duration": "Full Day",
       "price": 39,
@@ -372,7 +372,7 @@
     {
       "id": "luxor-private-day-trip-hurghada-karnak-habu",
       "title": "Luxor Private Day Trip from Hurghada: Karnak, Luxor Temple & Habu Temple",
-      "description": "A private full-day trip from Hurghada to Luxor by car or van â€” Karnak Temple Complex, Luxor Temple and Habu Temple on the West Bank, with a licensed Egyptologist guide and lunch included.",
+      "description": "A private full-day trip from Hurghada to Luxor by car or van — Karnak Temple Complex, Luxor Temple and Habu Temple on the West Bank, with a licensed Egyptologist guide and lunch included.",
       "category": "Historical",
       "duration": "Full Day (approx. 14+ hours)",
       "price": 135,
@@ -383,7 +383,7 @@
     {
       "id": "luxor-sightseeing-day-trip-hurghada-bus",
       "title": "Luxor Sightseeing Day Trip from Hurghada by Bus",
-      "description": "A single long day from Hurghada to Luxor covering Karnak Temple, Colossi of Memnon, Hatshepsut Temple and your choice of the Valley of the Kings or Valley of the Queens â€” guide, lunch and transfers included.",
+      "description": "A single long day from Hurghada to Luxor covering Karnak Temple, Colossi of Memnon, Hatshepsut Temple and your choice of the Valley of the Kings or Valley of the Queens — guide, lunch and transfers included.",
       "category": "Historical",
       "duration": "Full Day (approx. 14+ hours)",
       "price": 99,
@@ -394,7 +394,7 @@
     {
       "id": "abydos-dendera-luxor-private-2-day-tour-hurghada",
       "title": "Abydos, Dendera & Luxor: Private 2-Day Culture Tour from Hurghada",
-      "description": "A private 2-day tour from Hurghada covering four of Upper Egypt's finest temples â€” Abydos, Dendera, Karnak and the Valley of the Kings â€” with overnight in a 4/5-star Luxor hotel, two lunches, and a dedicated Egyptologist guide throughout.",
+      "description": "A private 2-day tour from Hurghada covering four of Upper Egypt's finest temples — Abydos, Dendera, Karnak and the Valley of the Kings — with overnight in a 4/5-star Luxor hotel, two lunches, and a dedicated Egyptologist guide throughout.",
       "category": "Historical",
       "duration": "2 Days / 1 Night",
       "price": 265,
@@ -405,7 +405,7 @@
     {
       "id": "luxor-to-cairo-day-trip-by-flight",
       "title": "Day Trip from Luxor to Cairo by Flight: Pyramids, Grand Museum & Khan el-Khalili",
-      "description": "Fly from Luxor to Cairo for the day â€” Pyramids of Giza, Great Sphinx, Grand Egyptian Museum (Tutankhamun collection) and Khan el-Khalili Bazaar with return flights, private guide, lunch and transfers included.",
+      "description": "Fly from Luxor to Cairo for the day — Pyramids of Giza, Great Sphinx, Grand Egyptian Museum (Tutankhamun collection) and Khan el-Khalili Bazaar with return flights, private guide, lunch and transfers included.",
       "category": "Historical",
       "duration": "Full Day",
       "price": 255,
@@ -416,7 +416,7 @@
     {
       "id": "dendera-abydos-temples-luxor-day-trip",
       "title": "Dendera & Abydos Temples: Luxor Day Trip",
-      "description": "A single-day trip from Luxor to two of Upper Egypt's best-preserved temples â€” the Dendera Zodiac and Temple of Hathor, plus Abydos Temple of Ramses II and the sacred King List with private Egyptologist guide and transfers included.",
+      "description": "A single-day trip from Luxor to two of Upper Egypt's best-preserved temples — the Dendera Zodiac and Temple of Hathor, plus Abydos Temple of Ramses II and the sacred King List with private Egyptologist guide and transfers included.",
       "category": "Historical",
       "duration": "Full Day",
       "price": 89,
@@ -427,7 +427,7 @@
     {
       "id": "edfu-kom-ombo-temples-luxor-excursion",
       "title": "Edfu & Kom Ombo Temples Excursion from Luxor",
-      "description": "Two of the Nile's finest ancient temples in a small group of up to 7 â€” Temple of Horus in Edfu and the unique dual temple of Sobek & Haroeris at Kom Ombo with mummified crocodiles, guide, lunch and transfers included.",
+      "description": "Two of the Nile's finest ancient temples in a small group of up to 7 — Temple of Horus in Edfu and the unique dual temple of Sobek & Haroeris at Kom Ombo with mummified crocodiles, guide, lunch and transfers included.",
       "category": "Historical",
       "duration": "Full Day",
       "price": 69,
@@ -438,9 +438,9 @@
     {
       "id": "hot-air-balloon-ride-luxor-sunrise",
       "title": "Hot Air Balloon Ride over Luxor at Sunrise",
-      "description": "Float above the Valley of the Kings, Hatshepsut Temple and the Colossi of Memnon as the sun rises over ancient Thebes â€” flight, motorboat Nile crossing, certificate and transfers included.",
+      "description": "Float above the Valley of the Kings, Hatshepsut Temple and the Colossi of Memnon as the sun rises over ancient Thebes — flight, motorboat Nile crossing, certificate and transfers included.",
       "category": "Adventure",
-      "duration": "3 hours (45â€“60 mins flight)",
+      "duration": "3 hours (45–60 mins flight)",
       "price": 75,
       "location": "Luxor",
       "groupSize": "Group / Private baskets",
@@ -449,7 +449,7 @@
     {
       "id": "karnak-temple-sound-and-light-show",
       "title": "Karnak Temple Sound and Light Show",
-      "description": "See Egypt's largest temple complex illuminated after dark â€” a 75-minute walking and seated Sound & Light Show by the Sacred Lake with hotel/cruise transfers included.",
+      "description": "See Egypt's largest temple complex illuminated after dark — a 75-minute walking and seated Sound & Light Show by the Sacred Lake with hotel/cruise transfers included.",
       "category": "Historical",
       "duration": "2 hours (approx. 75 mins show)",
       "price": 45,
@@ -460,7 +460,7 @@
     {
       "id": "luxor-east-bank-karnak-luxor-temple-tour",
       "title": "Luxor East Bank Tour: Karnak Temple & Luxor Temple",
-      "description": "A half-day private guided introduction to Thebes' two great East Bank temples â€” Karnak Temple Complex, Hypostyle Hall, Sacred Lake and Luxor Coronation Temple with Egyptologist guide and entrance fees included.",
+      "description": "A half-day private guided introduction to Thebes' two great East Bank temples — Karnak Temple Complex, Hypostyle Hall, Sacred Lake and Luxor Coronation Temple with Egyptologist guide and entrance fees included.",
       "category": "Historical",
       "duration": "Half Day (approx. 4 hours)",
       "price": 62,
@@ -471,9 +471,9 @@
     {
       "id": "luxor-west-bank-habu-valley-of-kings",
       "title": "Luxor West Bank Tour: Habu Temple & Valley of the Kings",
-      "description": "Choose the Valley of the Kings (3 royal tombs) or the Valley of the Queens alongside Ramses III's magnificently preserved Habu Temple â€” private guide, all entrance fees and transfers included.",
+      "description": "Choose the Valley of the Kings (3 royal tombs) or the Valley of the Queens alongside Ramses III's magnificently preserved Habu Temple — private guide, all entrance fees and transfers included.",
       "category": "Historical",
-      "duration": "Half Day (approx. 4â€“5 hours)",
+      "duration": "Half Day (approx. 4–5 hours)",
       "price": 62,
       "location": "Luxor",
       "groupSize": "Private group",
@@ -484,7 +484,7 @@
       "title": "Luxor East & West Bank in a Single Day",
       "description": "Karnak, Luxor Temple, Memnon Colossi, Hatshepsut Temple and the Valley of the Kings, all in one long day.",
       "category": "Historical",
-      "duration": "Full Day (approx. 9â€“10 hours)",
+      "duration": "Full Day (approx. 9–10 hours)",
       "price": 135,
       "location": "Luxor",
       "groupSize": "Private group",
@@ -495,16 +495,16 @@
       "title": "Pirates Yacht Trip to Orange Bay: Afternoon Sailing & Sunset Return",
       "description": "A twin-masted wooden yacht, guided snorkeling, an island landing and a full seafood buffet.",
       "category": "Sea",
-      "duration": "5.5 hours (1:00 PM â€“ 6:30 PM)",
+      "duration": "5.5 hours (1:00 PM – 6:30 PM)",
       "price": 75,
       "location": "Hurghada",
       "groupSize": "Small group / Family",
-      "availability": "Wednesdays & Saturdays (1:00 PM â€“ 6:30 PM)"
+      "availability": "Wednesdays & Saturdays (1:00 PM – 6:30 PM)"
     },
     {
       "id": "aswan-day-trip-from-luxor",
       "title": "Aswan Day Trip from Luxor: High Dam, Philae Temple & Nubian Village",
-      "description": "Where 1960s engineering meets a temple saved stone by stone from the rising Nile â€” High Dam, Philae Temple by motorboat, Unfinished Obelisk, and a Nubian village.",
+      "description": "Where 1960s engineering meets a temple saved stone by stone from the rising Nile — High Dam, Philae Temple by motorboat, Unfinished Obelisk, and a Nubian village.",
       "category": "Historical",
       "duration": "Full Day (12 Hours)",
       "price": 140,
@@ -515,7 +515,7 @@
     {
       "id": "ras-mohammed-white-island-sharm",
       "title": "Ras Mohammed & White Island Boat Trip from Sharm El Sheikh",
-      "description": "Egypt's oldest marine national park paired with White Island sandbar â€” guided coral reef snorkeling, pristine shallow lagoons, and buffet lunch on board.",
+      "description": "Egypt's oldest marine national park paired with White Island sandbar — guided coral reef snorkeling, pristine shallow lagoons, and buffet lunch on board.",
       "category": "Sea",
       "duration": "Full Day (8 Hours)",
       "price": 108,
@@ -548,7 +548,7 @@
     {
       "id": "el-alamein-day-trip-alexandria",
       "title": "El Alamein Day Trip from Alexandria",
-      "description": "Explore the WWII battlefield that changed North Africa's fate â€” El Alamein War Museum, Commonwealth Cemetery, and German & Italian war memorials.",
+      "description": "Explore the WWII battlefield that changed North Africa's fate — El Alamein War Museum, Commonwealth Cemetery, and German & Italian war memorials.",
       "category": "Historical",
       "duration": "6 Hours",
       "price": 105,
@@ -559,7 +559,7 @@
     {
       "id": "wadi-el-natrun-monasteries-alexandria",
       "title": "Wadi El Natrun Monasteries Day Trip from Alexandria",
-      "description": "Visit 4th-century working Coptic monasteries in the desert valley that gave mummification its name â€” Saint Bishoy, Deir al-Surian, and Saint Macarius.",
+      "description": "Visit 4th-century working Coptic monasteries in the desert valley that gave mummification its name — Saint Bishoy, Deir al-Surian, and Saint Macarius.",
       "category": "Historical",
       "duration": "Full Day (7 Hours)",
       "price": 98,
@@ -570,7 +570,7 @@
     {
       "id": "abu-simbel-day-trip-from-aswan",
       "title": "Abu Simbel Day Trip from Aswan",
-      "description": "The most direct route to Ramses II's colossal rock-cut temples â€” 20-metre statues, Queen Nefertari's Temple, and the dramatic UNESCO rescue story.",
+      "description": "The most direct route to Ramses II's colossal rock-cut temples — 20-metre statues, Queen Nefertari's Temple, and the dramatic UNESCO rescue story.",
       "category": "Historical",
       "duration": "Full Day (8 Hours)",
       "price": 160,
@@ -581,7 +581,7 @@
     {
       "id": "aswan-city-tour-philae-obelisk",
       "title": "Aswan City Tour: High Dam, Philae Temple & Unfinished Obelisk",
-      "description": "A relaxed half-day introduction to Aswan â€” motorboat across to Philae Temple on Agilkia Island, the High Dam over Lake Nasser, and the ancient Unfinished Obelisk.",
+      "description": "A relaxed half-day introduction to Aswan — motorboat across to Philae Temple on Agilkia Island, the High Dam over Lake Nasser, and the ancient Unfinished Obelisk.",
       "category": "Historical",
       "duration": "4 Hours",
       "price": 65,
@@ -592,9 +592,9 @@
     {
       "id": "nubian-village-felucca-sailing-aswan",
       "title": "Nubian Village & Felucca Sailing Trip from Aswan",
-      "description": "A slow, peaceful half-day on the Nile powered by wind alone â€” sail around Elephantine Island, visit vibrant Nubian houses, and enjoy tea with a local family.",
+      "description": "A slow, peaceful half-day on the Nile powered by wind alone — sail around Elephantine Island, visit vibrant Nubian houses, and enjoy tea with a local family.",
       "category": "Relaxation",
-      "duration": "3â€“4 Hours",
+      "duration": "3–4 Hours",
       "price": 55,
       "location": "Aswan",
       "groupSize": "Small group / Private",
@@ -605,7 +605,7 @@
       "title": "Blue Hole & Dahab Day Trip from Sharm El Sheikh",
       "description": "Snorkel Egypt's world-famous Blue Hole sinkhole reef flat, followed by beachside relaxation, Bedouin markets, and lunch on Dahab's Assalah promenade.",
       "category": "Sea",
-      "duration": "Full Day (8â€“9 Hours)",
+      "duration": "Full Day (8–9 Hours)",
       "price": 110,
       "location": "Sharm El Sheikh",
       "groupSize": "Small group / Private",
@@ -614,9 +614,9 @@
     {
       "id": "fayoum-oasis-day-trip-cairo",
       "title": "Fayoum Oasis Day Trip from Cairo: Wadi El Rayan & Magic Lake",
-      "description": "Waterfalls, golden dunes, and a colour-shifting lake â€” Wadi El Rayan waterfalls, Magic Lake sandboarding, Tunis pottery village, and prehistoric Lake Qarun.",
+      "description": "Waterfalls, golden dunes, and a colour-shifting lake — Wadi El Rayan waterfalls, Magic Lake sandboarding, Tunis pottery village, and prehistoric Lake Qarun.",
       "category": "Adventure",
-      "duration": "Full Day (9â€“10 Hours)",
+      "duration": "Full Day (9–10 Hours)",
       "price": 110,
       "location": "Cairo",
       "groupSize": "Small group / Private",
@@ -625,7 +625,7 @@
     {
       "id": "luxor-aswan-nile-cruise-4days",
       "title": "Luxor to Aswan Nile Cruise: 4 Days / 3 Nights Five Stars",
-      "description": "The classic 5-star Nile cruise â€” Karnak, Luxor Temple, Valley of the Kings, Hatshepsut, Edfu, Kom Ombo double temple, and Aswan felucca sailing with all meals included.",
+      "description": "The classic 5-star Nile cruise — Karnak, Luxor Temple, Valley of the Kings, Hatshepsut, Edfu, Kom Ombo double temple, and Aswan felucca sailing with all meals included.",
       "category": "Cruise",
       "duration": "4 Days / 3 Nights",
       "price": 740,
@@ -636,7 +636,7 @@
     {
       "id": "daily-diving-trip-hurghada",
       "title": "Daily Diving Trip in Hurghada: Two Guided Boat Dives",
-      "description": "Two guided boat dives for certified divers at top Red Sea reef sites â€” full scuba equipment, professional dive guide, buffet lunch, and hotel transfers included.",
+      "description": "Two guided boat dives for certified divers at top Red Sea reef sites — full scuba equipment, professional dive guide, buffet lunch, and hotel transfers included.",
       "category": "Sea",
       "duration": "Full Day (8 Hours)",
       "price": 70,
@@ -647,7 +647,7 @@
     {
       "id": "daily-diving-trip-sharm-el-sheikh",
       "title": "Daily Diving Trip in Sharm El Sheikh: Tiran & Ras Mohammed",
-      "description": "Two guided boat dives for certified divers at Straits of Tiran or Ras Mohammed National Park â€” full scuba equipment, professional dive guide, buffet lunch, and hotel transfers included.",
+      "description": "Two guided boat dives for certified divers at Straits of Tiran or Ras Mohammed National Park — full scuba equipment, professional dive guide, buffet lunch, and hotel transfers included.",
       "category": "Sea",
       "duration": "Full Day (8 Hours)",
       "price": 75,
@@ -658,9 +658,9 @@
     {
       "id": "padi-diving-courses-egypt",
       "title": "PADI Diving Courses in Hurghada & Sharm El Sheikh",
-      "description": "Learn to dive in the Red Sea with certified PADI instructors â€” Open Water Diver, Advanced Open Water, or Discover Scuba Diving with full equipment & certification included.",
+      "description": "Learn to dive in the Red Sea with certified PADI instructors — Open Water Diver, Advanced Open Water, or Discover Scuba Diving with full equipment & certification included.",
       "category": "Sea",
-      "duration": "1â€“4 Days",
+      "duration": "1–4 Days",
       "price": 415,
       "location": "Hurghada",
       "groupSize": "Small Training Group",
@@ -669,23 +669,23 @@
     {
       "id": "nile-cruise-luxor-to-aswan-4-days",
       "title": "Nile Cruise Luxor to Aswan: 4 Days / 3 Nights",
-      "description": "Classic 4-Day, 3-Night Nile cruise from Luxor to Aswan â€” Karnak, Luxor Temple, Valley of the Kings, Hatshepsut, Edfu, Kom Ombo, and Philae with full board.",
+      "description": "Classic 4-Day, 3-Night Nile cruise from Luxor to Aswan — Karnak, Luxor Temple, Valley of the Kings, Hatshepsut, Edfu, Kom Ombo, and Philae with full board.",
       "category": "Cruise",
       "duration": "4 Days / 3 Nights",
       "price": 380,
       "location": "Luxor",
-      "groupSize": "Cruise Ship (3â˜…/4â˜…/5â˜…)",
+      "groupSize": "Cruise Ship (3★/4★/5★)",
       "availability": "Mondays & Fridays Departures"
     },
     {
       "id": "nile-cruise-aswan-to-luxor-4-days",
       "title": "Nile Cruise Aswan to Luxor: 4 Days / 3 Nights",
-      "description": "Sail north along the Nile from Aswan to Luxor â€” Philae Temple, High Dam, Kom Ombo, Edfu, Karnak, Luxor Temple, and Valley of the Kings with full board.",
+      "description": "Sail north along the Nile from Aswan to Luxor — Philae Temple, High Dam, Kom Ombo, Edfu, Karnak, Luxor Temple, and Valley of the Kings with full board.",
       "category": "Cruise",
       "duration": "4 Days / 3 Nights",
       "price": 345,
       "location": "Aswan",
-      "groupSize": "Cruise Ship (3â˜…/4â˜…/5â˜…)",
+      "groupSize": "Cruise Ship (3★/4★/5★)",
       "availability": "Wednesdays & Fridays Departures"
     },
     {

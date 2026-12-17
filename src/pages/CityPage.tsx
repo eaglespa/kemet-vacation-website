@@ -1,6 +1,8 @@
 import { useParams, Link } from 'react-router';
 import { useApp } from '@/context/AppContext';
 import { trips } from '@/data/trips';
+import { localizeTrip } from '@/data/localizedContent';
+import { longformText } from '@/data/longformContent';
 import {
   Clock,
   MapPin,
@@ -96,7 +98,7 @@ const toTitleCase = (str: string) =>
 
 export default function CityPage() {
   const { cityName } = useParams();
-  const { t, formatPrice, wishlist, toggleWishlist, setIsWhatsAppOpen, setSelectedTrip } = useApp();
+  const { t, language, formatPrice, wishlist, toggleWishlist, setIsWhatsAppOpen, setSelectedTrip } = useApp();
 
   const cleanCity = cityName ? decodeURIComponent(cityName).replace(/-/g, ' ').trim() : '';
   const searchCity = cleanCity.toLowerCase();
@@ -174,7 +176,7 @@ export default function CityPage() {
             >
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-cyan-500/20 via-teal-500/20 to-blue-500/20 border border-cyan-400/30 text-cyan-300 font-bold text-xs uppercase tracking-widest mb-4 shadow-sm backdrop-blur-md">
                 <MapPin className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-                <span>Exclusive Destination Guide</span>
+                <span>{longformText(language, 'cityGuide')}</span>
               </div>
 
               <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-white mb-4 tracking-tight drop-shadow-lg">
@@ -186,13 +188,12 @@ export default function CityPage() {
                     WebkitTextFillColor: 'transparent',
                   }}
                 >
-                  Trips & Tours
+                  {t('trips.title')}
                 </span>
               </h1>
 
               <p className="text-lg md:text-xl text-slate-300 max-w-2xl leading-relaxed">
-                Discover hand-crafted VIP journeys, private historical excursions, and Mediterranean coastal retreats in{' '}
-                <span className="font-bold text-amber-300">{displayName}</span>.
+{longformText(language, 'cityDiscover', { city: displayName })}
               </p>
 
               {/* Stats row */}
@@ -205,7 +206,7 @@ export default function CityPage() {
                 >
                   <div className="px-4 py-2 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 flex items-center gap-2 text-xs font-bold text-slate-200 shadow-sm">
                     <Sparkles className="w-4 h-4 text-amber-400" />
-                    <span>{cityTrips.length} Curated {cityTrips.length === 1 ? 'Experience' : 'Experiences'}</span>
+                    <span>{longformText(language, 'cityCurated', { n: cityTrips.length })}</span>
                   </div>
                   <div className="px-4 py-2 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 flex items-center gap-2 text-xs font-bold text-slate-200 shadow-sm">
                     <MapPin className="w-4 h-4 text-amber-400" />
@@ -213,7 +214,7 @@ export default function CityPage() {
                   </div>
                   <div className="px-4 py-2 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 flex items-center gap-2 text-xs font-bold text-slate-200 shadow-sm">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                    <span>Confirmed on WhatsApp</span>
+                    <span>{longformText(language, 'cityInstant')}</span>
                   </div>
                 </motion.div>
               )}
@@ -227,6 +228,7 @@ export default function CityPage() {
               >
                 <AnimatePresence>
                   {cityTrips.map((trip, i) => {
+                    const lt = localizeTrip(trip, language);
                     const theme = categoryThemeMap[trip.category] || defaultTheme;
                     const CategoryIcon = theme.icon;
                     const isWishlisted = Array.isArray(wishlist) && wishlist.includes(trip.id);
@@ -257,7 +259,7 @@ export default function CityPage() {
                             <Link to={`/trip/${trip.id}`} className="block w-full h-full">
                               <img
                                 src={trip.image}
-                                alt={t('alt.trip', { title: trip.title })}
+                                alt={t('alt.trip', { title: lt.title })}
                                 loading="lazy"
                                 width={400}
                                 height={240}
@@ -275,7 +277,7 @@ export default function CityPage() {
                             <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5 z-10 pointer-events-none">
                               <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold text-white shadow-md backdrop-blur-md bg-gradient-to-r ${theme.badgeGradient}`}>
                                 <CategoryIcon className="w-3 h-3 text-white" />
-                                {trip.category}
+                                {t(`trips.filter.${trip.category.toLowerCase()}`) || trip.category}
                               </span>
                               {trip.hot && (
                                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold text-white bg-gradient-to-r from-red-600 via-rose-500 to-orange-500 shadow-lg shadow-red-500/30 animate-pulse">
@@ -288,7 +290,7 @@ export default function CityPage() {
                             {/* Wishlist Heart — Top Right */}
                             <button
                               onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleWishlist(trip.id); }}
-                              title={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+                              title={isWishlisted ? t('wishlist.saved') : t('wishlist.save')}
                               aria-label="Toggle Wishlist"
                               className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/80 hover:bg-white backdrop-blur-md flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-115 active:scale-90 z-20 group/heart"
                             >
@@ -311,7 +313,7 @@ export default function CityPage() {
                                   <span className={`text-lg font-black bg-gradient-to-r ${theme.priceGradient} bg-clip-text text-transparent leading-none`}>
                                     {formatPrice(trip.price)}
                                   </span>
-                                  <span className="text-[10px] font-semibold text-slate-500 ml-0.5">/person</span>
+                                  <span className="text-[10px] font-semibold text-slate-500 ml-0.5">{t('trip.perPerson')}</span>
                                 </div>
                               </div>
                             </div>
@@ -323,30 +325,30 @@ export default function CityPage() {
                             <div className="flex items-center gap-2 mb-3">
                               <span className="inline-flex items-center gap-1 bg-blue-50/90 text-blue-700 border border-blue-200/70 rounded-lg px-2.5 py-1 text-[11px] font-bold">
                                 <Clock className="w-3 h-3 text-blue-500" />
-                                {trip.duration}
+                                {lt.duration}
                               </span>
                               <span className="inline-flex items-center gap-1 bg-emerald-50/90 text-emerald-700 border border-emerald-200/70 rounded-lg px-2.5 py-1 text-[11px] font-bold">
                                 <MapPin className="w-3 h-3 text-emerald-500" />
-                                <span className="truncate max-w-[110px]">{trip.location}</span>
+                                <span className="truncate max-w-[110px]">{lt.location}</span>
                               </span>
                             </div>
 
                             {/* Title */}
                             <Link to={`/trip/${trip.id}`} className="block mb-2">
                               <h3 className={`text-slate-900 font-bold text-base md:text-lg leading-snug line-clamp-1 transition-colors duration-300 ${theme.titleHover}`}>
-                                {trip.title}
+                                {lt.title}
                               </h3>
                             </Link>
 
                             {/* Description */}
                             <p className="text-slate-600 text-xs leading-relaxed line-clamp-2 mb-4">
-                              {trip.description}
+                              {lt.description}
                             </p>
 
                             {/* Highlights Preview */}
-                            {trip.highlights && trip.highlights.length > 0 && (
+                            {lt.highlights && lt.highlights.length > 0 && (
                               <div className="space-y-1.5 mb-4 bg-slate-50/80 p-2.5 rounded-xl border border-slate-100/80">
-                                {trip.highlights.slice(0, 2).map((hl, idx) => (
+                                {lt.highlights.slice(0, 2).map((hl, idx) => (
                                   <div key={idx} className="flex items-center gap-1.5 text-[11px] text-slate-700 font-medium">
                                     <CheckCircle2 className="w-3.5 h-3.5 text-teal-500 shrink-0" />
                                     <span className="truncate">{hl}</span>
@@ -371,8 +373,8 @@ export default function CityPage() {
                                 <Link
                                   to={`/trip/${trip.id}`}
                                   className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition-all duration-300 hover:scale-105"
-                                  title="View Trip Details"
-                                  aria-label="View Trip Details"
+                                  title={t('trips.details')}
+                                  aria-label={t('trips.details')}
                                 >
                                   <ArrowRight className="w-4 h-4 text-slate-700" />
                                 </Link>
