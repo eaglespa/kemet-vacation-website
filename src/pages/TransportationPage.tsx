@@ -158,7 +158,7 @@ Thank you! I look forward to your confirmation. 🙏`;
     "provider": {
       "@type": "TravelAgency",
       "name": "KEMET VACATION",
-      "telephone": "+201224278490",
+      "telephone": "+201065206833",
       "url": "https://kemetvacation.com",
       "image": "https://kemetvacation.com/logo.jpg"
     },
