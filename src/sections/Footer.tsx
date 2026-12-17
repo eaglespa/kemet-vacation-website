@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router';
 import { useApp } from '@/context/AppContext';
-import { Mail, Phone, MapPin, Instagram, Facebook, Youtube, ChevronRight, CheckCircle2, Shield, Star } from 'lucide-react';
+import { Phone, MapPin, Instagram, Facebook, Youtube, ChevronRight, CheckCircle2, Shield, Star } from 'lucide-react';
 
 const socialLinks = [
   {
@@ -310,20 +310,7 @@ export default function Footer() {
                 <a href="tel:+201131312402" className="text-white/40 hover:text-gold text-sm transition-colors">
                   +20 113 131 2402
                 </a>
-              </li>
-              <li className="flex items-center gap-3 group">
-                <motion.div
-                  whileHover={{ scale: 1.2 }}
-                  className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                  style={{ background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.2)' }}
-                >
-                  <Mail className="w-4 h-4 text-gold" />
-                </motion.div>
-                <a href="mailto:hello@kemetvacation.com" className="text-white/40 hover:text-gold text-sm transition-colors">
-                  hello@kemetvacation.com
-                </a>
-              </li>
-            </ul>
+              </li>            </ul>
           </div>
         </div>
 
