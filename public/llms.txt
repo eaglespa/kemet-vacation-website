@@ -32,7 +32,7 @@
 ## Services & Key Facts
 - 52 curated luxury travel experiences across Egypt (base prices from €30 to €740 EUR per person)
 - Accepted payment currencies: USD, EUR, GBP, EGP (display conversion available in USD, EUR, GBP, EGP, RUB, CNY, JPY, AUD, CAD, CHF)
-- 31 UI languages in the language switcher (primary full-SEO locales: EN, AR, DE, FR, ES, RU)
+- Multilingual UI in the language switcher (primary full-SEO locales: EN, AR, DE, FR, ES, RU)
 - Licensed Egyptologist guides and PADI/CMAS certified diving instructors
 - Private air-conditioned VIP transfers included with most experiences
 

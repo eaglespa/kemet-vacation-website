@@ -5,7 +5,6 @@ import {
   X, 
   MapPin, 
   Clock, 
-  Star, 
   Sparkles, 
   ArrowRight, 
   SlidersHorizontal,
@@ -276,10 +275,6 @@ export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({ isOpen, onClos
                             <span>•</span>
                             <span className="flex items-center gap-1">
                               <Clock className="w-3 h-3 text-slate-400" /> {trip.duration}
-                            </span>
-                            <span>•</span>
-                            <span className="flex items-center gap-1 text-emerald-400 font-semibold">
-                              <Star className="w-3 h-3 fill-amber-400 text-amber-400" /> {trip.rating} ({trip.reviews})
                             </span>
                           </div>
 

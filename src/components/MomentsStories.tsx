@@ -39,9 +39,9 @@ const STORIES: MomentStory[] = [
     videoUrl: '/videos/1.mp4',
     poster: '/images/dolphin-tour.jpg',
     avatar: '/images/dolphin-tour.jpg',
-    guest: 'Sophia & Marcus • London 🇬🇧',
-    caption: 'Swimming alongside wild spinner dolphins in the crystal turquoise lagoons of Hurghada.',
-    tripId: 'hurg-dolphin-swim',
+    guest: 'Dolphin House · Hurghada',
+    caption: 'Snorkeling the Red Sea reefs of Dolphin House, where wild dolphins are often seen.',
+    tripId: 'dolphin-house-snorkeling-trip-hurghada',
     whatsappInquiry: 'Private Dolphin Swimming Excursion in Hurghada'
   },
   {
@@ -51,9 +51,9 @@ const STORIES: MomentStory[] = [
     videoUrl: '/videos/2.mp4',
     poster: '/images/hot-air-balloon.jpg',
     avatar: '/images/hot-air-balloon.jpg',
-    guest: 'Elena & Julian • Zurich 🇨🇭',
+    guest: 'Hot Air Balloon · Luxor',
     caption: 'Drifting quietly over the Valley of the Kings as dawn illuminates the Nile and pharaonic temples.',
-    tripId: 'lux-sunrise-balloon',
+    tripId: 'hot-air-balloon-ride-luxor-sunrise',
     whatsappInquiry: 'Private Sunrise Hot Air Balloon Flight in Luxor'
   },
   {
@@ -63,9 +63,9 @@ const STORIES: MomentStory[] = [
     videoUrl: '/videos/3.mp4',
     poster: '/images/pyramids.jpg',
     avatar: '/images/pyramids.jpg',
-    guest: 'Alexander V. • Monaco 🇲🇨',
-    caption: 'Private golden hour access standing before King Khufu’s Great Pyramid with zero crowds.',
-    tripId: 'cairo-vip-pyramids-gem',
+    guest: 'Pyramids & GEM · Cairo',
+    caption: 'The Pyramids of Giza and the Grand Egyptian Museum in one Cairo day.',
+    tripId: 'cairo-pyramids-grand-egyptian-museum-gem',
     whatsappInquiry: 'Private VIP Giza Pyramids & Grand Egyptian Museum Tour'
   },
   {
@@ -75,9 +75,9 @@ const STORIES: MomentStory[] = [
     videoUrl: '/videos/Vacation.mp4',
     poster: '/images/yacht-charter.jpg',
     avatar: '/images/yacht-charter.jpg',
-    guest: 'The Al-Maktoum Family • Dubai 🇦🇪',
-    caption: 'Full-day 60ft luxury motor yacht charter to Orange Bay with private chef and champagne.',
-    tripId: 'hurg-private-yacht-charter',
+    guest: 'Orange Bay · Red Sea',
+    caption: 'A yacht day to Orange Bay and the Giftun Island reefs from Hurghada.',
+    tripId: 'pirates-yacht-orange-bay-hurghada',
     whatsappInquiry: 'Private Luxury Yacht Charter in Hurghada'
   },
   {
@@ -87,9 +87,9 @@ const STORIES: MomentStory[] = [
     videoUrl: '/videos/sitebg.mp4',
     poster: '/images/desert-safari.jpg',
     avatar: '/images/desert-safari.jpg',
-    guest: 'Christian & Clara • Munich 🇩🇪',
-    caption: 'Private sunset 4x4 Land Cruiser dune safari leading to an authentic candlelit Bedouin feast.',
-    tripId: 'hurg-super-safari',
+    guest: 'Super Safari · Hurghada Desert',
+    caption: 'Quad, buggy and jeep safari into the Eastern Desert with a Bedouin dinner.',
+    tripId: 'hurghada-super-safari-quad-buggy-jeep-bbq',
     whatsappInquiry: 'Private VIP Desert Safari & Stargazing Dinner'
   }
 ];
@@ -156,7 +156,7 @@ export default function MomentsStories() {
     const rawNumber = whatsappNumbers[0] || '+201131312402';
     const cleanNumber = rawNumber.replace(/[^0-9]/g, '');
     const msg = encodeURIComponent(
-      `Hello VIP Concierge! ✨\n\nI was watching the guest moments reel for *${story.title}* (${story.location}).\n\nI would like to reserve this private VIP experience. Please share available dates and pricing!`
+      `Hello VIP Concierge! ✨\n\nI was watching the experience highlights for *${story.title}* (${story.location}).\n\nI would like to reserve this private VIP experience. Please share available dates and pricing!`
     );
     window.open(`https://wa.me/${cleanNumber}?text=${msg}`, '_blank');
   };
@@ -172,7 +172,7 @@ export default function MomentsStories() {
               <span>VIP Stories</span>
             </div>
             <div className="text-xs text-slate-400 font-medium whitespace-nowrap">
-              Real Guest Moments
+              Experience Highlights
             </div>
           </div>
 

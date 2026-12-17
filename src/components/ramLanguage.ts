@@ -240,7 +240,6 @@ export function localizedTripSummary(trip: TripLike, lang: string, labels: Price
     const c = localizeCategory(trip.category, lang);
     parts.push(frame ? `${frame.category}: ${c}` : c);
   }
-  if (trip.rating) parts.push(`★ ${trip.rating}`);
   if (trip.price && trip.price > 0) parts.push(`${labels.from} ${labels.formatPrice(trip.price)} ${labels.perPerson}`);
   return parts.filter(Boolean).join(' · ');
 }
@@ -256,7 +255,6 @@ export function localizedPackageSummary(pkg: PackageLike, lang: string, labels: 
   if (Array.isArray(pkg.destinations) && pkg.destinations.length) {
     parts.push(frame ? `${frame.location}: ${pkg.destinations.join(', ')}` : pkg.destinations.join(', '));
   }
-  if (pkg.rating) parts.push(`★ ${pkg.rating}`);
   if (price && price > 0) parts.push(`${labels.from} ${labels.formatPrice(price)} ${labels.perPerson}`);
   return parts.filter(Boolean).join(' · ');
 }

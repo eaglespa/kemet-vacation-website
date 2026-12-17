@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router';
 import { useApp } from '@/context/AppContext';
-import { Phone, MapPin, Instagram, Facebook, Youtube, ChevronRight, CheckCircle2, Shield, Star } from 'lucide-react';
+import { Phone, MapPin, Instagram, Facebook, Youtube, ChevronRight, CheckCircle2, Shield } from 'lucide-react';
 
 const socialLinks = [
   {
@@ -32,8 +32,8 @@ const socialLinks = [
 
 const trustBadges = [
   { icon: Shield, label: 'SSL Secured', color: '#4ade80' },
-  { icon: Star, label: 'Top Rated', color: '#D4AF37' },
-  { icon: CheckCircle2, label: 'Verified Agency', color: '#63B3ED' },
+  { icon: MapPin, label: 'Hurghada Based', color: '#D4AF37' },
+  { icon: CheckCircle2, label: 'WhatsApp Booking', color: '#63B3ED' },
 ];
 
 export default function Footer() {
@@ -183,7 +183,7 @@ export default function Footer() {
             <ul className="space-y-3">
               {[
                 { label: t('nav.trips'), id: 'trips' },
-                { label: t('nav.offers'), id: 'offers' },
+                { label: t('nav.vip_packages', 'VIP Packages'), id: 'vip-packages' },
                 { label: t('nav.services'), id: 'services' },
                 { label: t('nav.ai.planner'), id: 'planner' },
                 { label: t('nav.gallery'), id: 'gallery' }

@@ -1,6 +1,6 @@
 {
   "name": "RAM",
-  "generatedAt": "2026-12-17T22:23:10.820Z",
+  "generatedAt": "2026-12-17T23:39:20.667Z",
   "refresh": "twice daily (GitHub Action cron + build-time regeneration + 12h runtime cache)",
   "whatsapp": "+201131312402",
   "languages": [
@@ -123,8 +123,6 @@
       "category": "Historical",
       "duration": "Full Day (8-10 Hours)",
       "price": 85,
-      "rating": 4.9,
-      "reviews": 168,
       "location": "Alexandria",
       "groupSize": "Private / 2-8 people",
       "availability": "Daily"
@@ -136,8 +134,6 @@
       "category": "Relaxation",
       "duration": "Full Day",
       "price": 75,
-      "rating": 4.8,
-      "reviews": 94,
       "location": "Alexandria",
       "groupSize": "2-6 people",
       "availability": "Daily"
@@ -149,8 +145,6 @@
       "category": "Historical",
       "duration": "Full Day",
       "price": 375,
-      "rating": 5,
-      "reviews": 184,
       "location": "Cairo",
       "groupSize": "2-8 people",
       "availability": "Daily"
@@ -162,8 +156,6 @@
       "category": "Historical",
       "duration": "Full Day",
       "price": 59,
-      "rating": 4.9,
-      "reviews": 142,
       "location": "Cairo",
       "groupSize": "2-10 people",
       "availability": "Daily"
@@ -175,8 +167,6 @@
       "category": "Historical",
       "duration": "Full Day",
       "price": 85,
-      "rating": 4.8,
-      "reviews": 216,
       "location": "Alexandria",
       "groupSize": "2-8 people",
       "availability": "Daily"
@@ -188,8 +178,6 @@
       "category": "Historical",
       "duration": "Full Day",
       "price": 52,
-      "rating": 4.9,
-      "reviews": 320,
       "location": "Cairo",
       "groupSize": "2-10 people",
       "availability": "Daily"
@@ -201,8 +189,6 @@
       "category": "Historical",
       "duration": "Full Day",
       "price": 52,
-      "rating": 4.9,
-      "reviews": 435,
       "location": "Cairo",
       "groupSize": "2-8 people",
       "availability": "Daily"
@@ -214,8 +200,6 @@
       "category": "Historical",
       "duration": "Full Day",
       "price": 48,
-      "rating": 4.9,
-      "reviews": 188,
       "location": "Cairo",
       "groupSize": "2-8 people",
       "availability": "Daily"
@@ -227,8 +211,6 @@
       "category": "Cruise",
       "duration": "3 hours",
       "price": 69,
-      "rating": 4.8,
-      "reviews": 275,
       "location": "Cairo",
       "groupSize": "Individual / Groups",
       "availability": "Daily evening"
@@ -240,8 +222,6 @@
       "category": "Adventure",
       "duration": "Full Day",
       "price": 69,
-      "rating": 4.8,
-      "reviews": 195,
       "location": "Cairo",
       "groupSize": "2-8 people",
       "availability": "Daily"
@@ -253,8 +233,6 @@
       "category": "Historical",
       "duration": "Full Day",
       "price": 62,
-      "rating": 4.9,
-      "reviews": 380,
       "location": "Cairo",
       "groupSize": "Small group (up to 7 people)",
       "availability": "Daily"
@@ -266,8 +244,6 @@
       "category": "Historical",
       "duration": "2 hours",
       "price": 47,
-      "rating": 4.8,
-      "reviews": 290,
       "location": "Cairo",
       "groupSize": "Individual / Groups",
       "availability": "Daily evening"
@@ -279,8 +255,6 @@
       "category": "Historical",
       "duration": "Full Day",
       "price": 115,
-      "rating": 4.9,
-      "reviews": 284,
       "location": "Hurghada",
       "groupSize": "Private (up to 7 people)",
       "availability": "Daily"
@@ -292,8 +266,6 @@
       "category": "Historical",
       "duration": "Full Day",
       "price": 95,
-      "rating": 4.9,
-      "reviews": 412,
       "location": "Hurghada",
       "groupSize": "Small group (up to 7 people)",
       "availability": "Daily"
@@ -305,8 +277,6 @@
       "category": "Adventure",
       "duration": "3 hours",
       "price": 30,
-      "rating": 4.8,
-      "reviews": 540,
       "location": "Hurghada",
       "groupSize": "2-15 people (Single & Double Quads available)",
       "availability": "Daily (Morning departure)"
@@ -318,8 +288,6 @@
       "category": "Historical",
       "duration": "2 Days / 1 Night",
       "price": 209,
-      "rating": 4.9,
-      "reviews": 347,
       "location": "Hurghada",
       "groupSize": "Small group",
       "availability": "Daily"
@@ -331,8 +299,6 @@
       "category": "Sea",
       "duration": "Full Day (approx. 8 hours)",
       "price": 39,
-      "rating": 4.8,
-      "reviews": 620,
       "location": "Hurghada",
       "groupSize": "Group (shared boat)",
       "availability": "Daily"
@@ -344,8 +310,6 @@
       "category": "Historical",
       "duration": "Full Day",
       "price": 345,
-      "rating": 4.9,
-      "reviews": 318,
       "location": "Hurghada",
       "groupSize": "Small group (up to 7 people)",
       "availability": "Daily (subject to flight schedule)"
@@ -357,8 +321,6 @@
       "category": "Historical",
       "duration": "Full Day (approx. 14 hours)",
       "price": 150,
-      "rating": 4.9,
-      "reviews": 198,
       "location": "Hurghada",
       "groupSize": "Private / Small group",
       "availability": "Daily"
@@ -370,8 +332,6 @@
       "category": "Sea",
       "duration": "Full Day",
       "price": 35,
-      "rating": 4.8,
-      "reviews": 710,
       "location": "Hurghada",
       "groupSize": "Group (shared boat)",
       "availability": "Daily"
@@ -383,8 +343,6 @@
       "category": "Historical",
       "duration": "Full Day",
       "price": 54,
-      "rating": 4.9,
-      "reviews": 183,
       "location": "Hurghada",
       "groupSize": "Private / Small group",
       "availability": "Daily"
@@ -396,8 +354,6 @@
       "category": "Adventure",
       "duration": "6-7 hours (Afternoon & Evening)",
       "price": 39,
-      "rating": 4.8,
-      "reviews": 865,
       "location": "Hurghada",
       "groupSize": "Group",
       "availability": "Daily (Afternoon departure)"
@@ -409,8 +365,6 @@
       "category": "Sea",
       "duration": "Full Day",
       "price": 39,
-      "rating": 4.8,
-      "reviews": 580,
       "location": "Hurghada",
       "groupSize": "Group (shared boat)",
       "availability": "Daily"
@@ -422,8 +376,6 @@
       "category": "Historical",
       "duration": "Full Day (approx. 14+ hours)",
       "price": 135,
-      "rating": 4.9,
-      "reviews": 267,
       "location": "Hurghada",
       "groupSize": "Private group",
       "availability": "Daily"
@@ -435,8 +387,6 @@
       "category": "Historical",
       "duration": "Full Day (approx. 14+ hours)",
       "price": 99,
-      "rating": 4.8,
-      "reviews": 498,
       "location": "Hurghada",
       "groupSize": "Small group (shared bus)",
       "availability": "Daily"
@@ -448,8 +398,6 @@
       "category": "Historical",
       "duration": "2 Days / 1 Night",
       "price": 265,
-      "rating": 4.9,
-      "reviews": 156,
       "location": "Hurghada",
       "groupSize": "Private group",
       "availability": "Daily"
@@ -461,8 +409,6 @@
       "category": "Historical",
       "duration": "Full Day",
       "price": 255,
-      "rating": 4.9,
-      "reviews": 210,
       "location": "Luxor",
       "groupSize": "Private / Small group",
       "availability": "Daily (subject to flight schedule)"
@@ -474,8 +420,6 @@
       "category": "Historical",
       "duration": "Full Day",
       "price": 89,
-      "rating": 4.9,
-      "reviews": 174,
       "location": "Luxor",
       "groupSize": "Private / Small group",
       "availability": "Daily"
@@ -487,8 +431,6 @@
       "category": "Historical",
       "duration": "Full Day",
       "price": 69,
-      "rating": 4.8,
-      "reviews": 226,
       "location": "Luxor",
       "groupSize": "Small group (up to 7 people)",
       "availability": "Daily"
@@ -500,8 +442,6 @@
       "category": "Adventure",
       "duration": "3 hours (45â€“60 mins flight)",
       "price": 75,
-      "rating": 4.9,
-      "reviews": 640,
       "location": "Luxor",
       "groupSize": "Group / Private baskets",
       "availability": "Daily at sunrise"
@@ -513,8 +453,6 @@
       "category": "Historical",
       "duration": "2 hours (approx. 75 mins show)",
       "price": 45,
-      "rating": 4.8,
-      "reviews": 320,
       "location": "Luxor",
       "groupSize": "Individual / Groups",
       "availability": "Daily evening"
@@ -526,8 +464,6 @@
       "category": "Historical",
       "duration": "Half Day (approx. 4 hours)",
       "price": 62,
-      "rating": 4.9,
-      "reviews": 390,
       "location": "Luxor",
       "groupSize": "Private group",
       "availability": "Daily morning"
@@ -539,8 +475,6 @@
       "category": "Historical",
       "duration": "Half Day (approx. 4â€“5 hours)",
       "price": 62,
-      "rating": 4.9,
-      "reviews": 345,
       "location": "Luxor",
       "groupSize": "Private group",
       "availability": "Daily morning"
@@ -552,8 +486,6 @@
       "category": "Historical",
       "duration": "Full Day (approx. 9â€“10 hours)",
       "price": 135,
-      "rating": 4.9,
-      "reviews": 475,
       "location": "Luxor",
       "groupSize": "Private group",
       "availability": "Daily"
@@ -565,8 +497,6 @@
       "category": "Sea",
       "duration": "5.5 hours (1:00 PM â€“ 6:30 PM)",
       "price": 75,
-      "rating": 4.9,
-      "reviews": 388,
       "location": "Hurghada",
       "groupSize": "Small group / Family",
       "availability": "Wednesdays & Saturdays (1:00 PM â€“ 6:30 PM)"
@@ -578,8 +508,6 @@
       "category": "Historical",
       "duration": "Full Day (12 Hours)",
       "price": 140,
-      "rating": 4.9,
-      "reviews": 172,
       "location": "Luxor",
       "groupSize": "Small group / Private",
       "availability": "Daily (Pickup ~6:00 AM)"
@@ -591,8 +519,6 @@
       "category": "Sea",
       "duration": "Full Day (8 Hours)",
       "price": 108,
-      "rating": 5,
-      "reviews": 246,
       "location": "Sharm El Sheikh",
       "groupSize": "Small group / Yacht",
       "availability": "Daily (Pickup ~8:00 AM)"
@@ -604,8 +530,6 @@
       "category": "Adventure",
       "duration": "2 Days / 1 Night",
       "price": 295,
-      "rating": 4.9,
-      "reviews": 198,
       "location": "Cairo",
       "groupSize": "Small group 4x4",
       "availability": "Daily (Pickup ~7:00 AM)"
@@ -617,8 +541,6 @@
       "category": "Adventure",
       "duration": "3 Days / 2 Nights",
       "price": 640,
-      "rating": 5,
-      "reviews": 132,
       "location": "Cairo",
       "groupSize": "Small group / Private",
       "availability": "Tuesdays & Fridays (Pickup ~6:00 AM)"
@@ -630,8 +552,6 @@
       "category": "Historical",
       "duration": "6 Hours",
       "price": 105,
-      "rating": 4.8,
-      "reviews": 94,
       "location": "Alexandria",
       "groupSize": "Small group / Private",
       "availability": "Daily (Pickup ~8:00 AM)"
@@ -643,8 +563,6 @@
       "category": "Historical",
       "duration": "Full Day (7 Hours)",
       "price": 98,
-      "rating": 4.9,
-      "reviews": 86,
       "location": "Alexandria",
       "groupSize": "Small group / Private",
       "availability": "Daily (Pickup ~7:00 AM)"
@@ -656,8 +574,6 @@
       "category": "Historical",
       "duration": "Full Day (8 Hours)",
       "price": 160,
-      "rating": 5,
-      "reviews": 312,
       "location": "Aswan",
       "groupSize": "Small group / Private",
       "availability": "Daily (Early Pickup ~4:00 AM)"
@@ -669,8 +585,6 @@
       "category": "Historical",
       "duration": "4 Hours",
       "price": 65,
-      "rating": 4.9,
-      "reviews": 164,
       "location": "Aswan",
       "groupSize": "Small group / Private",
       "availability": "Daily (Pickup ~8:00 AM)"
@@ -682,8 +596,6 @@
       "category": "Relaxation",
       "duration": "3â€“4 Hours",
       "price": 55,
-      "rating": 4.9,
-      "reviews": 210,
       "location": "Aswan",
       "groupSize": "Small group / Private",
       "availability": "Daily (Afternoon sailing)"
@@ -695,8 +607,6 @@
       "category": "Sea",
       "duration": "Full Day (8â€“9 Hours)",
       "price": 110,
-      "rating": 4.9,
-      "reviews": 178,
       "location": "Sharm El Sheikh",
       "groupSize": "Small group / Private",
       "availability": "Daily (Pickup ~8:00 AM)"
@@ -708,8 +618,6 @@
       "category": "Adventure",
       "duration": "Full Day (9â€“10 Hours)",
       "price": 110,
-      "rating": 4.9,
-      "reviews": 142,
       "location": "Cairo",
       "groupSize": "Small group / Private",
       "availability": "Daily (Pickup ~7:00 AM)"
@@ -721,8 +629,6 @@
       "category": "Cruise",
       "duration": "4 Days / 3 Nights",
       "price": 740,
-      "rating": 5,
-      "reviews": 420,
       "location": "Luxor",
       "groupSize": "5-Star Cruise Vessel",
       "availability": "Mondays & Fridays departure"
@@ -734,8 +640,6 @@
       "category": "Sea",
       "duration": "Full Day (8 Hours)",
       "price": 70,
-      "rating": 5,
-      "reviews": 294,
       "location": "Hurghada",
       "groupSize": "Certified Divers / Yacht",
       "availability": "Daily (Pickup ~7:30 AM)"
@@ -747,8 +651,6 @@
       "category": "Sea",
       "duration": "Full Day (8 Hours)",
       "price": 75,
-      "rating": 5,
-      "reviews": 318,
       "location": "Sharm El Sheikh",
       "groupSize": "Certified Divers / Yacht",
       "availability": "Daily (Pickup ~7:30 AM)"
@@ -760,8 +662,6 @@
       "category": "Sea",
       "duration": "1â€“4 Days",
       "price": 415,
-      "rating": 5,
-      "reviews": 264,
       "location": "Hurghada",
       "groupSize": "Small Training Group",
       "availability": "Daily Departures"
@@ -773,8 +673,6 @@
       "category": "Cruise",
       "duration": "4 Days / 3 Nights",
       "price": 380,
-      "rating": 4.9,
-      "reviews": 485,
       "location": "Luxor",
       "groupSize": "Cruise Ship (3â˜…/4â˜…/5â˜…)",
       "availability": "Mondays & Fridays Departures"
@@ -786,8 +684,6 @@
       "category": "Cruise",
       "duration": "4 Days / 3 Nights",
       "price": 345,
-      "rating": 4.9,
-      "reviews": 412,
       "location": "Aswan",
       "groupSize": "Cruise Ship (3â˜…/4â˜…/5â˜…)",
       "availability": "Wednesdays & Fridays Departures"
@@ -825,8 +721,7 @@
     {
       "id": "offer-1",
       "title": "Abu Simbel Private Flight Offer (Save 10%)",
-      "category": "Travel Guide",
-      "rating": 5
+      "category": "Travel Guide"
     }
   ],
   "packages": [
@@ -835,36 +730,28 @@
       "title": "The Grand Pharaohs & Red Sea Riviera Odyssey",
       "tagline": "The Ultimate 10-Day Egypt Expedition: Private Pyramids, 5★ Luxury Dahabiya Nile Cruise & Hurghada Private Yacht",
       "duration": "10 Days / 9 Nights",
-      "price": 3450,
-      "originalPrice": 4200,
-      "rating": 4.98
+      "price": 3450
     },
     {
       "id": "golden-nile-7d",
       "title": "King Tut & The Golden Nile Expedition",
       "tagline": "7 Days of Pure Royal History: Cairo Pyramids, Valley of Kings & Aswan Sanctuary",
       "duration": "7 Days / 6 Nights",
-      "price": 2450,
-      "originalPrice": 2950,
-      "rating": 4.96
+      "price": 2450
     },
     {
       "id": "red-sea-marine-6d",
       "title": "Red Sea Royal Marine & Desert Oasis Escape",
       "tagline": "6 Days of Pure Marine Luxury: Private Yachting, Wild Dolphins, Coral Lagoons & Desert Glamping",
       "duration": "6 Days / 5 Nights",
-      "price": 1850,
-      "originalPrice": 2250,
-      "rating": 4.97
+      "price": 1850
     },
     {
       "id": "sinai-sacred-5d",
       "title": "Sinai Holy Peaks & Red Sea Blue Sanctuary",
       "tagline": "5 Days in South Sinai: St. Catherine UNESCO Monastery, Mount Sinai Sunrise & Ras Mohammed Reefs",
       "duration": "5 Days / 4 Nights",
-      "price": 1650,
-      "originalPrice": 1990,
-      "rating": 4.95
+      "price": 1650
     }
   ],
   "transportation": [

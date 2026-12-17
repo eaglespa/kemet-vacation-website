@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '@/context/AppContext';
 import { trips } from '@/data/trips';
-import { Sparkles, Wallet, Heart, Calendar, Users, ChevronRight, Loader2, MapPin, Clock, Star, Zap, Brain, Wand2 } from 'lucide-react';
+import { Sparkles, Wallet, Heart, Calendar, Users, ChevronRight, Loader2, MapPin, Clock, Zap, Brain, Wand2 } from 'lucide-react';
 import { Link } from 'react-router';
 
 export default function AIPlanner() {
@@ -473,10 +473,6 @@ export default function AIPlanner() {
                           </div>
                           <div className="flex items-center justify-between mt-2">
                             <span className="text-gold font-black text-lg">{formatPrice(trip.price)}</span>
-                            <div className="flex items-center gap-1">
-                              <Star className="w-3 h-3 text-gold fill-gold" />
-                              <span className="text-white/50 text-sm">{trip.rating}</span>
-                            </div>
                           </div>
                         </div>
                         <ChevronRight className="w-5 h-5 text-white/20 self-center group-hover:text-gold group-hover:translate-x-1 transition-all duration-300 flex-shrink-0" />

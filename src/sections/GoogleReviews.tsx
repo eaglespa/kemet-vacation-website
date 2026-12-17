@@ -1,80 +1,74 @@
-import { Star, ExternalLink, Quote, Sparkles, CheckCircle2 } from 'lucide-react';
+import { MessageCircle, Sparkles, CheckCircle2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const reviews = [
   {
     id: 1,
-    name: "Sophie & Marcus",
-    country: "🇩🇪 Germany",
-    text: "The yacht cruise was the highlight of our honeymoon. Professional crew, stunning reefs, and the sunset champagne moment was pure magic. KEMET VACATION exceeded every expectation.",
-    rating: 5,
-    trip: "Red Sea Yacht Cruise",
-    platform: "Google",
-    avatar: "SM",
-    date: "March 2026"
+    name: "Choose Your Trip",
+    country: "52 trips across Egypt",
+    text: "Browse Cairo, Luxor, Aswan, Alexandria and Red Sea trips with the price, duration, highlights and what is included shown on every trip page.",
+    trip: "Step 1 · Explore",
+    platform: "Website",
+    avatar: "01",
+    date: "Step 1"
   },
   {
     id: 2,
-    name: "Ivan Petrov",
-    country: "🇷🇺 Russia",
-    text: "I've traveled worldwide, but the Pyramids day trip with KEMET VACATION was exceptional. Our guide knew every secret of ancient Egypt. Worth every penny.",
-    rating: 5,
-    trip: "Pyramids Day Trip",
-    platform: "TripAdvisor",
-    avatar: "IP",
-    date: "February 2026"
+    name: "Ask RAM or WhatsApp",
+    country: "Real answers before you commit",
+    text: "Ask RAM, our AI concierge, or message us on WhatsApp at +20 113 131 2402 with your date, number of guests and hotel name.",
+    trip: "Step 2 · Ask",
+    platform: "WhatsApp",
+    avatar: "02",
+    date: "Step 2"
   },
   {
     id: 3,
-    name: "Emma Richardson",
-    country: "🇬🇧 United Kingdom",
-    text: "The Nile cruise was like stepping back in time, but with 5-star comfort. Waking up to temple views from my suite window - unforgettable. Ram the AI concierge made planning effortless.",
-    rating: 5,
-    trip: "Nile Cruise: Luxor to Aswan",
-    platform: "Booking.com",
-    avatar: "ER",
-    date: "January 2026"
+    name: "We Check Availability",
+    country: "No instant-confirmation promises",
+    text: "Our team checks real availability for your date and confirms the final price with you on WhatsApp before anything is booked.",
+    trip: "Step 3 · Confirm",
+    platform: "WhatsApp",
+    avatar: "03",
+    date: "Step 3"
   },
   {
     id: 4,
-    name: "Hans Weber",
-    country: "🇨🇭 Switzerland",
-    text: "Desert safari was pure adrenaline! Dune bashing, sandboarding, then a Bedouin dinner under a million stars. Perfectly organized from start to finish.",
-    rating: 5,
-    trip: "Sunset Desert Safari",
-    platform: "GetYourGuide",
-    avatar: "HW",
-    date: "April 2026"
+    name: "Pickup Details Shared",
+    country: "As listed on your trip",
+    text: "Once confirmed, we share your pickup time and meeting details. Hotel pickup is included where your trip page says it is included.",
+    trip: "Step 4 · Prepare",
+    platform: "WhatsApp",
+    avatar: "04",
+    date: "Step 4"
   },
   {
     id: 5,
-    name: "Ahmed Al-Mansoori",
-    country: "🇦🇪 UAE",
-    text: "The private VIP concierge service in Cairo was flawless. They handled every detail from airport fast-track to private viewings at the museum. Truly 5-star luxury.",
-    rating: 5,
-    trip: "VIP Cairo Experience",
-    platform: "Google",
-    avatar: "AA",
-    date: "March 2026"
+    name: "Enjoy Your Day",
+    country: "Guides and transfers as booked",
+    text: "Travel with the guide, transfers, entrance tickets and meals exactly as listed in the included section of the trip you booked.",
+    trip: "Step 5 · Travel",
+    platform: "On Trip",
+    avatar: "05",
+    date: "Step 5"
   },
   {
     id: 6,
-    name: "Laura Rossi",
-    country: "🇮🇹 Italy",
-    text: "Diving in the Red Sea with KEMET VACATION's master instructors changed my life. The equipment was brand new, and they took us to reefs with zero crowds.",
-    rating: 5,
-    trip: "Red Sea Scuba Diving",
-    platform: "TripAdvisor",
-    avatar: "LR",
-    date: "April 2026"
+    name: "Clear Terms",
+    country: "Read before you book",
+    text: "Booking, cancellation and payment terms are published in our Terms of Service, and our team will explain anything you ask about on WhatsApp.",
+    trip: "Step 6 · Terms",
+    platform: "Terms",
+    avatar: "06",
+    date: "Step 6"
   }
 ];
 
 const platformColorClasses: Record<string, string> = {
-  'Google': 'text-[#4285F4] bg-[#4285F4]/10 border-[#4285F4]/30',
-  'TripAdvisor': 'text-[#34E0A1] bg-[#34E0A1]/10 border-[#34E0A1]/30',
-  'Booking.com': 'text-[#006CE4] bg-[#006CE4]/10 border-[#006CE4]/30',
-  'GetYourGuide': 'text-[#FF5533] bg-[#FF5533]/10 border-[#FF5533]/30',
+  'Website': 'text-[#4285F4] bg-[#4285F4]/10 border-[#4285F4]/30',
+  'WhatsApp': 'text-[#25D366] bg-[#25D366]/10 border-[#25D366]/30',
+  'On Trip': 'text-[#006CE4] bg-[#006CE4]/10 border-[#006CE4]/30',
+  'Terms': 'text-[#FF5533] bg-[#FF5533]/10 border-[#FF5533]/30',
 };
 
 export default function GoogleReviews() {
@@ -94,7 +88,7 @@ export default function GoogleReviews() {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-400 text-xs font-bold uppercase tracking-widest mb-4 shadow-sm"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span>5-Star Verified Guest Stories</span>
+            <span>Clear Steps, No Surprises</span>
           </motion.div>
 
           <motion.h2
@@ -104,7 +98,7 @@ export default function GoogleReviews() {
             transition={{ delay: 0.1 }}
             className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-5 tracking-tight drop-shadow-lg"
           >
-            What Our Guests <span className="bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 bg-clip-text text-transparent">Celebrate</span>
+            How Booking <span className="bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 bg-clip-text text-transparent">Works</span>
           </motion.h2>
 
           {/* Aggregate rating row */}
@@ -116,25 +110,21 @@ export default function GoogleReviews() {
             className="flex flex-wrap items-center justify-center gap-6 mt-6"
           >
             <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
-              <div className="flex gap-0.5">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 text-amber-400 fill-amber-400" />
-                ))}
-              </div>
-              <span className="text-white font-black text-lg">4.9</span>
-              <span className="text-white/60 text-xs">/ 5.0</span>
+              <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+              <span className="text-white font-black text-lg">52</span>
+              <span className="text-white/60 text-xs">trips across Egypt</span>
             </div>
             <div className="hidden sm:block w-px h-6 bg-white/20" />
             <span className="text-slate-300 text-sm font-medium flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              5,000+ verified traveler reviews
+              Price &amp; availability confirmed on WhatsApp first
             </span>
             <div className="hidden sm:block w-px h-6 bg-white/20" />
             <div className="flex gap-2 items-center flex-wrap justify-center">
-              {['Google', 'TripAdvisor', 'Booking.com', 'GetYourGuide'].map(p => (
+              {['Cairo & Giza', 'Luxor & Aswan', 'Red Sea', 'Alexandria'].map(p => (
                 <span
                   key={p}
-                  className={`text-[10px] font-extrabold px-3 py-1 rounded-xl border backdrop-blur-sm shadow-sm ${platformColorClasses[p]}`}
+                  className="text-[10px] font-extrabold px-3 py-1 rounded-xl border backdrop-blur-sm shadow-sm text-amber-300 bg-amber-400/10 border-amber-400/30"
                 >
                   {p}
                 </span>
@@ -160,18 +150,13 @@ export default function GoogleReviews() {
 
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  {/* Stars */}
-                  <div className="flex gap-1">
-                    {[...Array(review.rating)].map((_, j) => (
-                      <Star key={j} className="w-4 h-4 text-amber-400 fill-amber-400 group-hover:rotate-6 transition-transform duration-300" />
-                    ))}
-                  </div>
-                  <Quote className="w-6 h-6 text-amber-400/30 group-hover:text-amber-400/60 transition-colors" />
+                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">{review.date}</span>
+                  <CheckCircle2 className="w-6 h-6 text-amber-400/30 group-hover:text-amber-400/60 transition-colors" />
                 </div>
 
                 {/* Review text */}
                 <p className="text-slate-200 text-sm leading-relaxed mb-5 font-normal">
-                  "{review.text}"
+                  {review.text}
                 </p>
 
                 {/* Trip badge */}
@@ -190,7 +175,7 @@ export default function GoogleReviews() {
                   </div>
                   <div>
                     <p className="text-white font-bold text-sm">{review.name}</p>
-                    <p className="text-slate-400 text-xs">{review.country} · {review.date}</p>
+                    <p className="text-slate-400 text-xs">{review.country}</p>
                   </div>
                 </div>
                 <span
@@ -203,7 +188,7 @@ export default function GoogleReviews() {
           ))}
         </div>
 
-        {/* CTA to leave review */}
+        {/* CTA to ask on WhatsApp */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -211,13 +196,13 @@ export default function GoogleReviews() {
           className="text-center mt-14"
         >
           <a
-            href="https://g.page/r/vacationinegypt/review"
+            href="https://wa.me/201131312402"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur-xl border border-white/20 text-white hover:text-amber-300 hover:border-amber-400/50 transition-all duration-300 text-sm font-bold shadow-xl hover:scale-105"
           >
-            <ExternalLink className="w-4 h-4" />
-            <span>Read 500+ More Reviews on Google</span>
+            <MessageCircle className="w-4 h-4" />
+            <span>Ask a Question on WhatsApp</span>
           </a>
         </motion.div>
       </div>

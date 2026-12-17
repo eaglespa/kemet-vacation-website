@@ -3,7 +3,7 @@ import { useApp } from '@/context/AppContext';
 import { trips } from '@/data/trips';
 import { localizeTrip, tripUiText } from '@/data/localizedContent';
 import { 
-  Clock, MapPin, ArrowLeft, Heart, CheckCircle2, Star, Users, Calendar, 
+  Clock, MapPin, ArrowLeft, Heart, CheckCircle2, Users, Calendar, 
   ShieldCheck, Zap, Info, ChevronLeft, ChevronRight, Maximize2, X, 
   Sparkles, Camera, Phone, Award, Compass
 } from 'lucide-react';
@@ -138,9 +138,8 @@ export default function TripPage() {
                   </span>
 
                   <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-bold text-amber-300">
-                    <Star className="w-3.5 h-3.5 fill-current text-amber-400" />
-                    <span>{trip.rating}</span>
-                    <span className="text-white/40 font-normal">({trip.reviews} {t('trip.reviews') || 'reviews'})</span>
+                    <Clock className="w-3.5 h-3.5 text-amber-400" />
+                    <span>{trip.duration}</span>
                   </div>
 
                   {trip.hot && (
@@ -403,11 +402,6 @@ export default function TripPage() {
                       </div>
                     </div>
 
-                    {trip.discount && (
-                      <span className="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold border border-emerald-500/30">
-                        {tripUiText(language, 'savePct', { n: trip.discount })}
-                      </span>
-                    )}
                   </div>
 
                   <div className="space-y-2 pt-3 border-t border-white/10 text-xs text-white/70">
@@ -480,8 +474,8 @@ export default function TripPage() {
                         {t(`trips.filter.${sTrip.category.toLowerCase()}`) || sTrip.category}
                       </div>
                       <div className="absolute bottom-3 left-3 flex items-center gap-1 text-xs text-amber-300 font-bold">
-                        <Star className="w-3.5 h-3.5 fill-current" />
-                        <span>{sTrip.rating}</span>
+                        <MapPin className="w-3.5 h-3.5" />
+                        <span>{localizeTrip(sTrip, language).location}</span>
                       </div>
                     </div>
 

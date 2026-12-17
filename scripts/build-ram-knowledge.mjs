@@ -54,8 +54,8 @@ const index = {
   whatsapp: '+201131312402',
   languages,
   pages,
-  trips: entries('src/data/trips.ts', ['title', 'description', 'category', 'duration', 'price', 'rating', 'reviews', 'location', 'groupSize', 'availability']),
-  packages: entries('src/data/packages.ts', ['title', 'tagline', 'duration', 'price', 'originalPrice', 'rating']),
+  trips: entries('src/data/trips.ts', ['title', 'description', 'category', 'duration', 'price', 'location', 'groupSize', 'availability']),
+  packages: entries('src/data/packages.ts', ['title', 'tagline', 'duration', 'price']),
   transportation: entries('src/data/transportation.ts', ['origin', 'from', 'to', 'distance', 'sedanPrice', 'hiacePrice', 'coasterPrice']),
 };
 index.counts = {

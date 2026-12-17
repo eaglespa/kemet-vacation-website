@@ -5,7 +5,6 @@ import { localizeTrip, tripUiText } from '@/data/localizedContent';
 import { 
   Clock, 
   MapPin, 
-  Star, 
   Heart, 
   Waves, 
   Landmark, 
@@ -316,13 +315,6 @@ export default function Trips() {
                         </span>
                       )}
 
-                      {/* Discount Badge */}
-                      {trip.discount && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-slate-950 shadow-lg shadow-amber-400/40">
-                          <Sparkles className="w-3 h-3 text-slate-950" />
-                          -{trip.discount}%
-                        </span>
-                      )}
                     </div>
 
                     {/* Top-Right Wishlist Heart Button */}
@@ -345,11 +337,10 @@ export default function Trips() {
                       />
                     </button>
 
-                    {/* Bottom-Left Rating Pill */}
+                    {/* Bottom-Left Duration Pill */}
                     <div className="absolute bottom-3 left-3 flex items-center gap-1.5 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-xl shadow-md border border-white/60 group-hover:bg-white transition-colors duration-300 z-10 pointer-events-none">
-                      <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400 transition-transform duration-300 group-hover:rotate-12" />
-                      <span className="text-xs font-bold text-slate-900">{trip.rating}</span>
-                      <span className="text-[10px] text-slate-500 font-semibold">({trip.reviews})</span>
+                      <Clock className="w-3.5 h-3.5 text-amber-500 transition-transform duration-300 group-hover:rotate-12" />
+                      <span className="text-xs font-bold text-slate-900">{lt.duration}</span>
                     </div>
 
                     {/* Bottom-Right Starting Price Pill */}

@@ -161,11 +161,6 @@ export function useSEO(cityName?: string, trip?: Trip) {
         "price": trip.price,
         "availability": "https://schema.org/InStock",
         "validFrom": new Date().toISOString().split('T')[0]
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": trip.rating,
-        "reviewCount": trip.reviews
       }
     });
 

@@ -6,7 +6,6 @@ import {
   MapPin,
   ArrowLeft,
   Heart,
-  Star,
   CheckCircle2,
   ArrowRight,
   MessageCircle,
@@ -209,14 +208,12 @@ export default function CityPage() {
                     <span>{cityTrips.length} Curated {cityTrips.length === 1 ? 'Experience' : 'Experiences'}</span>
                   </div>
                   <div className="px-4 py-2 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 flex items-center gap-2 text-xs font-bold text-slate-200 shadow-sm">
-                    <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
-                    <span>
-                      {(cityTrips.reduce((s, t) => s + (t.rating ?? 0), 0) / cityTrips.length).toFixed(1)} Rating ({(cityTrips.reduce((s, t) => s + (t.reviews ?? 0), 0))} reviews)
-                    </span>
+                    <MapPin className="w-4 h-4 text-amber-400" />
+                    <span>{displayName}, Egypt</span>
                   </div>
                   <div className="px-4 py-2 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 flex items-center gap-2 text-xs font-bold text-slate-200 shadow-sm">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                    <span>Instant VIP Confirmation</span>
+                    <span>Confirmed on WhatsApp</span>
                   </div>
                 </motion.div>
               )}
@@ -286,12 +283,6 @@ export default function CityPage() {
                                   {t('trips.hot')}
                                 </span>
                               )}
-                              {trip.discount && (
-                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-slate-950 shadow-lg shadow-amber-400/40">
-                                  <Sparkles className="w-3 h-3 text-slate-950" />
-                                  -{trip.discount}%
-                                </span>
-                              )}
                             </div>
 
                             {/* Wishlist Heart — Top Right */}
@@ -304,11 +295,10 @@ export default function CityPage() {
                               <Heart className={`w-4 h-4 transition-all duration-300 ${isWishlisted ? 'fill-red-500 text-red-500 scale-110' : 'text-slate-700 group-hover/heart:text-red-500'}`} />
                             </button>
 
-                            {/* Rating Pill — Bottom Left */}
+                            {/* Duration Pill — Bottom Left */}
                             <div className="absolute bottom-3 left-3 flex items-center gap-1.5 bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-xl shadow-md border border-white/60 z-10 pointer-events-none">
-                              <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                              <span className="text-xs font-bold text-slate-900">{trip.rating}</span>
-                              <span className="text-[10px] text-slate-500 font-semibold">({trip.reviews})</span>
+                              <Clock className="w-3.5 h-3.5 text-amber-500" />
+                              <span className="text-xs font-bold text-slate-900">{trip.duration}</span>
                             </div>
 
                             {/* Price Pill — Bottom Right */}

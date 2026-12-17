@@ -243,7 +243,7 @@ const famousLandmarks: FamousLandmark[] = [
     description: 'Hidden tombs carved into the Theban cliffs, featuring radiant golden hieroglyphic murals preserved for 3,300 years.',
     travelTime: 'West Bank of Luxor (25 min)',
     image: '/images/luxor-temple.jpg',
-    relatedTripId: 'luxor-valley-of-kings-karnak-private-day-tour'
+    relatedTripId: 'luxor-east-west-bank-single-day'
   },
   {
     id: 'karnak-temple',
@@ -257,8 +257,8 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'Largest Religious Sanctuary',
     description: 'Forest of 134 towering papyrus columns in the Great Hypostyle Hall, connected to Luxor Temple by 3km of sphinxes.',
     travelTime: 'East Bank of Luxor (10 min)',
-    image: '/images/trips/luxor-valley-of-kings-karnak-private-day-tour-1.jpg',
-    relatedTripId: 'luxor-valley-of-kings-karnak-private-day-tour'
+    image: '/images/luxor-temple.jpg',
+    relatedTripId: 'luxor-east-west-bank-single-day'
   },
   {
     id: 'hot-air-balloon',
@@ -288,7 +288,7 @@ const famousLandmarks: FamousLandmark[] = [
     description: 'Dramatically terraced colonnaded temple carved directly into the towering limestone cliffs of Deir El Bahari.',
     travelTime: 'West Bank (adjacent to Valley of Kings)',
     image: '/images/4.jpg',
-    relatedTripId: 'luxor-valley-of-kings-karnak-private-day-tour'
+    relatedTripId: 'luxor-east-west-bank-single-day'
   },
 
   // ── ASWAN & NUBIA REGION ──
@@ -414,7 +414,7 @@ const famousLandmarks: FamousLandmark[] = [
     description: 'Protected apex of the Sinai Peninsula where Gulfs of Suez and Aqaba converge, home to Shark & Yolanda Reefs.',
     travelTime: '25 min by yacht or private 4x4',
     image: '/images/scuba-diving.jpg',
-    relatedTripId: 'scuba-diving-experience-red-sea-hurghada'
+    relatedTripId: 'daily-diving-trip-hurghada'
   },
   {
     id: 'st-catherine',
@@ -429,7 +429,7 @@ const famousLandmarks: FamousLandmark[] = [
     description: '6th-century fortress monastery of the Burning Bush, and the sacred peak where the Ten Commandments were received.',
     travelTime: 'Scenic mountain pass journey (2.5 hours)',
     image: '/images/5.jpg',
-    relatedTripId: 'scuba-diving-experience-red-sea-hurghada'
+    relatedTripId: 'daily-diving-trip-hurghada'
   },
   {
     id: 'straits-of-tiran',
@@ -444,7 +444,7 @@ const famousLandmarks: FamousLandmark[] = [
     description: 'Jackson, Thomas, and Gordon Reefs boasting crystal visibility, sea turtles, manta rays, and shipwreck history.',
     travelTime: 'Direct yacht charter from Sharm marina',
     image: '/images/trips/orange-bay-snorkeling-trip-hurghada-3.jpg',
-    relatedTripId: 'scuba-diving-experience-red-sea-hurghada'
+    relatedTripId: 'daily-diving-trip-hurghada'
   }
 ];
 
@@ -538,9 +538,9 @@ export const EgyptMap: React.FC<EgyptMapProps> = ({ onSelectCity, selectedCity: 
         <div>
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2.5">
             <Compass className="w-3.5 h-3.5 text-amber-400 animate-spin" style={{ animationDuration: '20s' }} />
-            <span>Official Egypt Cartography</span>
+            <span>Interactive Egypt Map</span>
             <span className="text-slate-600">•</span>
-            <span className="text-emerald-400 font-semibold">24 Iconic Landmarks</span>
+            <span className="text-emerald-400 font-semibold">{famousLandmarks.length} Iconic Landmarks</span>
           </div>
 
           <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">

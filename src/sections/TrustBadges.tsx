@@ -5,39 +5,39 @@ import { motion } from 'framer-motion';
 const badges = [
   {
     icon: ShieldCheck,
-    title: 'Secure VIP Booking',
-    desc: '256-bit Bank Grade SSL',
+    title: 'Secure HTTPS Booking',
+    desc: 'Encrypted connection',
     gradient: 'from-cyan-500 to-blue-600',
     shadow: 'shadow-cyan-500/20'
   },
   {
     icon: Clock,
-    title: '24/7 Dedicated Concierge',
-    desc: 'Instant WhatsApp Assistance',
+    title: 'WhatsApp Concierge',
+    desc: 'Chat with us before you book',
     gradient: 'from-amber-500 to-orange-600',
     shadow: 'shadow-amber-500/20'
   },
   {
     icon: Award,
-    title: '5-Star Excellence',
-    desc: 'Top Rated on TripAdvisor',
+    title: 'Egypt Specialists',
+    desc: 'Hurghada-based team',
     gradient: 'from-emerald-500 to-teal-600',
     shadow: 'shadow-emerald-500/20'
   },
   {
     icon: CreditCard,
-    title: 'Flexible Payment',
-    desc: 'Reserve with Zero Hidden Fees',
+    title: 'Price Confirmed First',
+    desc: 'Availability checked on WhatsApp',
     gradient: 'from-purple-500 to-indigo-600',
     shadow: 'shadow-purple-500/20'
   }
 ];
 
 const partners = [
-  { name: 'TripAdvisor', rating: '5.0 ★★★★★' },
-  { name: 'Booking.com', rating: '9.8 / 10 Superb' },
-  { name: 'GetYourGuide', rating: '4.9 ★★★★★' },
-  { name: 'Google Reviews', rating: '4.9 ★★★★★' }
+  { name: 'Cairo & Giza', detail: 'Pyramids · GEM · Old Cairo' },
+  { name: 'Luxor & Aswan', detail: 'Temples · Nile Cruises' },
+  { name: 'Red Sea', detail: 'Hurghada · Sharm El Sheikh' },
+  { name: 'Alexandria', detail: 'Mediterranean Coast' }
 ];
 
 const TrustBadges = memo(function TrustBadges() {
@@ -93,7 +93,7 @@ const TrustBadges = memo(function TrustBadges() {
           <div className="flex items-center gap-2 mb-6">
             <Sparkles className="w-3.5 h-3.5 text-amber-300" />
             <p className="text-slate-300 text-[11px] uppercase tracking-[0.25em] font-extrabold">
-              Global Trust & Verified Excellence
+              Destinations We Cover
             </p>
           </div>
           <div className="flex flex-wrap justify-center items-center gap-6 sm:gap-10 md:gap-14">
@@ -106,7 +106,7 @@ const TrustBadges = memo(function TrustBadges() {
                   {partner.name}
                 </span>
                 <span className="text-[10px] text-amber-300 font-bold mt-0.5">
-                  {partner.rating}
+                  {partner.detail}
                 </span>
               </div>
             ))}

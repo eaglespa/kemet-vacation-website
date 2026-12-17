@@ -112,8 +112,8 @@ const MIC_DENIED: Record<string, string> = {
 const stringsFor = (lang: string) => STR[lang] || STR.en;
 
 const PAGES: Array<[string, string]> = [
-  ['home', '/'], ['trips', '/trips'], ['packages', '/packages'],
-  ['transportation', '/transportation'], ['gallery', '/gallery'],
+  ['home', '/'], ['trips', '/#trips'], ['packages', '/#vip-packages'],
+  ['transportation', '/transportation'], ['gallery', '/#gallery'],
   ['blog', '/blog'], ['about', '/about'], ['contact', '/contact'], ['faq', '/faq'],
 ];
 
@@ -202,7 +202,6 @@ function scoreItem(item: any, words: string[]) {
     else if (hay.includes(w)) score += 2;
   }
   if (item.hot) score += 1;
-  score += Math.min(2, Math.max(0, ((item.rating || 4.5) - 4.5) * 2));
   return score;
 }
 
@@ -457,7 +456,7 @@ export default function AIChat() {
       pushBot(`${s[27]}\n${lines.join('\n')}\n\n${s[5]}`, lang, {
         links: [
           { label: s[3], href: waLink(`RAM / KEMET\n${leadSummary(current, s)}`), primary: true },
-          { label: s[4], href: '/packages' },
+          { label: s[4], href: '/#vip-packages' },
         ],
       });
       return;
@@ -466,7 +465,7 @@ export default function AIChat() {
     if (wantsBook && current.item && (parsedDate || parsedGuests || parsedHotel)) { setLead(current); askNextLead(current, s, lang); return; } // Trip search over the full website trip data.
     let ranked = (trips as any[])
       .map((item) => ({ item, score: scoreItem(item, words) }))
-      .sort((a, b) => b.score - a.score || (b.item.rating || 0) - (a.item.rating || 0));
+      .sort((a, b) => b.score - a.score || (a.item.price || 0) - (b.item.price || 0));
     if (budget) {
       const within = ranked.filter((r) => r.item.price <= budget);
       if (within.length) ranked = within;
@@ -478,7 +477,7 @@ export default function AIChat() {
       chosen = [...(trips as any[])].sort((a, b) => a.price - b.price).slice(0, 3);
     }
     if (!chosen.length && intentTest(/best|recommend|top|popular|beliebt|empfehl|recom|conseil|consigl|aanbevel|рекоменд|أفضل|رشح|polec|öner|doporuč|odporúč|odporuc|ajánl|recomand|препоръч|preporuč|προτείν|anbefal|rekommender|suosit|rekomendu|rekomenduokite|सिफ़ारिश|सुझा|rekomendasi|おすすめ|ұсын|추천|gợi ý|推荐|посоветуйте|лучш|poleć|najlepsz|порадьте|найкращ|beveel/i, q)) {
-      chosen = [...(trips as any[])].sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.reviews || 0) - (a.reviews || 0)).slice(0, 3);
+      chosen = [...(trips as any[])].sort((a, b) => Number(b.hot || false) - Number(a.hot || false) || (a.price || 0) - (b.price || 0)).slice(0, 3);
     }
 
     if (chosen.length) {
@@ -594,10 +593,10 @@ export default function AIChat() {
                   {trip.image && <img src={trip.image} alt={trip.title} className="h-28 w-full object-cover" loading="lazy" />}
                   <div className="p-3">
                     <div className="font-semibold text-amber-200">{trip.title}</div>
-                    <div className="mt-1 text-xs text-white/70">{localizeDuration(trip.duration, msg.lang)} · {trip.location} · ★ {trip.rating}</div>
+                    <div className="mt-1 text-xs text-white/70">{localizeDuration(trip.duration, msg.lang)} · {trip.location}</div>
                     <div className="mt-1 text-sm font-bold text-amber-300">{stringsFor(msg.lang)[7]} {fmt(trip.price)} <span className="text-xs font-normal text-white/60">{stringsFor(msg.lang)[8]}</span></div>
                     <div className="mt-2 flex gap-2">
-                      <Link to={`/trips/${trip.id}`} onClick={onClose} className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20">{stringsFor(msg.lang)[4]}</Link>
+                      <Link to={`/trip/${trip.id}`} onClick={onClose} className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20">{stringsFor(msg.lang)[4]}</Link>
                       <a href={waLink(`RAM / KEMET\n${trip.title} · ${fmt(trip.price)} ${stringsFor(msg.lang)[8]}`)} target="_blank" rel="noreferrer" className="rounded-full bg-emerald-500 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-400">{stringsFor(msg.lang)[3]}</a>
                     </div>
                   </div>

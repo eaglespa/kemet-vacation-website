@@ -50,6 +50,8 @@ function CountdownTimer({ endDate }: { endDate: string }) {
 
 export default function HotOffers() {
   const { t, language, formatPrice, setSelectedTrip, setIsWhatsAppOpen } = useApp();
+  // Real-only: an offer whose end date has passed is never shown.
+  const activeOffers = hotOffers.filter((offer) => new Date(offer.endDate).getTime() > Date.now());
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -66,6 +68,8 @@ export default function HotOffers() {
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
+
+  if (activeOffers.length === 0) return null;
 
   return (
     <section id="offers" ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden">
@@ -90,7 +94,7 @@ export default function HotOffers() {
 
         {/* Offers Grid */}
         <div className="grid md:grid-cols-2 gap-7 max-w-5xl mx-auto">
-          {hotOffers.map((offer, index) => {
+          {activeOffers.map((offer, index) => {
             const trip = trips.find(t => t.id === offer.tripId);
             if (!trip) return null;
 

@@ -277,9 +277,6 @@ function schemaGraph(path, meta, canonical) {
           '@type': 'Offer', url: canonical, priceCurrency: t.currency, price: t.price,
           availability: 'https://schema.org/InStock',
         },
-        ...(t.rating !== null && t.reviews !== null ? {
-          aggregateRating: { '@type': 'AggregateRating', ratingValue: t.rating, reviewCount: t.reviews },
-        } : {}),
       });
     }
   }

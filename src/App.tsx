@@ -116,7 +116,7 @@ export default function App() {
           <PushPermission />
         </Suspense>
 
-        {/* Global Live Features: Spotlight Search & Live Booking Ticker */}
+        {/* Global search */}
         <GlobalAppFeatures />
 
         {/* Ambient background music — auto-plays & loops */}

@@ -1,0 +1,164 @@
+// KEMET VACATION — trust (real-only), links, booking and security-header guards.
+// Zero-dependency: node --test tests/   (also wired as `npm test`)
+// These tests read source files only; they never touch prices or design.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (p) => readFileSync(join(root, p), 'utf8');
+const walk = (dir) =>
+  readdirSync(join(root, dir), { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)],
+  );
+const srcFiles = walk('src').filter((f) => /\.(tsx|ts)$/.test(f));
+const srcText = Object.fromEntries(srcFiles.map((f) => [f, read(f)]));
+const allSrc = Object.values(srcText).join('\n');
+
+const tripsBlock = read('src/data/trips.ts').split('export const trips')[1].split('\nexport const')[0];
+const tripIds = new Set([...tripsBlock.matchAll(/\bid: "([^"]+)"/g)].map((m) => m[1]));
+
+test('no fabricated social proof ships in source', () => {
+  assert.equal(existsSync(join(root, 'src/components/LiveBookingTicker.tsx')), false,
+    'fake live-booking ticker must stay deleted');
+  const banned = [
+    /Verified Reservation/, /Recent verified bookings/, /verified traveler reviews/,
+    /5,000\+ verified/, /Read 500\+/, /Top Rated on TripAdvisor/, /Bank Grade/,
+    /Real Guest Moments/, /Al-Maktoum/, /9\.8 \/ 10 Superb/,
+    /aggregateRating/, /ratingValue/,
+  ];
+  const haystacks = { ...srcText, 'index.html': read('index.html'), 'scripts/prerender.mjs': read('scripts/prerender.mjs') };
+  for (const [file, text] of Object.entries(haystacks)) {
+    for (const re of banned) assert.doesNotMatch(text, re, `${file} must not contain ${re}`);
+  }
+});
+
+test('trip/package ratings are not displayed or fed to RAM', () => {
+  for (const [file, text] of Object.entries(srcText)) {
+    if (file.startsWith('src/data/')) continue; // raw data fields may remain, unpublished
+    assert.doesNotMatch(text, /\.(rating|reviews|reviewCount)\b/, `${file} displays a rating/review count`);
+    assert.doesNotMatch(text, /trip\.discount|pkg\.originalPrice/, `${file} displays an unsourced discount/was-price`);
+  }
+  const ram = JSON.parse(read('public/ram-knowledge.json'));
+  for (const item of [...ram.trips, ...ram.packages]) {
+    assert.equal('rating' in item, false);
+    assert.equal('reviews' in item, false);
+    assert.equal('originalPrice' in item, false);
+  }
+  assert.doesNotMatch(read('scripts/build-ram-knowledge.mjs'), /'(rating|reviews|originalPrice)'/);
+});
+
+test('expired offers are never rendered', () => {
+  const hot = read('src/sections/HotOffers.tsx');
+  assert.match(hot, /activeOffers = hotOffers\.filter/);
+  assert.match(hot, /new Date\(offer\.endDate\)\.getTime\(\) > Date\.now\(\)/);
+  assert.match(hot, /if \(activeOffers\.length === 0\) return null/);
+});
+
+test('WhatsApp booking always uses +201131312402 and hello@ stays removed', () => {
+  const files = [...srcFiles, 'index.html', 'public/llms.txt', 'scripts/build-ram-knowledge.mjs', 'scripts/prerender.mjs'];
+  for (const f of files) {
+    const text = read(f);
+    for (const m of text.matchAll(/wa\.me\/(\d+)/g)) assert.equal(m[1], '201131312402', `${f} wa.me number`);
+    for (const m of text.matchAll(/tel:\+(\d+)/g)) assert.equal(m[1], '201131312402', `${f} tel number`);
+    assert.doesNotMatch(text, /hello@kemetvacation\.com/, `${f} hello@ must stay removed`);
+    assert.doesNotMatch(text, /201065206833|201203031230/, `${f} old/other-project number`);
+  }
+  assert.match(read('src/data/trips.ts'), /whatsappNumbers = \[\s*"\+201131312402"\s*\]/);
+});
+
+test('internal links resolve to real routes, anchors and trip ids', () => {
+  const routes = new Set([...read('src/App.tsx').matchAll(/<Route path="([^"]+)"/g)].map((m) => m[1]));
+  const sectionIds = new Set([...allSrc.matchAll(/\bid="([a-z][a-z0-9-]*)"/g)].map((m) => m[1]));
+  const checkPath = (path, where) => {
+    const [pathname, hash] = path.split('#');
+    if (pathname === '' || pathname === '/') {
+      if (hash) assert.ok(sectionIds.has(hash), `${where}: missing anchor #${hash}`);
+      return;
+    }
+    const ok = [...routes].some((r) => {
+      if (r === '*') return false;
+      const re = new RegExp('^' + r.replace(/:[^/]+/g, '[^/]+') + '$');
+      return re.test(pathname);
+    });
+    assert.ok(ok, `${where}: ${path} is not a route`);
+    if (hash) assert.ok(sectionIds.has(hash), `${where}: missing anchor #${hash}`);
+  };
+  for (const [file, text] of Object.entries(srcText)) {
+    for (const m of text.matchAll(/(?:to|href)="(\/[^"]*)"/g)) {
+      if (/\.(png|jpg|webp|svg|xml|txt|json|mp4|mp3)$/.test(m[1])) continue;
+      checkPath(m[1], file);
+    }
+    for (const m of text.matchAll(/navigate\('(\/[^']*)'\)/g)) checkPath(m[1], file);
+    for (const m of text.matchAll(/(?:relatedTripId|tripId):\s*'([^']+)'/g)) {
+      assert.ok(tripIds.has(m[1]), `${file}: unknown trip id ${m[1]}`);
+    }
+    for (const m of text.matchAll(/\/trip\/([a-z0-9-]+)/g)) {
+      assert.ok(tripIds.has(m[1]), `${file}: literal /trip/${m[1]} unknown`);
+    }
+    assert.doesNotMatch(text, /(?:\bto=|\bhref=|navigate\()[^\n]*\/trips\//, `${file}: plural /trips/ route does not exist`);
+  }
+  // RAM page shortcuts
+  for (const m of read('src/components/AIChat.tsx').matchAll(/\['[a-z]+',\s*'(\/[^']*)'\]/g)) {
+    checkPath(m[1], 'AIChat PAGES');
+  }
+  // scroll-to-section targets (nav/footer), 'transport' is special-cased to a route
+  for (const f of ['src/components/Navigation.tsx', 'src/sections/Footer.tsx']) {
+    for (const m of read(f).matchAll(/id: '([a-z-]+)'/g)) {
+      if (m[1] === 'transport' || m[1] === 'transportation') continue;
+      assert.ok(sectionIds.has(m[1]), `${f}: scroll target #${m[1]} missing`);
+    }
+  }
+});
+
+test('sitemap trip URLs all exist in trip data', () => {
+  const locs = [...read('public/sitemap.xml').matchAll(/<loc>https:\/\/kemetvacation\.com([^<]*)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(locs.length >= 70, 'sitemap should list the site pages');
+  for (const loc of locs.filter((l) => l.startsWith('/trip/'))) {
+    assert.ok(tripIds.has(loc.split('/')[2]), `sitemap ${loc} unknown trip`);
+  }
+});
+
+test('referenced local images exist in public/', () => {
+  const refs = new Set();
+  for (const text of [...Object.values(srcText), read('index.html')]) {
+    for (const m of text.matchAll(/["'`](\/(?:images\/[^"'`$]+|[^"'`$/]+\.(?:webp|jpg|png|svg)))["'`]/g)) refs.add(m[1]);
+  }
+  assert.ok(refs.size > 100);
+  for (const ref of refs) {
+    assert.ok(existsSync(join(root, 'public', decodeURIComponent(ref))), `missing asset ${ref}`);
+  }
+});
+
+test('security headers are complete and consistent across hosts', () => {
+  const required = [
+    'X-Content-Type-Options', 'Referrer-Policy', 'X-Frame-Options',
+    'Strict-Transport-Security', 'Content-Security-Policy',
+    'Permissions-Policy', 'Cross-Origin-Opener-Policy',
+  ];
+  const cspParts = ["default-src 'self'", "object-src 'none'", "frame-ancestors 'self'",
+    "base-uri 'self'", 'upgrade-insecure-requests', 'https://marine-api.open-meteo.com'];
+  for (const f of ['public/_headers', 'netlify.toml', 'public/.htaccess']) {
+    const text = read(f);
+    for (const h of required) assert.ok(text.includes(h), `${f} missing ${h}`);
+    for (const part of cspParts) assert.ok(text.includes(part), `${f} CSP missing ${part}`);
+    assert.ok(text.includes('microphone=(self)'), `${f} must allow RAM voice microphone`);
+    assert.doesNotMatch(text, /microphone=\(\)/, `${f} blocks RAM microphone`);
+  }
+});
+
+test('sea temperature stays real and hourly (guard, do not regress)', () => {
+  const ctx = read('src/context/AppContext.tsx');
+  assert.match(ctx, /marine-api\.open-meteo\.com/);
+  assert.match(ctx, /sea_surface_temperature/);
+  assert.match(ctx, /setInterval\(\(\) => \{ fetchWeather\(\); fetchSeaTemp\(\); \}, 3600000\)/);
+});
+
+test('trip catalogue sanity: 52 trips, positive EUR prices', () => {
+  assert.equal(tripIds.size, 52);
+  const prices = [...tripsBlock.matchAll(/\n    price: (\d+)/g)].map((m) => Number(m[1]));
+  assert.equal(prices.length, 52);
+  assert.ok(prices.every((p) => p > 0 && p < 5000));
+});

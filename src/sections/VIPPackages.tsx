@@ -13,7 +13,6 @@ import {
   ShieldCheck,
   ChevronRight,
   Phone,
-  Star,
   X,
   Compass,
   Layers
@@ -83,9 +82,8 @@ export default function VIPPackages() {
                     {pkg.badge}
                   </span>
                   <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/80 border border-white/10 text-white text-xs font-bold backdrop-blur-md">
-                    <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                    <span>{pkg.rating}</span>
-                    <span className="text-slate-400 font-normal">({pkg.reviewCount} reviews)</span>
+                    <MapPin className="w-3.5 h-3.5 text-amber-400" />
+                    <span>{pkg.destinations.length} destinations</span>
                   </div>
                 </div>
 
@@ -164,17 +162,6 @@ export default function VIPPackages() {
                         <span className="text-xs text-slate-400 font-medium">/ private guest</span>
                       </div>
                     </div>
-
-                    {pkg.originalPrice && (
-                      <div className="text-right">
-                        <span className="inline-block px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-400/20 text-amber-300 text-[11px] font-bold">
-                          Save {formatPrice(pkg.originalPrice - pkg.price)}
-                        </span>
-                        <span className="text-[11px] text-slate-500 line-through mt-0.5 block">
-                          Was {formatPrice(pkg.originalPrice)}
-                        </span>
-                      </div>
-                    )}
                   </div>
 
                   {/* Dual Action Suite (Balanced & Luxurious) */}
