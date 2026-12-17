@@ -2062,7 +2062,7 @@ export const currencies = [
 
 // WhatsApp numbers for rotation
 export const whatsappNumbers = [
-  "+201065206833"
+  "+201131312402"
 ];
 
 // AI Concierge Responses

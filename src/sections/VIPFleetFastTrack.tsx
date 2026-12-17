@@ -109,7 +109,7 @@ export default function VIPFleetFastTrack() {
   const [selectedVehicle, setSelectedVehicle] = useState<FleetVehicle>(FLEET[0]);
 
   const handleWhatsAppInquiry = (subject: string) => {
-    const rawNumber = whatsappNumbers[0] || '+201065206833';
+    const rawNumber = whatsappNumbers[0] || '+201131312402';
     const cleanNumber = rawNumber.replace(/[^0-9]/g, '');
     const msg = encodeURIComponent(
       `Hello VIP Chauffeur & Protocol Team! ✨\n\nI would like to inquire about reserving:\n*${subject}*\n\nPlease provide me with hourly/daily rates, private chauffeur availability, and booking procedure.\n\nThank you!`

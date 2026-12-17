@@ -98,7 +98,7 @@ export default function CustomJourneyBuilder() {
   }, [selectedDestinations, selectedStay, durationDays]);
 
   const handleWhatsAppSendProposal = () => {
-    const rawNumber = whatsappNumbers[0] || '+201065206833';
+    const rawNumber = whatsappNumbers[0] || '+201131312402';
     const cleanNumber = rawNumber.replace(/[^0-9]/g, '');
 
     const destNames = selectedDestinations
