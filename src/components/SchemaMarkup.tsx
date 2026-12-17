@@ -35,7 +35,6 @@ export default function SchemaMarkup() {
       "addressCountry": "EG"
     },
     "telephone": "+201131312402",
-    "email": "hello@kemetvacation.com",
     "contactPoint": [
       {
         "@type": "ContactPoint",
