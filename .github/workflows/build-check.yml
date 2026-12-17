@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,5 +16,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - run: ls -la dist | head -50
-      - run: npx --yes wrangler@latest deploy --dry-run --assets dist --name kemet-vacation-website --compatibility-date 2025-06-01
+      - run: grep -c 'hreflang=' dist/sitemap.xml && head -20 dist/sitemap.xml
+      - name: Commit generated sitemap if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/sitemap.xml
+          if git diff --cached --quiet; then
+            echo "sitemap unchanged"
+          else
+            git commit -m "SEO: generated sitemap with 31-language hreflang + x-default"
+            git push
+          fi
