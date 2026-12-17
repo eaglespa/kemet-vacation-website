@@ -2,7 +2,7 @@ import { lazy, Suspense, useState, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router';
 import { AppProvider, useApp } from '@/context/AppContext';
 import SchemaMarkup from '@/components/SchemaMarkup';
-import LoadingScreen from '@/components/LoadingScreen';
+import CinematicIntro from '@/components/CinematicIntro';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import CookieConsent from '@/components/CookieConsent';
 import PushPermission from '@/components/PushPermission';
@@ -46,8 +46,8 @@ export default function App() {
     }
 
     // High-impact intro sequence (1.2s reveal, 0.5s dissolve)
-    const fadeTimer = setTimeout(() => setPhase('fading'), 1200);
-    const doneTimer = setTimeout(() => setPhase('done'), 1700);
+    const fadeTimer = setTimeout(() => setPhase('fading'), 3900);
+    const doneTimer = setTimeout(() => setPhase('done'), 4400);
 
     return () => {
       clearTimeout(fadeTimer);
@@ -83,7 +83,7 @@ export default function App() {
               phase === 'fading' ? 'opacity-0 scale-105 pointer-events-none' : 'opacity-100 scale-100 pointer-events-auto'
             }`}
           >
-            <LoadingScreen />
+            <CinematicIntro onFinish={() => setPhase('done')} />
           </div>
         )}
 
