@@ -60,6 +60,52 @@ Allow: /
 User-agent: anthropic-ai
 Allow: /
 
+
+# Additional world search engines and AI agents
+User-agent: YandexBot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: SeznamBot
+Allow: /
+
+User-agent: Bravebot
+Allow: /
+
+User-agent: MojeekBot
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
+User-agent: 360Spider
+Allow: /
+
+User-agent: PetalBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: GrokBot
+Allow: /
+
+User-agent: DeepSeekBot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: KagiBot
+Allow: /
+
+User-agent: Qwantbot
+Allow: /
+
+User-agent: EcosiaBot
+Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
