@@ -8,8 +8,10 @@ const root = process.cwd();
 const read = (p) => (existsSync(join(root, p)) ? readFileSync(join(root, p), 'utf8') : '');
 
 function field(chunk, name) {
-  const m = chunk.match(new RegExp(name + ":\\s*'([^']*)'"));
-  if (m) return m[1];
+  const s = chunk.match(new RegExp(name + ":\\s*'([^']*)'"));
+  if (s) return s[1];
+  const d = chunk.match(new RegExp(name + ':\\s*"([^"]*)"'));
+  if (d) return d[1];
   const n = chunk.match(new RegExp(name + ':\\s*([0-9]+(?:\\.[0-9]+)?)'));
   return n ? Number(n[1]) : undefined;
 }
@@ -17,10 +19,13 @@ function field(chunk, name) {
 function entries(file, fields) {
   const src = read(file);
   const out = [];
-  const re = /id:\s*'([^']+)'/g;
+  const seen = new Set();
+  const re = /id:\s*['"]([^'"]+)['"]/g;
   let m;
   while ((m = re.exec(src)) !== null) {
-    const chunk = src.slice(m.index, m.index + 900);
+    if (seen.has(m[1])) continue;
+    seen.add(m[1]);
+    const chunk = src.slice(m.index, m.index + 1200);
     const item = { id: m[1] };
     for (const f of fields) {
       const v = field(chunk, f);
@@ -44,8 +49,8 @@ const index = {
   languages,
   pages,
   trips: entries('src/data/trips.ts', ['title', 'category', 'duration', 'price', 'rating', 'location']),
-  packages: entries('src/data/packages.ts', ['title', 'duration', 'pricePerPerson', 'category']),
-  transportation: entries('src/data/transportation.ts', ['from', 'to', 'duration', 'vehicleType', 'price', 'category']),
+  packages: entries('src/data/packages.ts', ['title', 'tagline', 'duration', 'price', 'originalPrice', 'rating']),
+  transportation: entries('src/data/transportation.ts', ['from', 'to', 'distance', 'sedanPrice', 'hiacePrice', 'coasterPrice']),
 };
 index.counts = {
   trips: index.trips.length,
