@@ -1,878 +1,577 @@
-import { useState, useRef, useEffect } from 'react';
-import { useNavigate } from 'react-router';
+// RAM — KEMET AI Concierge (free, no paid API, no secrets).
+// Knowledge: trips / packages / transportation / pages data from this
+// website's own code, plus a generated index (public/ram-knowledge.json)
+// rebuilt at build time and twice daily by GitHub Actions, and refreshed
+// at runtime from the sitemap + index with a 12-hour cache.
+// Languages: mirrors the selected website language (and the language the
+// guest writes in) for every language the website offers.
+// Voice: Web Speech recognition in + speechSynthesis out, in the selected
+// language where the browser supports it, with graceful text fallback.
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router';
+import { Mic, MicOff, Send, Volume2, VolumeX, X } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { trips, whatsappNumbers } from '@/data/trips';
-import type { Trip } from '@/data/trips';
-import { DayPicker } from 'react-day-picker';
-import 'react-day-picker/style.css';
-import {
-  X,
-  Send,
-  User,
-  Volume2,
-  VolumeX,
-  Mic,
-  MicOff,
-  Sparkles,
-  Star,
-  Clock,
-  ChevronRight,
-  Maximize2,
-  Minimize2,
-  Waves,
-  Calendar,
-  Phone,
-  ShieldCheck,
-  Flame,
-} from 'lucide-react';
+import * as packagesModule from '@/data/packages';
+import * as transportModule from '@/data/transportation';
 
-interface Message {
-  id: string;
-  role: 'user' | 'assistant';
-  content: string;
-  timestamp: Date;
-  recommendedTrips?: Trip[];
-  advisory?: {
-    type: 'sea' | 'weather' | 'vip';
-    title: string;
-    text: string;
+const firstArray = (mod: any): any[] =>
+  (Object.values(mod).find((v) => Array.isArray(v) && v.length > 0) as any[]) || [];
+const packagesList: any[] = firstArray(packagesModule);
+const transportList: any[] = firstArray(transportModule);
+const WA_NUMBER =
+  String((whatsappNumbers as any)?.[0]?.number ?? (whatsappNumbers as any)?.[0] ?? '').replace(/\D/g, '') ||
+  '201000000000';
+
+const LOCALES: Record<string, string> = {
+  ar: 'ar-EG', bg: 'bg-BG', cs: 'cs-CZ', da: 'da-DK', de: 'de-DE', el: 'el-GR',
+  en: 'en-US', es: 'es-ES', fi: 'fi-FI', fr: 'fr-FR', he: 'he-IL', hi: 'hi-IN',
+  hu: 'hu-HU', id: 'id-ID', it: 'it-IT', ja: 'ja-JP', kk: 'kk-KZ', ko: 'ko-KR',
+  lt: 'lt-LT', nl: 'nl-NL', no: 'nb-NO', pl: 'pl-PL', pt: 'pt-PT', ro: 'ro-RO',
+  ru: 'ru-RU', sk: 'sk-SK', sr: 'sr-RS', sv: 'sv-SE', tr: 'tr-TR', uk: 'uk-UA',
+  vi: 'vi-VN', zh: 'zh-CN',
+};
+
+// UI strings for every website language.
+// 0 subtitle 1 welcome 2 placeholder 3 book 4 view 5 askLead 6 ready 7 from
+// 8 perPerson 9 recommend 10 transport 11 fallback 12 listening
+// 13 voiceUnsupported 14 listen 15 stop 16 total 17 date 18 guests 19 hotel
+// 20 quickPrice 21 quickBest 22 quickTransport 23 quickBook 24 askDate
+// 25 askGuests 26 askHotel 27 packages 28 online
+const STR: Record<string, string[]> = {
+  en: ["AI Concierge · KEMET","Hello, I am RAM, your KEMET AI Concierge. Tell me what you love — sea, history, desert or relaxation — and I will find the best trip and price for you.","Ask RAM about trips, prices, transport…","Book on WhatsApp","View details","Shall I reserve it for you? Tell me your date, how many guests, and your hotel name.","Perfect — your request is ready. Tap WhatsApp and our team will confirm availability and the final price.","from","per person","These are my best matches for you:","Here are the best transportation options I found:","I searched all our trips, packages and transport, but I need a little more detail. Try a destination (Cairo, Luxor, Orange Bay), an activity (snorkeling, safari) or your budget.","Listening… speak now","Voice is not supported in this browser — please type your message and I will still help you.","Listen","Stop","Estimated total","Date","Guests","Hotel","What are your best prices?","Recommend the best trip for me","Airport transfer prices","I want to book a trip","What date would you like to go?","How many guests will join?","What is your hotel name?","Here are our best holiday packages:","Online"],
+  de: ["KI-Concierge · KEMET","Hallo, ich bin RAM, Ihr KEMET KI-Concierge. Sagen Sie mir, was Sie lieben — Meer, Geschichte, Wüste oder Entspannung — und ich finde die beste Tour zum besten Preis.","Fragen Sie RAM nach Touren, Preisen, Transport…","Per WhatsApp buchen","Details ansehen","Soll ich für Sie reservieren? Nennen Sie mir Ihr Datum, die Gästezahl und Ihren Hotelnamen.","Perfekt — Ihre Anfrage ist bereit. Tippen Sie auf WhatsApp, unser Team bestätigt Verfügbarkeit und Endpreis.","ab","pro Person","Das sind meine besten Empfehlungen für Sie:","Hier sind die besten Transportmöglichkeiten:","Ich habe alle Touren, Pakete und Transporte durchsucht, brauche aber etwas mehr Detail. Nennen Sie ein Ziel (Kairo, Luxor, Orange Bay), eine Aktivität (Schnorcheln, Safari) oder Ihr Budget.","Ich höre zu… sprechen Sie jetzt","Sprache wird in diesem Browser nicht unterstützt — bitte schreiben Sie mir, ich helfe Ihnen trotzdem.","Anhören","Stopp","Geschätzter Gesamtpreis","Datum","Gäste","Hotel","Was sind Ihre besten Preise?","Empfehlen Sie mir die beste Tour","Preise für Flughafentransfer","Ich möchte eine Tour buchen","An welchem Datum möchten Sie fahren?","Wie viele Gäste kommen mit?","Wie heißt Ihr Hotel?","Hier sind unsere besten Urlaubspakete:","Online"],
+  es: ["Conserje IA · KEMET","Hola, soy RAM, su conserje IA de KEMET. Dígame qué le gusta — mar, historia, desierto o relax — y encontraré la mejor excursión al mejor precio.","Pregunte a RAM por excursiones, precios, transporte…","Reservar por WhatsApp","Ver detalles","¿Se lo reservo? Dígame su fecha, cuántos huéspedes y el nombre de su hotel.","Perfecto, su solicitud está lista. Toque WhatsApp y nuestro equipo confirmará disponibilidad y precio final.","desde","por persona","Estas son mis mejores recomendaciones:","Estas son las mejores opciones de transporte:","Busqué en todas las excursiones, paquetes y transportes, pero necesito más detalle. Pruebe un destino (El Cairo, Luxor, Orange Bay), una actividad (snorkel, safari) o su presupuesto.","Escuchando… hable ahora","La voz no es compatible con este navegador; escriba su mensaje y le ayudaré igual.","Escuchar","Parar","Total estimado","Fecha","Huéspedes","Hotel","¿Cuáles son sus mejores precios?","Recomiéndeme la mejor excursión","Precios de traslado al aeropuerto","Quiero reservar una excursión","¿En qué fecha quiere ir?","¿Cuántos huéspedes vendrán?","¿Cuál es el nombre de su hotel?","Estos son nuestros mejores paquetes:","En línea"],
+  fr: ["Concierge IA · KEMET","Bonjour, je suis RAM, votre concierge IA KEMET. Dites-moi ce que vous aimez — mer, histoire, désert ou détente — et je trouverai la meilleure excursion au meilleur prix.","Demandez à RAM excursions, prix, transport…","Réserver sur WhatsApp","Voir les détails","Je vous le réserve ? Dites-moi votre date, le nombre d'invités et le nom de votre hôtel.","Parfait, votre demande est prête. Touchez WhatsApp et notre équipe confirmera la disponibilité et le prix final.","à partir de","par personne","Voici mes meilleures recommandations :","Voici les meilleures options de transport :","J'ai cherché parmi toutes nos excursions, forfaits et transports, mais il me faut plus de détails. Essayez une destination (Le Caire, Louxor, Orange Bay), une activité (snorkeling, safari) ou votre budget.","J'écoute… parlez maintenant","La voix n'est pas prise en charge par ce navigateur — écrivez votre message, je vous aiderai quand même.","Écouter","Arrêter","Total estimé","Date","Invités","Hôtel","Quels sont vos meilleurs prix ?","Recommandez-moi la meilleure excursion","Prix des transferts aéroport","Je veux réserver une excursion","À quelle date voulez-vous partir ?","Combien d'invités viendront ?","Quel est le nom de votre hôtel ?","Voici nos meilleurs forfaits vacances :","En ligne"],
+  it: ["Concierge IA · KEMET","Ciao, sono RAM, il tuo concierge IA KEMET. Dimmi cosa ami — mare, storia, deserto o relax — e troverò la migliore escursione al miglior prezzo.","Chiedi a RAM escursioni, prezzi, trasporti…","Prenota su WhatsApp","Vedi dettagli","Te lo prenoto? Dimmi la data, quanti ospiti e il nome del tuo hotel.","Perfetto, la tua richiesta è pronta. Tocca WhatsApp e il nostro team confermerà disponibilità e prezzo finale.","da","a persona","Ecco le mie migliori proposte per te:","Ecco le migliori opzioni di trasporto:","Ho cercato tra escursioni, pacchetti e trasporti, ma mi serve qualche dettaglio in più. Prova una destinazione (Cairo, Luxor, Orange Bay), un'attività (snorkeling, safari) o il tuo budget.","Ascolto… parla ora","La voce non è supportata in questo browser: scrivi il messaggio e ti aiuterò comunque.","Ascolta","Stop","Totale stimato","Data","Ospiti","Hotel","Quali sono i vostri migliori prezzi?","Consigliami la migliore escursione","Prezzi transfer aeroporto","Voglio prenotare un'escursione","In che data vuoi partire?","Quanti ospiti verranno?","Qual è il nome del tuo hotel?","Ecco i nostri migliori pacchetti vacanza:","Online"],
+  pt: ["Concierge IA · KEMET","Olá, sou RAM, o seu concierge IA da KEMET. Diga-me o que gosta — mar, história, deserto ou relaxamento — e encontrarei a melhor excursão ao melhor preço.","Pergunte ao RAM sobre excursões, preços, transporte…","Reservar no WhatsApp","Ver detalhes","Reservo para si? Diga-me a data, quantos hóspedes e o nome do hotel.","Perfeito, o seu pedido está pronto. Toque no WhatsApp e a nossa equipa confirmará disponibilidade e preço final.","desde","por pessoa","Estas são as minhas melhores recomendações:","Estas são as melhores opções de transporte:","Pesquisei excursões, pacotes e transportes, mas preciso de mais detalhes. Tente um destino (Cairo, Luxor, Orange Bay), uma atividade (snorkeling, safari) ou o seu orçamento.","A ouvir… fale agora","A voz não é suportada neste navegador — escreva a mensagem e ajudarei na mesma.","Ouvir","Parar","Total estimado","Data","Hóspedes","Hotel","Quais são os vossos melhores preços?","Recomende-me a melhor excursão","Preços de transfer do aeroporto","Quero reservar uma excursão","Em que data quer ir?","Quantos hóspedes vêm?","Qual é o nome do seu hotel?","Estes são os nossos melhores pacotes:","Online"],
+  nl: ["AI-conciërge · KEMET","Hallo, ik ben RAM, uw KEMET AI-conciërge. Vertel me waar u van houdt — zee, geschiedenis, woestijn of ontspanning — en ik vind de beste trip voor de beste prijs.","Vraag RAM naar trips, prijzen, vervoer…","Boeken via WhatsApp","Details bekijken","Zal ik het voor u reserveren? Geef uw datum, aantal gasten en hotelnaam.","Perfect, uw aanvraag is klaar. Tik op WhatsApp en ons team bevestigt beschikbaarheid en eindprijs.","vanaf","per persoon","Dit zijn mijn beste aanbevelingen:","Dit zijn de beste vervoersopties:","Ik heb alle trips, pakketten en vervoer doorzocht, maar heb iets meer detail nodig. Probeer een bestemming (Caïro, Luxor, Orange Bay), activiteit (snorkelen, safari) of uw budget.","Ik luister… spreek nu","Spraak wordt niet ondersteund in deze browser — typ uw bericht en ik help u toch.","Luisteren","Stop","Geschat totaal","Datum","Gasten","Hotel","Wat zijn uw beste prijzen?","Beveel mij de beste trip aan","Prijzen luchthaventransfer","Ik wil een trip boeken","Op welke datum wilt u gaan?","Hoeveel gasten gaan mee?","Wat is uw hotelnaam?","Dit zijn onze beste vakantiepakketten:","Online"],
+  ru: ["ИИ-консьерж · KEMET","Здравствуйте, я RAM, ваш ИИ-консьерж KEMET. Расскажите, что вы любите — море, историю, пустыню или отдых — и я найду лучшую экскурсию по лучшей цене.","Спросите RAM об экскурсиях, ценах, трансфере…","Забронировать в WhatsApp","Подробнее","Забронировать для вас? Укажите дату, число гостей и название отеля.","Отлично, ваш запрос готов. Нажмите WhatsApp, и наша команда подтвердит наличие и итоговую цену.","от","за человека","Вот мои лучшие рекомендации:","Вот лучшие варианты трансфера:","Я проверил все экскурсии, пакеты и трансферы, но нужно чуть больше деталей. Укажите направление (Каир, Луксор, Orange Bay), активность (снорклинг, сафари) или бюджет.","Слушаю… говорите","Голос не поддерживается в этом браузере — напишите сообщение, я всё равно помогу.","Слушать","Стоп","Примерная сумма","Дата","Гости","Отель","Какие у вас лучшие цены?","Посоветуйте лучшую экскурсию","Цены трансфера из аэропорта","Я хочу забронировать экскурсию","На какую дату вы хотите поехать?","Сколько будет гостей?","Как называется ваш отель?","Вот наши лучшие пакеты отдыха:","Онлайн"],
+  ar: ["كونسيرج ذكاء اصطناعي · KEMET","مرحبًا، أنا RAM، كونسيرج KEMET الذكي. أخبرني بما تحب — البحر أو التاريخ أو الصحراء أو الاسترخاء — وسأجد لك أفضل رحلة بأفضل سعر.","اسأل RAM عن الرحلات والأسعار والنقل…","احجز عبر واتساب","عرض التفاصيل","هل أحجز لك؟ أخبرني بالتاريخ وعدد الضيوف واسم الفندق.","ممتاز، طلبك جاهز. اضغط واتساب وسيؤكد فريقنا التوفر والسعر النهائي.","ابتداءً من","للشخص","هذه أفضل ترشيحاتي لك:","هذه أفضل خيارات النقل التي وجدتها:","بحثت في كل الرحلات والباقات والنقل، لكن أحتاج تفاصيل أكثر. جرّب وجهة (القاهرة، الأقصر، أورانج باي) أو نشاطًا (سنوركلينج، سفاري) أو ميزانيتك.","أستمع… تحدث الآن","الصوت غير مدعوم في هذا المتصفح — اكتب رسالتك وسأساعدك على أي حال.","استمع","إيقاف","الإجمالي التقديري","التاريخ","الضيوف","الفندق","ما هي أفضل أسعاركم؟","رشّح لي أفضل رحلة","أسعار نقل المطار","أريد حجز رحلة","في أي تاريخ تريد الذهاب؟","كم عدد الضيوف؟","ما اسم فندقك؟","هذه أفضل باقات العطلات لدينا:","متصل"],
+  pl: ["Konsjerż AI · KEMET","Cześć, jestem RAM, Twój konsjerż AI KEMET. Powiedz, co lubisz — morze, historię, pustynię czy relaks — a znajdę najlepszą wycieczkę w najlepszej cenie.","Zapytaj RAM o wycieczki, ceny, transport…","Rezerwuj przez WhatsApp","Zobacz szczegóły","Zarezerwować? Podaj datę, liczbę gości i nazwę hotelu.","Świetnie, Twoje zgłoszenie jest gotowe. Dotknij WhatsApp, a nasz zespół potwierdzi dostępność i cenę końcową.","od","za osobę","Oto moje najlepsze propozycje:","Oto najlepsze opcje transportu:","Przeszukałem wycieczki, pakiety i transport, ale potrzebuję więcej szczegółów. Podaj cel (Kair, Luksor, Orange Bay), aktywność (snorkeling, safari) lub budżet.","Słucham… mów teraz","Głos nie jest obsługiwany w tej przeglądarce — napisz wiadomość, a i tak pomogę.","Słuchaj","Stop","Szacunkowa suma","Data","Goście","Hotel","Jakie są Wasze najlepsze ceny?","Poleć mi najlepszą wycieczkę","Ceny transferu lotniskowego","Chcę zarezerwować wycieczkę","W jakim terminie chcesz jechać?","Ilu gości pojedzie?","Jak nazywa się Twój hotel?","Oto nasze najlepsze pakiety wakacyjne:","Online"],
+  tr: ["Yapay Zeka Konsiyerj · KEMET","Merhaba, ben RAM, KEMET yapay zeka konsiyerjiniz. Neyi sevdiğinizi söyleyin — deniz, tarih, çöl veya dinlenme — size en iyi turu en iyi fiyata bulayım.","RAM'a turlar, fiyatlar, ulaşım sorun…","WhatsApp ile rezervasyon","Detayları gör","Sizin için ayırayım mı? Tarihinizi, kaç misafir olduğunu ve otel adını söyleyin.","Harika, talebiniz hazır. WhatsApp'a dokunun, ekibimiz müsaitliği ve son fiyatı onaylasın.","başlangıç","kişi başı","İşte sizin için en iyi önerilerim:","İşte bulduğum en iyi ulaşım seçenekleri:","Tüm turları, paketleri ve ulaşımı aradım ama biraz daha detaya ihtiyacım var. Bir varış noktası (Kahire, Luksor, Orange Bay), aktivite (şnorkel, safari) veya bütçenizi deneyin.","Dinliyorum… şimdi konuşun","Bu tarayıcıda ses desteklenmiyor — mesajınızı yazın, yine de yardımcı olurum.","Dinle","Dur","Tahmini toplam","Tarih","Misafirler","Otel","En iyi fiyatlarınız neler?","Bana en iyi turu önerin","Havalimanı transfer fiyatları","Bir tur rezervasyonu yapmak istiyorum","Hangi tarihte gitmek istersiniz?","Kaç misafir katılacak?","Otelinizin adı nedir?","İşte en iyi tatil paketlerimiz:","Çevrimiçi"],
+  uk: ["ШІ-консьєрж · KEMET","Вітаю, я RAM, ваш ШІ-консьєрж KEMET. Розкажіть, що ви любите — море, історію, пустелю чи відпочинок — і я знайду найкращу екскурсію за найкращою ціною.","Запитайте RAM про екскурсії, ціни, трансфер…","Забронювати у WhatsApp","Детальніше","Забронювати для вас? Вкажіть дату, кількість гостей і назву готелю.","Чудово, ваш запит готовий. Натисніть WhatsApp, і наша команда підтвердить наявність та кінцеву ціну.","від","за особу","Ось мої найкращі рекомендації:","Ось найкращі варіанти трансферу:","Я перевірив усі екскурсії, пакети й трансфери, але потрібно трохи більше деталей. Вкажіть напрямок (Каїр, Луксор, Orange Bay), активність (снорклінг, сафарі) або бюджет.","Слухаю… говоріть","Голос не підтримується в цьому браузері — напишіть повідомлення, я все одно допоможу.","Слухати","Стоп","Орієнтовна сума","Дата","Гості","Готель","Які у вас найкращі ціни?","Порадьте найкращу екскурсію","Ціни трансферу з аеропорту","Я хочу забронювати екскурсію","На яку дату ви хочете поїхати?","Скільки буде гостей?","Як називається ваш готель?","Ось наші найкращі пакети відпочинку:","Онлайн"],
+  cs: ["AI concierge · KEMET","Dobrý den, jsem RAM, váš AI concierge KEMET. Řekněte mi, co máte rádi — moře, historii, poušť nebo relax — a najdu nejlepší výlet za nejlepší cenu.","Zeptejte se RAM na výlety, ceny, dopravu…","Rezervovat přes WhatsApp","Zobrazit detaily","Mám vám to rezervovat? Uveďte datum, počet hostů a název hotelu.","Skvělé, vaše poptávka je připravena. Klepněte na WhatsApp a náš tým potvrdí dostupnost a konečnou cenu.","od","za osobu","Toto jsou mé nejlepší tipy:","Zde jsou nejlepší možnosti dopravy:","Prohledal jsem výlety, balíčky i dopravu, ale potřebuji více detailů. Zkuste destinaci (Káhira, Luxor, Orange Bay), aktivitu (šnorchlování, safari) nebo rozpočet.","Poslouchám… mluvte","Hlas není v tomto prohlížeči podporován — napište zprávu a stejně vám pomohu.","Poslechnout","Stop","Odhadovaný celkem","Datum","Hosté","Hotel","Jaké jsou vaše nejlepší ceny?","Doporučte mi nejlepší výlet","Ceny letištního transferu","Chci si rezervovat výlet","Na jaké datum chcete jet?","Kolik hostů pojede?","Jak se jmenuje váš hotel?","Zde jsou naše nejlepší dovolenkové balíčky:","Online"],
+  sk: ["AI concierge · KEMET","Dobrý deň, som RAM, váš AI concierge KEMET. Povedzte mi, čo máte radi — more, históriu, púšť alebo relax — a nájdem najlepší výlet za najlepšiu cenu.","Opýtajte sa RAM na výlety, ceny, dopravu…","Rezervovať cez WhatsApp","Zobraziť detaily","Mám vám to rezervovať? Uveďte dátum, počet hostí a názov hotela.","Skvelé, vaša požiadavka je pripravená. Klepnite na WhatsApp a náš tím potvrdí dostupnosť a konečnú cenu.","od","na osobu","Toto sú moje najlepšie tipy:","Tu sú najlepšie možnosti dopravy:","Prehľadal som výlety, balíčky aj dopravu, ale potrebujem viac detailov. Skúste destináciu (Káhira, Luxor, Orange Bay), aktivitu (šnorchlovanie, safari) alebo rozpočet.","Počúvam… hovorte","Hlas nie je v tomto prehliadači podporovaný — napíšte správu a aj tak vám pomôžem.","Počúvať","Stop","Odhadovaný celkom","Dátum","Hostia","Hotel","Aké sú vaše najlepšie ceny?","Odporučte mi najlepší výlet","Ceny letiskového transferu","Chcem si rezervovať výlet","Na aký dátum chcete ísť?","Koľko hostí pôjde?","Ako sa volá váš hotel?","Tu sú naše najlepšie dovolenkové balíčky:","Online"],
+  hu: ["AI concierge · KEMET","Üdvözlöm, RAM vagyok, a KEMET AI concierge-e. Mondja el, mit szeret — tenger, történelem, sivatag vagy pihenés — és megtalálom a legjobb kirándulást a legjobb áron.","Kérdezze RAM-ot kirándulásokról, árakról, közlekedésről…","Foglalás WhatsAppon","Részletek","Lefoglaljam önnek? Adja meg a dátumot, a vendégek számát és a hotel nevét.","Tökéletes, kérése elkészült. Koppintson a WhatsAppra, csapatunk megerősíti a szabad helyet és a végárat.","-tól","főnként","Íme a legjobb ajánlataim:","Íme a legjobb közlekedési lehetőségek:","Átnéztem a kirándulásokat, csomagokat és közlekedést, de több részletre van szükségem. Adjon meg úti célt (Kairó, Luxor, Orange Bay), tevékenységet (snorkeling, szafari) vagy költségkeretet.","Hallgatom… beszéljen","A hang nem támogatott ebben a böngészőben — írja le üzenetét, így is segítek.","Meghallgatás","Stop","Becsült végösszeg","Dátum","Vendégek","Hotel","Mik a legjobb áraik?","Ajánlja a legjobb kirándulást","Reptéri transzfer árak","Kirándulást szeretnék foglalni","Melyik dátumon szeretne menni?","Hány vendég jön?","Mi a hotel neve?","Íme legjobb nyaralócsomagjaink:","Online"],
+  ro: ["Concierge AI · KEMET","Bună, sunt RAM, concierge-ul AI KEMET. Spuneți-mi ce vă place — mare, istorie, deșert sau relaxare — și voi găsi cea mai bună excursie la cel mai bun preț.","Întrebați RAM despre excursii, prețuri, transport…","Rezervați pe WhatsApp","Vezi detalii","Să vă rezerv? Spuneți-mi data, câți oaspeți și numele hotelului.","Perfect, cererea dvs. este gata. Atingeți WhatsApp și echipa noastră va confirma disponibilitatea și prețul final.","de la","pe persoană","Iată cele mai bune recomandări:","Iată cele mai bune opțiuni de transport:","Am căutat în excursii, pachete și transport, dar am nevoie de mai multe detalii. Încercați o destinație (Cairo, Luxor, Orange Bay), o activitate (snorkeling, safari) sau bugetul.","Ascult… vorbiți acum","Vocea nu este acceptată în acest browser — scrieți mesajul și vă voi ajuta oricum.","Ascultă","Stop","Total estimat","Dată","Oaspeți","Hotel","Care sunt cele mai bune prețuri?","Recomandați-mi cea mai bună excursie","Prețuri transfer aeroport","Vreau să rezerv o excursie","În ce dată doriți să mergeți?","Câți oaspeți vor veni?","Cum se numește hotelul dvs.?","Iată cele mai bune pachete de vacanță:","Online"],
+  bg: ["AI консиерж · KEMET","Здравейте, аз съм RAM, вашият AI консиерж на KEMET. Кажете ми какво обичате — море, история, пустиня или релакс — и ще намеря най-добрата екскурзия на най-добра цена.","Попитайте RAM за екскурзии, цени, транспорт…","Резервирайте в WhatsApp","Вижте детайли","Да резервирам ли за вас? Кажете дата, брой гости и име на хотела.","Чудесно, заявката ви е готова. Натиснете WhatsApp и екипът ни ще потвърди наличност и крайна цена.","от","на човек","Ето най-добрите ми препоръки:","Ето най-добрите транспортни опции:","Проверих екскурзии, пакети и транспорт, но ми трябват повече детайли. Опитайте дестинация (Кайро, Луксор, Orange Bay), дейност (шнорхелинг, сафари) или бюджет.","Слушам… говорете","Гласът не се поддържа в този браузър — напишете съобщение и пак ще помогна.","Слушай","Стоп","Приблизителна сума","Дата","Гости","Хотел","Кои са най-добрите ви цени?","Препоръчайте ми най-добрата екскурзия","Цени за летищен трансфер","Искам да резервирам екскурзия","На коя дата искате да отидете?","Колко гости ще дойдат?","Как се казва хотелът ви?","Ето най-добрите ни ваканционни пакети:","Онлайн"],
+  sr: ["AI konsijerž · KEMET","Zdravo, ja sam RAM, vaš KEMET AI konsijerž. Recite mi šta volite — more, istoriju, pustinju ili opuštanje — i pronaći ću najbolji izlet po najboljoj ceni.","Pitajte RAM o izletima, cenama, prevozu…","Rezervišite na WhatsApp","Pogledajte detalje","Da rezervišem za vas? Recite datum, broj gostiju i naziv hotela.","Savršeno, vaš zahtev je spreman. Dodirnite WhatsApp i naš tim će potvrditi dostupnost i konačnu cenu.","od","po osobi","Evo mojih najboljih preporuka:","Evo najboljih opcija prevoza:","Pretražio sam izlete, pakete i prevoz, ali mi treba više detalja. Pokušajte destinaciju (Kairo, Luksor, Orange Bay), aktivnost (snorkeling, safari) ili budžet.","Slušam… govorite","Glas nije podržan u ovom pregledaču — napišite poruku i ipak ću pomoći.","Slušaj","Stop","Procenjeni ukupno","Datum","Gosti","Hotel","Koje su vaše najbolje cene?","Preporučite mi najbolji izlet","Cene aerodromskog transfera","Želim da rezervišem izlet","Kog datuma želite da idete?","Koliko gostiju dolazi?","Kako se zove vaš hotel?","Evo naših najboljih paketa odmora:","Na mreži"],
+  el: ["AI Concierge · KEMET","Γεια σας, είμαι ο RAM, ο AI concierge της KEMET. Πείτε μου τι αγαπάτε — θάλασσα, ιστορία, έρημο ή χαλάρωση — και θα βρω την καλύτερη εκδρομή στην καλύτερη τιμή.","Ρωτήστε τον RAM για εκδρομές, τιμές, μεταφορές…","Κράτηση στο WhatsApp","Δείτε λεπτομέρειες","Να σας το κρατήσω; Πείτε μου ημερομηνία, αριθμό επισκεπτών και όνομα ξενοδοχείου.","Τέλεια, το αίτημά σας είναι έτοιμο. Πατήστε WhatsApp και η ομάδα μας θα επιβεβαιώσει διαθεσιμότητα και τελική τιμή.","από","ανά άτομο","Αυτές είναι οι καλύτερες προτάσεις μου:","Αυτές είναι οι καλύτερες επιλογές μεταφοράς:","Έψαξα εκδρομές, πακέτα και μεταφορές, αλλά χρειάζομαι περισσότερες λεπτομέρειες. Δοκιμάστε προορισμό (Κάιρο, Λούξορ, Orange Bay), δραστηριότητα (snorkeling, σαφάρι) ή προϋπολογισμό.","Ακούω… μιλήστε τώρα","Η φωνή δεν υποστηρίζεται σε αυτό το πρόγραμμα περιήγησης — γράψτε το μήνυμά σας και θα βοηθήσω ούτως ή άλλως.","Ακούστε","Στοπ","Εκτιμώμενο σύνολο","Ημερομηνία","Επισκέπτες","Ξενοδοχείο","Ποιες είναι οι καλύτερες τιμές σας;","Προτείνετέ μου την καλύτερη εκδρομή","Τιμές μεταφοράς αεροδρομίου","Θέλω να κλείσω εκδρομή","Ποια ημερομηνία θέλετε να πάτε;","Πόσοι επισκέπτες θα έρθουν;","Πώς λέγεται το ξενοδοχείο σας;","Αυτά είναι τα καλύτερα πακέτα διακοπών μας:","Συνδεδεμένος"],
+  da: ["AI-concierge · KEMET","Hej, jeg er RAM, din KEMET AI-concierge. Fortæl mig, hvad du elsker — hav, historie, ørken eller afslapning — så finder jeg den bedste tur til den bedste pris.","Spørg RAM om ture, priser, transport…","Book på WhatsApp","Se detaljer","Skal jeg reservere til dig? Angiv dato, antal gæster og hotelnavn.","Perfekt, din forespørgsel er klar. Tryk på WhatsApp, så bekræfter vores team ledighed og slutpris.","fra","pr. person","Her er mine bedste anbefalinger:","Her er de bedste transportmuligheder:","Jeg søgte i ture, pakker og transport, men har brug for flere detaljer. Prøv en destination (Cairo, Luxor, Orange Bay), aktivitet (snorkling, safari) eller dit budget.","Lytter… tal nu","Stemme understøttes ikke i denne browser — skriv din besked, så hjælper jeg alligevel.","Lyt","Stop","Anslået total","Dato","Gæster","Hotel","Hvad er jeres bedste priser?","Anbefal mig den bedste tur","Priser på lufthavnstransfer","Jeg vil booke en tur","Hvilken dato vil du tage afsted?","Hvor mange gæster kommer med?","Hvad hedder dit hotel?","Her er vores bedste feriepakker:","Online"],
+  sv: ["AI-concierge · KEMET","Hej, jag är RAM, din KEMET AI-concierge. Berätta vad du älskar — hav, historia, öken eller avkoppling — så hittar jag den bästa utflykten till bästa pris.","Fråga RAM om utflykter, priser, transport…","Boka på WhatsApp","Visa detaljer","Ska jag reservera åt dig? Ange datum, antal gäster och hotellnamn.","Perfekt, din förfrågan är klar. Tryck på WhatsApp så bekräftar vårt team tillgänglighet och slutpris.","från","per person","Här är mina bästa rekommendationer:","Här är de bästa transportalternativen:","Jag sökte bland utflykter, paket och transport men behöver fler detaljer. Prova en destination (Kairo, Luxor, Orange Bay), aktivitet (snorkling, safari) eller din budget.","Lyssnar… tala nu","Röst stöds inte i den här webbläsaren — skriv ditt meddelande så hjälper jag ändå.","Lyssna","Stopp","Uppskattad total","Datum","Gäster","Hotell","Vilka är era bästa priser?","Rekommendera den bästa utflykten","Priser för flygplatstransfer","Jag vill boka en utflykt","Vilket datum vill du åka?","Hur många gäster kommer?","Vad heter ditt hotell?","Här är våra bästa semesterpaket:","Online"],
+  no: ["AI-concierge · KEMET","Hei, jeg er RAM, din KEMET AI-concierge. Fortell meg hva du elsker — hav, historie, ørken eller avslapning — så finner jeg den beste turen til beste pris.","Spør RAM om turer, priser, transport…","Bestill på WhatsApp","Se detaljer","Skal jeg reservere for deg? Oppgi dato, antall gjester og hotellnavn.","Perfekt, forespørselen din er klar. Trykk på WhatsApp, så bekrefter teamet vårt tilgjengelighet og sluttpris.","fra","per person","Her er mine beste anbefalinger:","Her er de beste transportalternativene:","Jeg søkte i turer, pakker og transport, men trenger flere detaljer. Prøv en destinasjon (Kairo, Luxor, Orange Bay), aktivitet (snorkling, safari) eller budsjettet ditt.","Lytter… snakk nå","Stemme støttes ikke i denne nettleseren — skriv meldingen din, så hjelper jeg likevel.","Lytt","Stopp","Estimert total","Dato","Gjester","Hotell","Hva er deres beste priser?","Anbefal meg den beste turen","Priser på flyplasstransfer","Jeg vil bestille en tur","Hvilken dato vil du dra?","Hvor mange gjester kommer?","Hva heter hotellet ditt?","Her er våre beste feriepakker:","På nett"],
+  fi: ["AI-concierge · KEMET","Hei, olen RAM, KEMET AI-conciergesi. Kerro, mistä pidät — merestä, historiasta, aavikosta tai rentoutumisesta — niin löydän parhaan retken parhaaseen hintaan.","Kysy RAM:lta retkistä, hinnoista, kuljetuksista…","Varaa WhatsAppissa","Katso tiedot","Varaanko sinulle? Kerro päivämäärä, vieraiden määrä ja hotellin nimi.","Hienoa, pyyntösi on valmis. Napauta WhatsAppia, tiimimme vahvistaa saatavuuden ja lopullisen hinnan.","alkaen","henkilöltä","Tässä parhaat suositukseni:","Tässä parhaat kuljetusvaihtoehdot:","Hain retkiä, paketteja ja kuljetuksia, mutta tarvitsen lisää tietoja. Kokeile kohdetta (Kairo, Luxor, Orange Bay), aktiviteettia (snorklaus, safari) tai budjettiasi.","Kuuntelen… puhu nyt","Ääntä ei tueta tässä selaimessa — kirjoita viestisi, autan silti.","Kuuntele","Pysäytä","Arvioitu yhteensä","Päivämäärä","Vieraat","Hotelli","Mitkä ovat parhaat hintanne?","Suosittele minulle paras retki","Lentokenttäkuljetuksen hinnat","Haluan varata retken","Minä päivänä haluat lähteä?","Kuinka monta vierasta tulee?","Mikä on hotellisi nimi?","Tässä parhaat lomapakettimme:","Verkossa"],
+  lt: ["AI konsjeržas · KEMET","Sveiki, aš RAM, jūsų KEMET AI konsjeržas. Pasakykite, ką mėgstate — jūrą, istoriją, dykumą ar poilsį — ir rasiu geriausią ekskursiją už geriausią kainą.","Klauskite RAM apie ekskursijas, kainas, transportą…","Rezervuoti WhatsApp","Žiūrėti detales","Rezervuoti jums? Nurodykite datą, svečių skaičių ir viešbučio pavadinimą.","Puiku, jūsų užklausa paruošta. Bakstelėkite WhatsApp, komanda patvirtins prieinamumą ir galutinę kainą.","nuo","asmeniui","Štai geriausios mano rekomendacijos:","Štai geriausi transporto variantai:","Ieškojau ekskursijų, paketų ir transporto, bet reikia daugiau detalių. Nurodykite kryptį (Kairas, Luksoras, Orange Bay), veiklą (nardymas su vamzdeliu, safaris) arba biudžetą.","Klausau… kalbėkite","Balsas šioje naršyklėje nepalaikomas — parašykite žinutę, vis tiek padėsiu.","Klausyti","Stop","Apytikslė suma","Data","Svečiai","Viešbutis","Kokios geriausios jūsų kainos?","Rekomenduokite geriausią ekskursiją","Oro uosto pervežimo kainos","Noriu rezervuoti ekskursiją","Kurią datą norite vykti?","Kiek svečių atvyks?","Kaip vadinasi jūsų viešbutis?","Štai geriausi mūsų atostogų paketai:","Prisijungęs"],
+  he: ["קונסיירז' AI · KEMET","שלום, אני RAM, קונסיירז' ה-AI של KEMET. ספרו לי מה אתם אוהבים — ים, היסטוריה, מדבר או רגיעה — ואמצא את הטיול הטוב ביותר במחיר הטוב ביותר.","שאלו את RAM על טיולים, מחירים, הסעות…","הזמינו בוואטסאפ","צפו בפרטים","להזמין עבורכם? ציינו תאריך, מספר אורחים ושם המלון.","מושלם, הבקשה מוכנה. הקישו על וואטסאפ והצוות יאשר זמינות ומחיר סופי.","החל מ","לאדם","הנה ההמלצות הטובות ביותר שלי:","הנה אפשרויות ההסעה הטובות ביותר:","חיפשתי בטיולים, בחבילות ובהסעות, אך דרושים עוד פרטים. נסו יעד (קהיר, לוקסור, Orange Bay), פעילות (שנורקלינג, ספארי) או תקציב.","מקשיב… דברו עכשיו","קול אינו נתמך בדפדפן זה — כתבו הודעה ואעזור בכל זאת.","האזינו","עצור","סה\"כ משוער","תאריך","אורחים","מלון","מה המחירים הטובים ביותר שלכם?","המליצו לי על הטיול הטוב ביותר","מחירי הסעה משדה התעופה","אני רוצה להזמין טיול","באיזה תאריך תרצו לצאת?","כמה אורחים יבואו?","מה שם המלון שלכם?","הנה חבילות החופשה הטובות ביותר שלנו:","מחובר"],
+  hi: ["AI कंसीयर्ज · KEMET","नमस्ते, मैं RAM हूँ, आपका KEMET AI कंसीयर्ज। बताइए आपको क्या पसंद है — समुद्र, इतिहास, रेगिस्तान या आराम — और मैं सबसे अच्छी यात्रा सबसे अच्छे दाम पर खोजूँगा।","RAM से यात्राओं, कीमतों, परिवहन के बारे में पूछें…","WhatsApp पर बुक करें","विवरण देखें","क्या मैं आपके लिए बुक करूँ? तारीख, मेहमानों की संख्या और होटल का नाम बताइए।","बढ़िया, आपका अनुरोध तैयार है। WhatsApp दबाएँ, हमारी टीम उपलब्धता और अंतिम कीमत की पुष्टि करेगी।","से शुरू","प्रति व्यक्ति","ये मेरी सबसे अच्छी सिफ़ारिशें हैं:","ये सबसे अच्छे परिवहन विकल्प हैं:","मैंने यात्राएँ, पैकेज और परिवहन खोजे, पर थोड़ी और जानकारी चाहिए। गंतव्य (काहिरा, लक्सर, Orange Bay), गतिविधि (स्नॉर्कलिंग, सफ़ारी) या बजट बताइए।","सुन रहा हूँ… अब बोलिए","इस ब्राउज़र में आवाज़ समर्थित नहीं है — संदेश लिखिए, मैं फिर भी मदद करूँगा।","सुनें","रोकें","अनुमानित कुल","तारीख","मेहमान","होटल","आपकी सबसे अच्छी कीमतें क्या हैं?","मुझे सबसे अच्छी यात्रा सुझाइए","एयरपोर्ट ट्रांसफ़र की कीमतें","मैं यात्रा बुक करना चाहता हूँ","आप किस तारीख को जाना चाहेंगे?","कितने मेहमान आएँगे?","आपके होटल का नाम क्या है?","ये हमारे सबसे अच्छे हॉलिडे पैकेज हैं:","ऑनलाइन"],
+  id: ["Concierge AI · KEMET","Halo, saya RAM, concierge AI KEMET Anda. Beri tahu saya yang Anda sukai — laut, sejarah, gurun, atau relaksasi — dan saya akan menemukan tur terbaik dengan harga terbaik.","Tanya RAM tentang tur, harga, transportasi…","Pesan via WhatsApp","Lihat detail","Saya pesankan untuk Anda? Beri tahu tanggal, jumlah tamu, dan nama hotel.","Sempurna, permintaan Anda siap. Ketuk WhatsApp dan tim kami akan mengonfirmasi ketersediaan dan harga akhir.","mulai","per orang","Ini rekomendasi terbaik saya:","Ini pilihan transportasi terbaik:","Saya mencari tur, paket, dan transportasi, tetapi perlu detail lebih. Coba tujuan (Kairo, Luxor, Orange Bay), aktivitas (snorkeling, safari), atau anggaran Anda.","Mendengarkan… silakan bicara","Suara tidak didukung di browser ini — ketik pesan Anda, saya tetap membantu.","Dengarkan","Berhenti","Perkiraan total","Tanggal","Tamu","Hotel","Berapa harga terbaik Anda?","Rekomendasikan tur terbaik untuk saya","Harga transfer bandara","Saya ingin memesan tur","Tanggal berapa Anda ingin pergi?","Berapa tamu yang ikut?","Apa nama hotel Anda?","Ini paket liburan terbaik kami:","Online"],
+  ja: ["AIコンシェルジュ · KEMET","こんにちは、RAMです。KEMETのAIコンシェルジュです。海、歴史、砂漠、リラックスなどお好みを教えてください。最高のツアーを最良の価格でお探しします。","RAMにツアー、料金、送迎について聞く…","WhatsAppで予約","詳細を見る","ご予約しましょうか？日付、人数、ホテル名を教えてください。","完璧です。リクエストの準備ができました。WhatsAppをタップすると、チームが空き状況と最終料金を確認します。","〜から","1名あたり","おすすめはこちらです：","最適な送迎オプションはこちらです：","ツアー、パッケージ、送迎を検索しましたが、もう少し詳しく教えてください。目的地（カイロ、ルクソール、Orange Bay）、アクティビティ（シュノーケリング、サファリ）、または予算をお試しください。","聞いています…話してください","このブラウザでは音声がサポートされていません。メッセージを入力してください。お手伝いします。","聞く","停止","推定合計","日付","ゲスト","ホテル","最良の料金を教えてください","最高のツアーをおすすめしてください","空港送迎の料金","ツアーを予約したいです","いつ行きたいですか？","何名様ですか？","ホテル名を教えてください","最高のホリデーパッケージはこちらです：","オンライン"],
+  kk: ["AI консьерж · KEMET","Сәлеметсіз бе, мен RAM, сіздің KEMET AI консьержіңізбін. Нені ұнататыныңызды айтыңыз — теңіз, тарих, шөл немесе демалыс — ең жақсы турды ең жақсы бағамен табамын.","RAM-нан турлар, бағалар, көлік туралы сұраңыз…","WhatsApp арқылы брондау","Толығырақ","Сізге брондайын ба? Күнді, қонақтар санын және қонақүй атын айтыңыз.","Тамаша, сұранысыңыз дайын. WhatsApp-ты басыңыз, командамыз қолжетімділік пен соңғы бағаны растайды.","бастап","адам басына","Міне, ең жақсы ұсыныстарым:","Міне, ең жақсы көлік нұсқалары:","Турларды, пакеттерді және көлікті іздедім, бірақ көбірек мәлімет керек. Бағытты (Каир, Луксор, Orange Bay), белсенділікті (снорклинг, сафари) немесе бюджетті айтыңыз.","Тыңдап тұрмын… сөйлеңіз","Бұл браузерде дауыс қолдау көрсетілмейді — хабарлама жазыңыз, бәрібір көмектесемін.","Тыңдау","Тоқтату","Болжамды жиынтық","Күн","Қонақтар","Қонақүй","Ең жақсы бағаларыңыз қандай?","Маған ең жақсы турды ұсыныңыз","Әуежай трансферінің бағалары","Тур брондағым келеді","Қай күні барғыңыз келеді?","Қанша қонақ келеді?","Қонақүйіңіздің аты қандай?","Міне, ең жақсы демалыс пакеттеріміз:","Онлайн"],
+  ko: ["AI 컨시어지 · KEMET","안녕하세요, 저는 RAM, KEMET AI 컨시어지입니다. 바다, 역사, 사막, 휴식 중 좋아하는 것을 알려주시면 최고의 투어를 최고의 가격에 찾아드리겠습니다.","RAM에게 투어, 가격, 교통을 물어보세요…","WhatsApp으로 예약","자세히 보기","예약해 드릴까요? 날짜, 인원, 호텔 이름을 알려주세요.","완벽합니다. 요청이 준비됐습니다. WhatsApp을 누르면 팀이 가능 여부와 최종 가격을 확인해 드립니다.","부터","1인당","최고의 추천입니다:","최고의 교통 옵션입니다:","투어, 패키지, 교통을 검색했지만 조금 더 자세한 정보가 필요합니다. 목적지(카이로, 룩소르, Orange Bay), 활동(스노클링, 사파리) 또는 예산을 알려주세요.","듣고 있습니다… 말씀하세요","이 브라우저에서는 음성이 지원되지 않습니다. 메시지를 입력하시면 도와드리겠습니다.","듣기","중지","예상 총액","날짜","인원","호텔","최고의 가격을 알려주세요","최고의 투어를 추천해 주세요","공항 픽업 가격","투어를 예약하고 싶습니다","언제 가고 싶으세요?","몇 명이 함께하나요?","호텔 이름이 무엇인가요?","최고의 휴가 패키지입니다:","온라인"],
+  vi: ["Concierge AI · KEMET","Xin chào, tôi là RAM, concierge AI của KEMET. Hãy cho tôi biết bạn thích gì — biển, lịch sử, sa mạc hay thư giãn — tôi sẽ tìm tour tốt nhất với giá tốt nhất.","Hỏi RAM về tour, giá, phương tiện…","Đặt qua WhatsApp","Xem chi tiết","Tôi đặt cho bạn nhé? Cho tôi biết ngày, số khách và tên khách sạn.","Hoàn hảo, yêu cầu của bạn đã sẵn sàng. Nhấn WhatsApp, đội ngũ sẽ xác nhận tình trạng và giá cuối.","từ","mỗi người","Đây là gợi ý tốt nhất của tôi:","Đây là lựa chọn phương tiện tốt nhất:","Tôi đã tìm tour, gói và phương tiện nhưng cần thêm chi tiết. Thử điểm đến (Cairo, Luxor, Orange Bay), hoạt động (lặn ống thở, safari) hoặc ngân sách.","Đang nghe… hãy nói","Giọng nói không được hỗ trợ trên trình duyệt này — hãy nhập tin nhắn, tôi vẫn giúp bạn.","Nghe","Dừng","Tổng ước tính","Ngày","Khách","Khách sạn","Giá tốt nhất của bạn là bao nhiêu?","Gợi ý tour tốt nhất cho tôi","Giá đưa đón sân bay","Tôi muốn đặt tour","Bạn muốn đi ngày nào?","Bao nhiêu khách sẽ đi?","Tên khách sạn của bạn là gì?","Đây là gói kỳ nghỉ tốt nhất của chúng tôi:","Trực tuyến"],
+  zh: ["AI 礼宾 · KEMET","您好，我是 RAM，您的 KEMET AI 礼宾。告诉我您喜欢什么——大海、历史、沙漠或放松——我会为您找到最佳行程和最优价格。","向 RAM 询问行程、价格、交通…","通过 WhatsApp 预订","查看详情","需要我为您预订吗？请告诉我日期、人数和酒店名称。","太好了，您的请求已准备好。点击 WhatsApp，我们的团队将确认名额和最终价格。","起","每人","这是我为您精选的最佳推荐：","这是我找到的最佳交通选项：","我搜索了所有行程、套餐和交通，但需要更多细节。请尝试目的地（开罗、卢克索、Orange Bay）、活动（浮潜、沙漠探险）或您的预算。","正在聆听…请说话","此浏览器不支持语音——请打字留言，我仍会帮助您。","收听","停止","预估总价","日期","人数","酒店","你们的最优价格是多少？","为我推荐最佳行程","机场接送价格","我想预订行程","您想哪天出发？","有多少位客人？","您的酒店叫什么名字？","这是我们最佳的度假套餐：","在线"],
+};
+const stringsFor = (lang: string) => STR[lang] || STR.en;
+
+const PAGES: Array<[string, string]> = [
+  ['home', '/'], ['trips', '/trips'], ['packages', '/packages'],
+  ['transportation', '/transportation'], ['gallery', '/gallery'],
+  ['blog', '/blog'], ['about', '/about'], ['contact', '/contact'], ['faq', '/faq'],
+];
+
+const norm = (s: string) =>
+  s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const tokens = (s: string) => norm(s).split(' ').filter((w) => w.length > 2);
+
+// Multilingual concept keywords -> words used in the website data.
+const CONCEPTS: Record<string, string[]> = {
+  snorkel: ['snorkel', 'snorkeling', 'schnorcheln', 'esnorquel', 'снорклинг', 'سنوركل', 'snorkelen', 'šnorchlování', 'sznorkelezés', 'snorklare'],
+  diving: ['diving', 'dive', 'tauchen', 'buceo', 'plongee', 'дайвинг', 'غوص', 'duiken', 'potápění', 'nurkování'],
+  safari: ['safari', 'desert', 'wuste', 'desierto', 'desert', 'пустыня', 'صحراء', 'woestijn', 'poušť', 'sivatag', 'quad', 'buggy', 'camel', 'kamel'],
+  culture: ['culture', 'history', 'historical', 'pyramid', 'pyramiden', 'piramides', 'museum', 'temple', 'tempel', 'история', 'пирамиды', 'أهرامات', 'تاريخ', 'geschiedenis', 'historia', 'storia'],
+  cruise: ['cruise', 'nile', 'nil', 'crucero', 'croisiere', 'круиз', 'нил', 'رحلة نيلية', 'crociera', 'rejs'],
+  island: ['island', 'insel', 'isla', 'ile', 'остров', 'جزيرة', 'eiland', 'ostrov', 'sziget', 'boat', 'boot', 'barco', 'bateau', 'yacht'],
+  beach: ['beach', 'strand', 'playa', 'plage', 'пляж', 'شاطئ', 'spiaggia', 'praia', 'pláž', 'part'],
+  family: ['family', 'familie', 'familia', 'famille', 'семья', 'عائلة', 'gezin', 'rodzina', 'rodina', 'család', 'kids', 'children', 'kinder', 'ninos', 'enfants', 'дети', 'أطفال'],
+  romantic: ['romantic', 'romantisch', 'romantico', 'romantique', 'романтика', 'رومانسي', 'honeymoon', 'flitterwochen', 'luna de miel'],
+  luxury: ['luxury', 'luxus', 'lujo', 'luxe', 'люкс', 'فاخر', 'vip', 'private', 'privat', 'privado', 'prive', 'частный', 'خاص'],
+  cheap: ['cheap', 'budget', 'gunstig', 'barato', 'pas cher', 'дешево', 'бюджет', 'رخيص', 'goedkoop', 'tani', 'levný', 'olcsó', 'economico'],
+  adventure: ['adventure', 'abenteuer', 'aventura', 'aventure', 'приключения', 'مغامرة', 'avontuur', 'przygoda', 'dobrodružství'],
+  relaxation: ['relax', 'relaxation', 'entspannung', 'relajacion', 'detente', 'отдых', 'استرخاء', 'ontspanning', 'relaks', 'spa', 'massage'],
+  airport: ['airport', 'flughafen', 'aeropuerto', 'aeroport', 'аэропорт', 'مطار', 'luchthaven', 'lotnisko', 'letiště', 'reptér', 'transfer', 'transfert', 'трансфер', 'نقل'],
+};
+const expand = (q: string) => {
+  const n = ' ' + norm(q) + ' ';
+  const extra: string[] = [];
+  for (const [concept, words] of Object.entries(CONCEPTS)) {
+    if (words.some((w) => n.includes(' ' + norm(w)) || n.includes(norm(w)))) extra.push(concept);
+  }
+  return [...tokens(q), ...extra];
+};
+
+function detectLanguage(text: string, fallback: string): string {
+  if (/[\u0600-\u06FF]/.test(text)) return 'ar';
+  if (/[\u0590-\u05FF]/.test(text)) return 'he';
+  if (/[\u0370-\u03FF]/.test(text)) return 'el';
+  if (/[\u0900-\u097F]/.test(text)) return 'hi';
+  if (/[\u3040-\u30FF]/.test(text)) return 'ja';
+  if (/[\uAC00-\uD7AF]/.test(text)) return 'ko';
+  if (/[\u4E00-\u9FFF]/.test(text)) return 'zh';
+  if (/[іїєґ]/i.test(text)) return 'uk';
+  if (/[Ѐ-ӿ]/.test(text)) return fallback === 'bg' || fallback === 'sr' || fallback === 'kk' ? fallback : 'ru';
+  const n = ' ' + norm(text) + ' ';
+  const hints: Array<[string, string[]]> = [
+    ['de', ['preis', 'preise', 'ausflug', 'ich mochte', 'buchen', 'wie viel', 'gaste', 'hotelname', 'empfehlen']],
+    ['es', ['precio', 'excursion', 'quiero', 'reservar', 'cuanto', 'huespedes', 'recomienda']],
+    ['fr', ['prix', 'excursion', 'je veux', 'reserver', 'combien', 'invites', 'recommandez']],
+    ['it', ['prezzo', 'escursione', 'voglio', 'prenotare', 'quanto', 'ospiti', 'consigliami']],
+    ['pt', ['preco', 'excursao', 'quero', 'reservar', 'quanto', 'hospedes', 'recomende']],
+    ['nl', ['prijs', 'prijzen', 'ik wil', 'boeken', 'hoeveel', 'gasten', 'aanbevelen']],
+    ['pl', ['cena', 'ceny', 'wycieczka', 'chce', 'zarezerwowac', 'gosci', 'polec']],
+    ['tr', ['fiyat', 'tur', 'istiyorum', 'rezervasyon', 'kac', 'misafir', 'onerin']],
+    ['id', ['harga', 'saya ingin', 'memesan', 'berapa', 'tamu', 'rekomendasikan']],
+    ['vi', ['gia', 'toi muon', 'dat tour', 'bao nhieu', 'khach', 'goi y']],
+    ['cs', ['cena', 'ceny', 'vylet', 'chci', 'rezervovat', 'hostu', 'doporucte']],
+    ['hu', ['ar', 'arak', 'kirandulas', 'szeretnek', 'foglalni', 'vendeg', 'ajanlja']],
+    ['ro', ['pret', 'preturi', 'excursie', 'vreau', 'rezerv', 'oaspeti', 'recomandati']],
+    ['da', ['pris', 'priser', 'jeg vil', 'booke', 'hvor mange', 'gaester', 'anbefal']],
+    ['sv', ['pris', 'priser', 'jag vill', 'boka', 'hur manga', 'gaster', 'rekommendera']],
+    ['fi', ['hinta', 'hinnat', 'haluan', 'varata', 'kuinka monta', 'vierasta', 'suosittele']],
+  ];
+  for (const [lang, words] of hints) if (words.some((w) => n.includes(' ' + w))) return lang;
+  return fallback;
+}
+
+type Lead = { item?: string; price?: number; date?: string; guests?: number; hotel?: string };
+type Msg = {
+  id: number; role: 'user' | 'bot'; text: string; lang: string;
+  trips?: any[]; links?: Array<{ label: string; href: string; primary?: boolean }>;
+};
+
+const parseGuests = (q: string) => {
+  const m = q.match(/(\d{1,2})\s*(guests?|people|persons?|adults?|pax|gäste|gaste|huéspedes|huespedes|invités|invites|ospiti|hóspedes|hospedes|gasten|гостей|гости|ضيوف|أشخاص|gości|gosci|misafir|hostů|hostu|vendég|vendeg|oaspeți|oaspeti|гости|gosti|επισκέπτες|gæster|gaester|gäster|gaster|gjester|vierasta|svečių|sveciu|אורחים|मेहमान|tamu|ゲスト|қонақ|명|khách|人)/i)
+    || q.match(/(?:for|für|fur|para|pour|per|voor|для|لـ|dla|için|icin|pro|számára|pentru|за|για|til|för|for|varten|dėl|del|עבור|के लिए|untuk|名|үшін|cho|位)\s*(\d{1,2})\b/i);
+  return m ? Number(m[1]) : undefined;
+};
+const parseDate = (q: string) => {
+  const iso = q.match(/\b(20\d{2}-\d{2}-\d{2})\b/);
+  if (iso) return iso[1];
+  const dmy = q.match(/\b(\d{1,2})[./](\d{1,2})(?:[./](20\d{2}))?\b/);
+  if (dmy) return `${dmy[1]}.${dmy[2]}${dmy[3] ? '.' + dmy[3] : ''}`;
+  const months = ['january','february','march','april','may','june','july','august','september','october','november','december','januar','februar','märz','marz','mai','juni','juli','oktober','dezember','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre','janvier','février','fevrier','mars','avril','juin','juillet','août','aout','septembre','octobre','novembre','décembre','decembre','gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre','января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const n = q.toLowerCase();
+  for (const mo of months) {
+    const idx = n.indexOf(mo);
+    if (idx >= 0) {
+      const before = n.slice(Math.max(0, idx - 4), idx).match(/(\d{1,2})\s*$/);
+      const after = n.slice(idx + mo.length, idx + mo.length + 6).match(/^\s*(\d{1,2})/);
+      const day = before?.[1] || after?.[1] || '';
+      return `${day ? day + ' ' : ''}${mo}`;
+    }
+  }
+  if (/tomorrow|morgen|mañana|manana|demain|domani|amanhã|amanha|завтра|غدًا|غدا|jutro|yarın|yarin|zítra|zitra|holnap|mâine|maine|утре|сутра|αύριο|i morgen|imorgon|i morgen|huomenna|rytoj|מחר|कल|besok|明日|ертең|내일|ngày mai|明天/i.test(q)) return q.match(/tomorrow|morgen|mañana|demain|domani|завтра|غدًا|غدا/i)?.[0] || 'tomorrow';
+  return undefined;
+};
+const parseHotel = (q: string) => {
+  const m = q.match(/(?:hotel|hôtel|отель|فندق|hotelul|хотел|ξενοδοχείο|hotell|hotelli|viešbutis|מלון|होटल|ホテル|қонақүй|호텔|khách sạn|酒店)\s*[:\-]?\s+(.{2,60})$/i)
+    || q.match(/(?:staying at|stay at|wohne im|alojado en|logé à|alloggio al|hospedado no|verblijf in|жив[уё]м? в|نقيم في|mieszkam w|kalıyorum|bydlím v|lakom|stau la|отседнали в|boravim u|μένω στο|bor på|bor på|asun|apsistoję|מתאכסנים ב|रह रहे हैं|menginap di|滞在|тұрамын|숙박|ở tại|住在)\s+(.{2,60})$/i);
+  return m ? m[1].replace(/[.!?]+$/, '').trim() : undefined;
+};
+const parseBudget = (q: string) => {
+  const m = q.match(/(?:under|below|max|maximum|budget|up to|bis|unter|hasta|jusqu|fino a|até|ate|tot|до|حتى|do|en fazla|do|alatt|până la|pana la|до|μέχρι|op til|upp till|inntil|alle|iki|עד|तक|hingga|まで|дейін|까지|dưới|以下)\s*€?\s*(\d{2,4})/i)
+    || q.match(/€\s*(\d{2,4})/) || q.match(/(\d{2,4})\s*(€|eur|euro)/i);
+  return m ? Number(m[1]) : undefined;
+};
+
+function scoreItem(item: any, words: string[]) {
+  const hay = norm([item.title, item.category, item.location, item.description, item.from, item.to,
+    ...(item.highlights || []), ...(item.included || [])].filter(Boolean).join(' '));
+  let score = 0;
+  for (const w of words) {
+    if (w.length < 3) continue;
+    if (norm(item.title || '').includes(w)) score += 6;
+    else if (norm(item.location || item.from || '').includes(w) || norm(item.to || '').includes(w)) score += 5;
+    else if (norm(item.category || '').includes(w)) score += 4;
+    else if (hay.includes(w)) score += 2;
+  }
+  if (item.hot) score += 1;
+  score += Math.min(2, Math.max(0, ((item.rating || 4.5) - 4.5) * 2));
+  return score;
+}
+
+const waLink = (text: string) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+
+export default function AIChat({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+  const app: any = useApp();
+  const language: string = app?.language || 'en';
+  const t = stringsFor(language);
+  const rtl = language === 'ar' || language === 'he';
+  const fmt = (eur: number) => {
+    try { return app.formatPrice(eur); } catch { return `€${eur}`; }
   };
-  showWhatsAppCta?: boolean;
-}
-
-interface LeadInfo {
-  interest: string;
-  date: string;
-  travelers: string;
-  specificTrip?: Trip;
-}
-
-interface SpeechRecognitionResultItem {
-  transcript: string;
-}
-
-interface SpeechRecognitionResultList {
-  [index: number]: {
-    [index: number]: SpeechRecognitionResultItem;
-  };
-}
-
-interface SpeechRecognitionEvent {
-  results: SpeechRecognitionResultList;
-}
-
-interface ISpeechRecognition {
-  continuous: boolean;
-  interimResults: boolean;
-  onresult: ((event: SpeechRecognitionEvent) => void) | null;
-  onerror: (() => void) | null;
-  onend: (() => void) | null;
-  start: () => void;
-  stop: () => void;
-}
-
-interface WindowWithSpeechRecognition extends Window {
-  SpeechRecognition?: new () => ISpeechRecognition;
-  webkitSpeechRecognition?: new () => ISpeechRecognition;
-}
-
-function createWelcomeMessage(weather?: { temp: number; seaTemp: number; windSpeed: number; seaStatus: string }): Message {
-  const topPicks = trips.filter(t => t.hot || t.rating >= 4.9).slice(0, 2);
-  const isSeaBreezy = weather ? (weather.windSpeed > 22 || weather.seaStatus.includes('Choppy')) : false;
-  const weatherSnippet = isSeaBreezy
-    ? `Right now, Egypt is a balmy **${weather?.temp ?? 28}°C**, though the Red Sea has a fresh breeze with moderate swells — an absolute paradise for sightseeing, pyramids, or desert adventures!`
-    : `Conditions in Egypt are sublime today: **${weather?.temp ?? 28}°C** with calm, crystal-clear Red Sea waters at **${weather?.seaTemp ?? 24}°C** — perfect for both private yachting and historical exploration!`;
-
-  return {
-    id: 'welcome',
-    role: 'assistant',
-    content: `Welcome to **KEMET VACATION VIP**. ⚜️\n\nI am **Ram**, your Senior Luxury Travel Concierge. Whether you dream of gliding across the Nile in 5-star elegance, private after-hours Pyramids access, or a chartered yacht across the Red Sea, I am here to tailor every detail to perfection.\n\n${weatherSnippet}\n\nHow may I curate your journey today? Tell me what speaks to your heart, or select one of our signature experiences below:`,
-    timestamp: new Date(),
-    recommendedTrips: topPicks,
-    showWhatsAppCta: false,
-    advisory: isSeaBreezy
-      ? {
-          type: 'sea',
-          title: 'Live Concierge Advisory',
-          text: 'Fresh sea breeze today. Ideal for Pyramids, Luxor temples, or Desert Safari.'
-        }
-      : undefined
-  };
-}
-
-export default function AIChat() {
-  const { isChatOpen, setIsChatOpen, weather, formatPrice } = useApp();
-  const navigate = useNavigate();
-  const [messages, setMessages] = useState<Message[]>(() => [createWelcomeMessage(weather)]);
+  const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState('');
-  const [isTyping, setIsTyping] = useState(false);
-  const [isVoiceEnabled, setIsVoiceEnabled] = useState(false);
-  const [isListening, setIsListening] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [lead, setLead] = useState<LeadInfo>({ interest: '', date: '', travelers: '' });
-  const [showDatePicker, setShowDatePicker] = useState(false);
-  const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
+  const [typing, setTyping] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [speakingId, setSpeakingId] = useState<number | null>(null);
+  const [lead, setLead] = useState<Lead>({});
+  const [awaiting, setAwaiting] = useState<'date' | 'guests' | 'hotel' | null>(null);
+  const [pages, setPages] = useState<string[]>(PAGES.map((p) => p[1]));
+  const idRef = useRef(1);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const recogRef = useRef<any>(null);
+  const voiceModeRef = useRef(false);
+  const leadRef = useRef<Lead>({});
+  const awaitingRef = useRef<typeof awaiting>(null);
+  leadRef.current = lead;
+  awaitingRef.current = awaiting;
 
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-  const chatRef = useRef<HTMLDivElement>(null);
-  const recognitionRef = useRef<ISpeechRecognition | null>(null);
+  const speechSupported = useMemo(
+    () => typeof window !== 'undefined' && !!((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition),
+    [],
+  );
 
-  // Auto scroll to bottom
+  // Runtime knowledge refresh: sitemap + generated index, cached 12 hours.
   useEffect(() => {
-    if (isChatOpen) {
-      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, [messages, isTyping, isChatOpen]);
-
-  // Focus trap & accessibility
-  useEffect(() => {
-    if (!isChatOpen) return;
-    const chat = chatRef.current;
-    if (!chat) return;
-    const inputEl = chat.querySelector<HTMLInputElement>('input');
-    inputEl?.focus();
-  }, [isChatOpen]);
-
-  // Speech recognition setup
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const speechWindow = window as unknown as WindowWithSpeechRecognition;
-      const SpeechRecognitionConstructor = speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
-      if (SpeechRecognitionConstructor) {
-        const recognition = new SpeechRecognitionConstructor();
-        recognition.continuous = false;
-        recognition.interimResults = false;
-
-        recognition.onresult = (event: SpeechRecognitionEvent) => {
-          const transcript = event.results[0]?.[0]?.transcript;
-          if (transcript) {
-            setInput(transcript);
-          }
-          setIsListening(false);
-        };
-
-        recognition.onerror = () => setIsListening(false);
-        recognition.onend = () => setIsListening(false);
-        recognitionRef.current = recognition;
-      }
-    }
+    let cancelled = false;
+    (async () => {
+      try {
+        const cached = JSON.parse(localStorage.getItem('ram-knowledge-cache') || 'null');
+        if (cached && Date.now() - cached.ts < 12 * 60 * 60 * 1000 && Array.isArray(cached.pages)) {
+          if (!cancelled && cached.pages.length) setPages(cached.pages);
+          return;
+        }
+        const [indexRes, sitemapRes] = await Promise.allSettled([
+          fetch('/ram-knowledge.json'), fetch('/sitemap.xml'),
+        ]);
+        let found: string[] = [];
+        if (indexRes.status === 'fulfilled' && indexRes.value.ok) {
+          const data = await indexRes.value.json();
+          if (Array.isArray(data.pages)) found = data.pages.map((u: string) => { try { return new URL(u).pathname; } catch { return u; } });
+        }
+        if (sitemapRes.status === 'fulfilled' && sitemapRes.value.ok) {
+          const xml = await sitemapRes.value.text();
+          const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => { try { return new URL(m[1]).pathname; } catch { return m[1]; } });
+          if (locs.length) found = [...new Set([...found, ...locs])];
+        }
+        if (found.length) {
+          localStorage.setItem('ram-knowledge-cache', JSON.stringify({ ts: Date.now(), pages: found }));
+          if (!cancelled) setPages(found);
+        }
+      } catch { /* offline: bundled website data still answers */ }
+    })();
+    return () => { cancelled = true; };
   }, []);
 
-  const toggleListening = () => {
-    if (isListening) {
-      recognitionRef.current?.stop();
-      setIsListening(false);
-    } else {
-      if (recognitionRef.current) {
-        recognitionRef.current.start();
-        setIsListening(true);
-      }
-    }
+  useEffect(() => {
+    setMessages((prev) =>
+      prev.length <= 1
+        ? [{ id: 0, role: 'bot', text: stringsFor(language)[1], lang: language }]
+        : prev,
+    );
+  }, [language]);
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
+  }, [messages, typing, isOpen]);
+
+  const speak = (msg: Msg) => {
+    try {
+      const synth = window.speechSynthesis;
+      if (!synth) return;
+      if (speakingId === msg.id) { synth.cancel(); setSpeakingId(null); return; }
+      synth.cancel();
+      const clean = msg.text.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, '').replace(/https?:\/\/\S+/g, '');
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = LOCALES[msg.lang] || 'en-US';
+      const voice = synth.getVoices().find((v) => v.lang.toLowerCase().startsWith(msg.lang));
+      if (voice) utter.voice = voice;
+      utter.rate = 0.98;
+      utter.onend = () => setSpeakingId(null);
+      utter.onerror = () => setSpeakingId(null);
+      setSpeakingId(msg.id);
+      synth.speak(utter);
+    } catch { setSpeakingId(null); }
   };
 
-  const speak = (text: string) => {
-    if (!isVoiceEnabled || typeof window === 'undefined' || !window.speechSynthesis) return;
-
-    const cleanedText = text
-      .replace(/\*\*/g, '')
-      .replace(/\*/g, '')
-      .replace(/•/g, '')
-      .replace(/[\u{1F300}-\u{1F9FF}]/gu, '')
-      .replace(/\n/g, '. ')
-      .trim();
-
-    const utterance = new SpeechSynthesisUtterance(cleanedText);
-    utterance.rate = 0.95;
-    utterance.pitch = 1.2;
-    utterance.lang = 'en-US';
-    const voices = speechSynthesis.getVoices();
-    const refinedVoice = voices.find(v => v.name.includes('Samantha') || v.name.includes('Google US English Female') || v.name.includes('Female'));
-    if (refinedVoice) utterance.voice = refinedVoice;
-    speechSynthesis.speak(utterance);
+  const pushBot = (text: string, lang: string, extra?: Partial<Msg>) => {
+    const msg: Msg = { id: idRef.current++, role: 'bot', text, lang, ...extra };
+    setMessages((p) => [...p, msg]);
+    if (voiceModeRef.current) setTimeout(() => speak(msg), 60);
+    return msg;
   };
 
-  // Sales & Knowledge Brain
-  const processQuery = (rawText: string): Omit<Message, 'id' | 'timestamp'> => {
-    const text = rawText.toLowerCase();
+  const leadSummary = (l: Lead, s: string[]) =>
+    [l.item, l.date ? `${s[17]}: ${l.date}` : '', l.guests ? `${s[18]}: ${l.guests}` : '',
+     l.hotel ? `${s[19]}: ${l.hotel}` : '',
+     l.price && l.guests ? `${s[16]}: ${fmt(l.price * l.guests)} (${fmt(l.price)} ${s[8]})` : '']
+      .filter(Boolean).join('\n');
 
-    // 1. Check if user asked about weather / sea conditions
-    if (text.includes('weather') || text.includes('temperature') || text.includes('wind') || text.includes('sea condition') || text.includes('cold') || text.includes('waves') || text.includes('rain')) {
-      const isCold = weather.temp < 20;
-      const isChoppy = weather.windSpeed > 22 || weather.seaStatus.includes('Choppy');
-
-      if (isChoppy || isCold) {
-        const landPicks = trips.filter(t => t.category === 'Historical' || t.category === 'Adventure').slice(0, 2);
-        return {
-          role: 'assistant',
-          content: `Here is your live Egypt meteorological report: ☀️
-
-• **Air Temperature:** ${weather.temp}°C (${weather.condition})
-• **Red Sea Surface:** ${weather.seaTemp}°C
-• **Wind & Waters:** ${weather.windSpeed} km/h • **${weather.seaStatus}**
-
-**Honest Concierge Advice:** Because the sea currently has a noticeable breeze with swells, an offshore yacht cruise might feel somewhat bumpy for sensitive sailors. 
-
-Instead, I strongly suggest taking advantage of today's crisp, sunny skies for our **world-class land & culture experiences** — such as the Pyramids & Grand Egyptian Museum, or an exhilarating desert sunset quad safari! We can easily schedule your Red Sea cruise for later in the week when the waters are glass-calm.`,
-          recommendedTrips: landPicks,
-          advisory: {
-            type: 'sea',
-            title: 'Sea Status Advisory',
-            text: `Wind speed is ${weather.windSpeed} km/h with active swells. Land and desert tours recommended today.`
-          },
-          showWhatsAppCta: true
-        };
-      } else {
-        const seaPicks = trips.filter(t => t.category === 'Sea' || t.category === 'Cruise').slice(0, 2);
-        return {
-          role: 'assistant',
-          content: `The weather in Egypt today is absolute perfection! 💎
-
-• **Air Temperature:** ${weather.temp}°C under radiant blue skies (${weather.condition})
-• **Red Sea Water:** ${weather.seaTemp}°C — tranquil, warm, and crystal-clear
-• **Marine Conditions:** **${weather.seaStatus}** (${weather.windSpeed} km/h breeze)
-
-It is a flawless day for private yacht charters, Orange Bay island retreats, or dolphin encounters. Here are our top luxury sea voyages currently open for booking:`,
-          recommendedTrips: seaPicks,
-          showWhatsAppCta: true
-        };
-      }
-    }
-
-    // 2. Search for a specific trip in our 52-trip portfolio
-    const matchedTrip = trips.find(t => {
-      const tripTitle = t.title.toLowerCase();
-      const tripId = t.id.toLowerCase();
-      return (
-        text.includes(tripId) ||
-        (text.includes('orange bay') && tripTitle.includes('orange bay')) ||
-        (text.includes('grand egyptian museum') && tripTitle.includes('grand egyptian museum')) ||
-        (text.includes('gem') && tripTitle.includes('gem')) ||
-        (text.includes('balloon') && tripTitle.includes('balloon')) ||
-        (text.includes('abu simbel') && tripTitle.includes('abu simbel')) ||
-        (text.includes('dune') && tripTitle.includes('dune')) ||
-        (text.includes('quad') && tripTitle.includes('quad')) ||
-        (text.includes('safari') && tripTitle.includes('safari')) ||
-        (text.includes('alexandria') && tripTitle.includes('alexandria')) ||
-        (text.includes('dolphins') && tripTitle.includes('dolphin')) ||
-        (text.includes('pyramid') && tripTitle.includes('pyramid')) ||
-        (text.includes('karnak') && tripTitle.includes('karnak')) ||
-        (text.includes('nile') && tripTitle.includes('nile'))
-      );
+  const askNextLead = (l: Lead, s: string[], lang: string, prefix = '') => {
+    if (!l.date) { setAwaiting('date'); pushBot(`${prefix}${s[24]}`, lang); return; }
+    if (!l.guests) { setAwaiting('guests'); pushBot(`${prefix}${s[25]}`, lang); return; }
+    if (!l.hotel) { setAwaiting('hotel'); pushBot(`${prefix}${s[26]}`, lang); return; }
+    setAwaiting(null);
+    const summary = leadSummary(l, s);
+    pushBot(`${prefix}${s[6]}\n\n${summary}`, lang, {
+      links: [{ label: s[3], href: waLink(`RAM / KEMET\n${summary}`), primary: true }],
     });
-
-    if (matchedTrip) {
-      setLead(prev => ({ ...prev, specificTrip: matchedTrip }));
-
-      // Detail-specific questions
-      if (text.includes('included') || text.includes('include') || text.includes('provide') || text.includes('what do i get')) {
-        return {
-          role: 'assistant',
-          content: `Here are the complete VIP inclusions for **${matchedTrip.title}**:
-
-${matchedTrip.included.map(inc => `• ✨ **${inc}**`).join('\n')}
-
-**Concierge Privilege:** When booked via our VIP WhatsApp desk, this experience also includes complimentary hotel private transfer upgrades and VIP assistance!`,
-          recommendedTrips: [matchedTrip],
-          showWhatsAppCta: true
-        };
-      }
-
-      if (text.includes('highlight') || text.includes('itinerary') || text.includes('schedule') || text.includes('program')) {
-        return {
-          role: 'assistant',
-          content: `Here is the curated itinerary & highlights for **${matchedTrip.title}**:
-
-${matchedTrip.highlights.map(h => `• 🏛️ ${h}`).join('\n')}
-
-**Duration:** ${matchedTrip.duration}
-**Group Dynamic:** ${matchedTrip.groupSize}
-
-Would you like me to hold a private slot or pair this with our complimentary VIP airport transfer?`,
-          recommendedTrips: [matchedTrip],
-          showWhatsAppCta: true
-        };
-      }
-
-      // General specific trip query
-      return {
-        role: 'assistant',
-        content: `**${matchedTrip.title}** is one of our most requested 5-star experiences in ${matchedTrip.location}. ⭐ ${matchedTrip.rating} (${matchedTrip.reviews} reviews)
-
-${matchedTrip.description}
-
-• **Duration:** ${matchedTrip.duration}
-• **Private VIP Rate:** From ${formatPrice(matchedTrip.price)} per guest
-• **Exclusivity:** ${matchedTrip.groupSize}
-
-${matchedTrip.highlights.slice(0, 3).map(h => `• ✨ ${h}`).join('\n')}
-
-Would you like to lock in this experience with our exclusive WhatsApp secret perk (such as complimentary private airport chauffeur)?`,
-        recommendedTrips: [matchedTrip],
-        showWhatsAppCta: true
-      };
-    }
-
-    // 3. Price / Budget / VIP discounts
-    if (text.includes('price') || text.includes('cost') || text.includes('discount') || text.includes('deal') || text.includes('cheap') || text.includes('budget') || text.includes('how much')) {
-      const bestDeals = trips.filter(t => t.discount || t.hot).slice(0, 2);
-      return {
-        role: 'assistant',
-        content: `As a boutique luxury concierge, we offer **transparent, 5-star value** with no hidden fees. 
-
-💎 **The Concierge Advantage:**
-• **Exclusive Offline Rates:** Our direct WhatsApp desk has special promotions up to **20% below public portal rates**.
-• **Complimentary VIP Perks:** Private chauffeur transfers, luxury cold towel service, and flexible zero-penalty cancellation.
-• **Best Price Guarantee:** We match and exceed any comparable 5-star operator in Egypt.
-
-Here are two of our current high-value privileged packages:`,
-        recommendedTrips: bestDeals.length ? bestDeals : trips.slice(0, 2),
-        showWhatsAppCta: true
-      };
-    }
-
-    // 4. Yacht / Sea / Beach interests
-    if (text.includes('yacht') || text.includes('sea') || text.includes('boat') || text.includes('diving') || text.includes('snorkeling') || text.includes('island')) {
-      const seaTrips = trips.filter(t => t.category === 'Sea').slice(0, 3);
-      const isChoppy = weather.windSpeed > 22;
-
-      let adviceText = `The Red Sea is legendary for its crystalline waters and vibrant coral gardens.`;
-      if (isChoppy) {
-        adviceText += ` Note that today has an active breeze (${weather.windSpeed} km/h), so I recommend reserving for tomorrow or booking a sheltered lagoon cruise like Orange Bay!`;
-      }
-
-      return {
-        role: 'assistant',
-        content: `Ah, an ocean aficionado! 🌊 
-
-${adviceText}
-
-Our private yachts come fully equipped with dedicated crew, gourmet chef lunch, and professional diving instructors. Here are our top-rated maritime journeys:`,
-        recommendedTrips: seaTrips,
-        showWhatsAppCta: true
-      };
-    }
-
-    // 5. Pyramids / History / Cairo / Luxor
-    if (text.includes('pyramid') || text.includes('history') || text.includes('cairo') || text.includes('luxor') || text.includes('ancient') || text.includes('museum') || text.includes('tomb') || text.includes('temple')) {
-      const histTrips = trips.filter(t => t.category === 'Historical').slice(0, 3);
-      return {
-        role: 'assistant',
-        content: `Standing before the ancient wonders of Egypt is a transformative, once-in-a-lifetime experience. 🏛️
-
-All our historical expeditions include **licensed English/multilingual Egyptologist scholars**, private air-conditioned VIP Mercedes transports, and skip-the-line admissions.
-
-Here are the crown jewels of our heritage collection:`,
-        recommendedTrips: histTrips,
-        showWhatsAppCta: true
-      };
-    }
-
-    // 6. Desert / Quad / Safari
-    if (text.includes('desert') || text.includes('safari') || text.includes('quad') || text.includes('adventure') || text.includes('dune') || text.includes('buggy') || text.includes('bedouin')) {
-      const advTrips = trips.filter(t => t.category === 'Adventure').slice(0, 3);
-      return {
-        role: 'assistant',
-        content: `The majesty of the Egyptian Eastern Desert at golden hour is unmatched. 🏜️
-
-Imagine riding private high-performance quads across crimson dunes, followed by a stargazing feast with Bedouin hosts in a private mountain oasis.
-
-Here are our finest desert journeys:`,
-        recommendedTrips: advTrips,
-        showWhatsAppCta: true
-      };
-    }
-
-    // 7. Dates & booking intent
-    if (text.includes('book') || text.includes('reserve') || text.includes('dates') || text.includes('when') || text.includes('tomorrow') || text.includes('next week')) {
-      setShowDatePicker(true);
-      return {
-        role: 'assistant',
-        content: `I would be delighted to coordinate your reservation! 🗓️
-
-Please select your anticipated travel date below, or let me know:
-1. **How many guests** are in your party?
-2. **Which destination or hotel** you are staying at?
-
-Our WhatsApp VIP desk can lock in your dates with **zero prepayment required** right now!`,
-        showWhatsAppCta: true
-      };
-    }
-
-    // 8. Polite greeting or fallback smart salesperson
-    const generalPicks = trips.filter(t => t.hot).slice(0, 2);
-    return {
-      role: 'assistant',
-      content: `Delighted to assist you! 🌟 
-
-Whether you seek private yacht tranquility, ancient temple grandeur, or adrenaline across desert dunes, our concierge team guarantees an elite, stress-free Egyptian vacation.
-
-Tell me a bit about what makes your dream trip:
-• What kind of experience excites you most?
-• Or would you like our direct WhatsApp team to send you our **private VIP catalog with exclusive seasonal rates**?`,
-      recommendedTrips: generalPicks,
-      showWhatsAppCta: true
-    };
   };
 
-  const handleSend = (overrideText?: string) => {
-    const text = overrideText ?? input;
-    if (!text.trim()) return;
+  const answer = (raw: string) => {
+    const q = raw.trim();
+    if (!q) return;
+    const lang = detectLanguage(q, language);
+    const s = stringsFor(lang);
+    const words = expand(q);
+    const n = ' ' + norm(q) + ' ';
+    const current: Lead = { ...leadRef.current };
+    const parsedDate = parseDate(q);
+    const parsedGuests = parseGuests(q);
+    const parsedHotel = parseHotel(q);
+    if (parsedDate) current.date = parsedDate;
+    if (parsedGuests) current.guests = parsedGuests;
+    if (parsedHotel) current.hotel = parsedHotel;
 
-    const userMsg: Message = {
-      id: Date.now().toString(),
-      role: 'user',
-      content: text,
-      timestamp: new Date()
-    };
+    // Lead capture: the guest is answering RAM's date / guests / hotel question.
+    if (awaitingRef.current) {
+      const field = awaitingRef.current;
+      if (field === 'date' && !current.date) current.date = q;
+      if (field === 'guests' && !current.guests) {
+        const num = q.match(/\d{1,2}/);
+        if (num) current.guests = Number(num[0]);
+      }
+      if (field === 'hotel' && !current.hotel) current.hotel = q;
+      setLead(current);
+      askNextLead(current, s, lang);
+      return;
+    }
 
-    setMessages(prev => [...prev, userMsg]);
-    if (!overrideText) setInput('');
-    setIsTyping(true);
+    const wantsTransport = /transport|transfer|airport|flughafen|aeropuerto|aeroport|трансфер|аэропорт|مطار|نقل|luchthaven|lotnisko|letiste|reptér|aeroport|летище|aerodrom|αεροδρόμιο|μεταφορά|lufthavn|flygplats|flyplass|lentokenttä|oro uostas|שדה תעופה|एयरपोर्ट|bandara|空港|әуежай|공항|sân bay|机场|taxi|bus|car hire|private car/i.test(q);
+    const wantsPackage = /package|paket|paquete|forfait|pacchetto|pacote|pakket|пакет|باقة|pakiet|paket|balíček|balíček|csomag|pachet|пакет|πακέτο|pakke|paket|pakke|paketti|paketas|חבילה|पैकेज|paket|パッケージ|пакет|패키지|gói|套餐|holiday|urlaub|vacaciones|vacances|vacanza|ferias|vakantie|отпуск|عطلة|wakacje|tatil|dovolená|nyaralás|vacanță|почивка|odmor|διακοπές|ferie|semester|ferie|loma|atostogos|חופשה|छुट्टी|liburan|休暇|демалыс|휴가|kỳ nghỉ|假期/i.test(q);
+    const wantsBook = /book|reserve|reserv|buchen|reservar|réserver|reserver|prenot|reservar|boeken|забронир|бронь|احجز|حجز|rezerw|rezervasyon|rezervovat|foglal|rezerv|резервир|rezerviš|κράτηση|booke|boka|bestill|varaa|rezervuoti|הזמין|बुक|pesan|予約|брондау|예약|đặt|预订/i.test(q);
+    const wantsPrice = /price|cost|how much|preis|kosten|wie viel|precio|cuanto|cuánto|prix|combien|prezzo|quanto|custa|quanto custa|prijs|hoeveel|цена|сколько|стоит|سعر|كم|cena|ile|fiyat|ne kadar|cena|kolik|ár|mennyibe|preț|pret|cât|cat|цена|колко|cena|koliko|τιμή|πόσο|pris|hvor meget|pris|hur mycket|pris|hvor mye|hinta|paljonko|kaina|kiek|מחיר|כמה|कीमत|कितना|harga|berapa|料金|いくら|баға|қанша|가격|얼마|giá|bao nhiêu|价格|多少钱/i.test(q);
+    const budget = parseBudget(q);
 
-    setTimeout(() => {
-      const processed = processQuery(userMsg.content);
-      const assistantMsg: Message = {
-        id: (Date.now() + 1).toString(),
-        timestamp: new Date(),
-        ...processed
-      };
-      setMessages(prev => [...prev, assistantMsg]);
-      setIsTyping(false);
-      speak(processed.content);
-    }, 500 + Math.random() * 400);
-  };
+    if (wantsTransport) {
+      const ranked = transportList
+        .map((item) => ({ item, score: scoreItem(item, words) }))
+        .sort((a, b) => b.score - a.score);
+      const best = (ranked[0]?.score > 0 ? ranked.filter((r) => r.score > 0) : ranked).slice(0, 4);
+      const lines = best.map(({ item }) =>
+        `• ${item.from} → ${item.to}${item.duration ? ` · ${item.duration}` : ''}${item.vehicleType ? ` · ${item.vehicleType}` : ''} · ${item.price ?? ''}`);
+      const first = best[0]?.item;
+      if (first) { current.item = `${first.from} → ${first.to}`; setLead(current); }
+      pushBot(`${s[10]}\n${lines.join('\n')}\n\n${s[5]}`, lang, {
+        links: [
+          { label: s[3], href: waLink(`RAM / KEMET\n${current.item || 'Transportation'}\n${leadSummary(current, s)}`), primary: true },
+          { label: s[4], href: '/transportation' },
+        ],
+      });
+      return;
+    }
 
-  const handleDateSelect = (date: Date | undefined) => {
-    if (!date) return;
-    setSelectedDate(date);
-    setShowDatePicker(false);
-    const formatted = date.toLocaleDateString('en-US', {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
+    if (wantsPackage) {
+      const ranked = packagesList
+        .map((item) => ({ item, score: scoreItem(item, words) + (budget && item.pricePerPerson <= budget ? 3 : 0) }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3);
+      const lines = ranked.map(({ item }) =>
+        `• ${item.title}${item.duration ? ` · ${item.duration}` : ''} · ${s[7]} ${fmt(item.pricePerPerson || item.price || 0)} ${s[8]}`);
+      const first = ranked[0]?.item;
+      if (first) { current.item = first.title; current.price = first.pricePerPerson || first.price; setLead(current); }
+      pushBot(`${s[27]}\n${lines.join('\n')}\n\n${s[5]}`, lang, {
+        links: [
+          { label: s[3], href: waLink(`RAM / KEMET\n${leadSummary(current, s)}`), primary: true },
+          { label: s[4], href: '/packages' },
+        ],
+      });
+      return;
+    }
+
+    // Trip search over the full website trip data.
+    let ranked = (trips as any[])
+      .map((item) => ({ item, score: scoreItem(item, words) }))
+      .sort((a, b) => b.score - a.score || (b.item.rating || 0) - (a.item.rating || 0));
+    if (budget) {
+      const within = ranked.filter((r) => r.item.price <= budget);
+      if (within.length) ranked = within;
+    }
+    const matched = ranked.filter((r) => r.score > 1.5);
+    const isCheapAsk = words.includes('cheap') || /best price|cheapest|lowest|günstig|gunstig|barato|pas cher|дешев|أرخص|goedkoop|najtań|nejlevn|legolcsó|cel mai ieftin|най-евтин|najjeftin|φθην|billig|billigast|billigst|halvin|pigiausi|הזול|सस्ता|termurah|最安|ең арзан|가장 저렴|rẻ nhất|最便宜/i.test(q);
+    let chosen = matched.slice(0, 3).map((r) => r.item);
+    if (!chosen.length && (wantsPrice || isCheapAsk)) {
+      chosen = [...(trips as any[])].sort((a, b) => a.price - b.price).slice(0, 3);
+    }
+    if (!chosen.length && /best|recommend|top|popular|beliebt|empfehl|recom|conseil|consigl|aanbevel|рекоменд|أفضل|رشح|polec|öner|doporuč|ajánl|recomand|препоръч|preporuč|προτείν|anbefal|rekommender|suosit|rekomendu|המלצ|सिफ़ारिश|rekomendasi|おすすめ|ұсын|추천|gợi ý|推荐/i.test(q)) {
+      chosen = [...(trips as any[])].sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.reviews || 0) - (a.reviews || 0)).slice(0, 3);
+    }
+
+    if (chosen.length) {
+      const top = chosen[0];
+      current.item = top.title;
+      current.price = top.price;
+      setLead(current);
+      const detail = wantsPrice || budget
+        ? `${top.title} · ${top.duration} · ${s[7]} ${fmt(top.price)} ${s[8]}${current.guests ? ` · ${s[16]}: ${fmt(top.price * current.guests)}` : ''}`
+        : top.description || '';
+      pushBot(`${s[9]}\n${detail}\n\n${s[5]}`, lang, {
+        trips: chosen,
+        links: [{ label: s[3], href: waLink(`RAM / KEMET\n${leadSummary(current, s)}`), primary: true }],
+      });
+      if (wantsBook) setTimeout(() => askNextLead(current, s, lang), 500);
+      return;
+    }
+
+    // Page / contact questions, answered from the site map knowledge.
+    const pageHit = PAGES.find(([key]) => n.includes(' ' + key)) ||
+      (pages.some((p) => p.includes('contact')) && /contact|kontakt|contacto|контакт|تواصل|kontakt|iletişim|kontakt|kapcsolat|contact|контакт|επικοινωνία|kontakt|yhteys|kontaktai|צור קשר|संपर्क|kontak|連絡|байланыс|연락|liên hệ|联系/i.test(q) ? PAGES[7] : undefined);
+    if (pageHit) {
+      pushBot(`${s[9]} ${pageHit[0]}: kemetvacation.com${pageHit[1]}`, lang, {
+        links: [
+          { label: s[4], href: pageHit[1] },
+          { label: s[3], href: waLink('RAM / KEMET'), primary: true },
+        ],
+      });
+      return;
+    }
+
+    if (wantsBook) { setLead(current); askNextLead(current, s, lang); return; }
+    pushBot(s[11], lang, {
+      links: [{ label: s[3], href: waLink(`RAM / KEMET\n${q}`), primary: true }],
     });
-    setLead(prev => ({ ...prev, date: formatted }));
-    handleSend(`I plan to travel on ${formatted}`);
   };
 
-  const handleConnectWhatsApp = (tripTitle?: string) => {
-    const phone = whatsappNumbers[0].replace(/[^0-9]/g, '');
-    let msg = `Hello KEMET VACATION VIP Concierge! I am chatting with Ram on your website.`;
-    if (tripTitle) {
-      msg += ` I would love to check VIP availability and exclusive rates for: *${tripTitle}*.`;
-    } else if (lead.specificTrip) {
-      msg += ` I am interested in: *${lead.specificTrip.title}*.`;
-    }
-    if (lead.date) {
-      msg += ` Anticipated date: ${lead.date}.`;
-    }
-    msg += ` Please share your secret offline rates and complimentary VIP perks. Thank you!`;
-
-    const encoded = encodeURIComponent(msg);
-    window.open(`https://wa.me/${phone}?text=${encoded}`, '_blank');
+  const send = (text?: string) => {
+    const value = (text ?? input).trim();
+    if (!value) return;
+    setInput('');
+    setMessages((p) => [...p, { id: idRef.current++, role: 'user', text: value, lang: language }]);
+    setTyping(true);
+    setTimeout(() => { setTyping(false); answer(value); }, 450);
   };
 
-  const quickChips = [
-    { label: '☀️ Egypt Weather & Sea', action: () => handleSend('What is the weather and sea condition today in Egypt?') },
-    { label: '🛥️ Luxury Yacht & Diving', action: () => handleSend('Show me luxury yacht and Red Sea diving trips') },
-    { label: '🏛️ VIP Pyramids & Cairo', action: () => handleSend('Tell me about your private Pyramids & Cairo tours') },
-    { label: '🎈 Luxor Hot Air Balloon', action: () => handleSend('Tell me more about the Luxor Hot Air Balloon Sunrise tour') },
-    { label: '🏝️ Orange Bay Island', action: () => handleSend('Tell me about Orange Bay Snorkeling Trip Hurghada') },
-    { label: '💎 Secret WhatsApp Rates', action: () => handleSend('What exclusive secret VIP discounts do you have on WhatsApp?') },
-  ];
+  const startVoice = () => {
+    const Ctor = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!Ctor) { pushBot(t[13], language); return; }
+    try {
+      const recog = new Ctor();
+      recogRef.current = recog;
+      recog.lang = LOCALES[language] || 'en-US';
+      recog.interimResults = true;
+      recog.maxAlternatives = 1;
+      voiceModeRef.current = true;
+      recog.onresult = (event: any) => {
+        let transcript = '';
+        let final = false;
+        for (const result of event.results) {
+          transcript += result[0].transcript;
+          if (result.isFinal) final = true;
+        }
+        setInput(transcript);
+        if (final && transcript.trim()) { setListening(false); send(transcript); }
+      };
+      recog.onerror = () => { setListening(false); pushBot(t[13], language); };
+      recog.onend = () => setListening(false);
+      setListening(true);
+      recog.start();
+    } catch {
+      setListening(false);
+      pushBot(t[13], language);
+    }
+  };
 
-  if (!isChatOpen) return null;
+  if (!isOpen) return null;
+  const quick = [t[20], t[21], t[22], t[23]];
 
   return (
-    <div
-      className={`fixed z-50 transition-all duration-500 ease-out ${
-        isExpanded
-          ? 'inset-3 md:inset-auto md:bottom-8 md:right-8 md:w-[620px] md:h-[760px] max-h-[92vh]'
-          : 'bottom-4 right-4 md:bottom-8 md:right-8 w-[410px] max-w-[calc(100vw-2rem)] h-[630px] max-h-[85vh]'
-      }`}
-    >
-      <div
-        ref={chatRef}
-        className="w-full h-full rounded-[28px] bg-slate-950/95 backdrop-blur-2xl border border-amber-400/30 shadow-[0_25px_60px_rgba(0,0,0,0.8)] flex flex-col overflow-hidden relative"
-        role="dialog"
-        aria-modal="true"
-        aria-label="VIP Luxury Travel Concierge"
-      >
-        {/* Ambient Top Glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-80 h-28 bg-gradient-to-b from-amber-500/15 via-amber-500/5 to-transparent blur-2xl pointer-events-none" />
-
-        {/* Header */}
-        <div className="relative z-10 px-5 py-4 bg-gradient-to-b from-slate-900 via-slate-900/95 to-slate-950 border-b border-amber-400/20 flex items-center justify-between backdrop-blur-md">
-          <div className="flex items-center gap-3">
-            {/* Bespoke Royal Gold Emblem Avatar */}
-            <div className="relative shrink-0">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500 via-amber-300 to-yellow-500 p-[1.5px] shadow-lg shadow-amber-500/25">
-                <div className="w-full h-full rounded-[14px] bg-gradient-to-br from-slate-900 via-slate-950 to-black flex items-center justify-center p-1 overflow-hidden">
-                  <img src="/logo.jpg" alt="KEMET VACATION" className="w-full h-full object-contain" />
-                </div>
-              </div>
-              <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-slate-950 shadow-[0_0_8px_rgba(16,185,129,0.9)]" />
-            </div>
-
-            {/* Title & Status */}
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <h3 className="text-white font-bold text-sm tracking-tight">Ram</h3>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 text-[10px] font-bold border border-amber-400/30 whitespace-nowrap tracking-wider uppercase">
-                  <Sparkles className="w-2.5 h-2.5 text-amber-300" />
-                  VIP Concierge
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5 text-[11px] text-slate-400 mt-0.5 whitespace-nowrap">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-emerald-400 font-semibold">Online</span>
-                <span className="text-slate-600">•</span>
-                <span className="text-slate-400">Luxury Travel Advisor</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Action Icons */}
-          <div className="flex items-center gap-2">
-            {/* Voice Toggle */}
-            <button
-              onClick={() => setIsVoiceEnabled(!isVoiceEnabled)}
-              aria-label={isVoiceEnabled ? 'Disable Voice Voiceover' : 'Enable Voice Voiceover'}
-              title={isVoiceEnabled ? 'Voice enabled' : 'Voice muted'}
-              className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${
-                isVoiceEnabled
-                  ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40 shadow-sm'
-                  : 'bg-white/5 text-slate-400 hover:text-white hover:bg-white/10'
-              }`}
-            >
-              {isVoiceEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-            </button>
-
-            {/* Expand / Minimize */}
-            <button
-              onClick={() => setIsExpanded(!isExpanded)}
-              aria-label={isExpanded ? 'Compact View' : 'Expand View'}
-              title={isExpanded ? 'Compact View' : 'Expand View'}
-              className="hidden md:flex w-8 h-8 rounded-full items-center justify-center bg-white/5 text-slate-400 hover:text-white hover:bg-white/10 transition-all"
-            >
-              {isExpanded ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-            </button>
-
-            {/* Close */}
-            <button
-              onClick={() => setIsChatOpen(false)}
-              aria-label="Close Concierge"
-              className="w-8 h-8 rounded-full flex items-center justify-center bg-white/5 text-slate-400 hover:text-red-400 hover:bg-white/10 transition-all"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
+    <div dir={rtl ? 'rtl' : 'ltr'} className="fixed bottom-24 end-4 z-[90] flex h-[min(640px,calc(100dvh-7rem))] w-[min(400px,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-amber-400/40 bg-[#0b0b10] text-white shadow-2xl shadow-black/60">
+      <div className="flex items-center gap-3 border-b border-amber-400/20 bg-gradient-to-r from-black via-[#171207] to-black px-4 py-3">
+        <img src="/logo.webp" alt="RAM" className="h-12 w-12 shrink-0 rounded-full border border-amber-400/60 bg-black object-contain p-1" />
+        <div className="min-w-0 flex-1">
+          <div className="text-lg font-bold tracking-[0.2em] text-amber-300">RAM</div>
+          <div className="truncate text-xs text-white/70">{t[0]} · <span className="text-emerald-400">● {t[28]}</span></div>
         </div>
-
-        {/* Haute-Luxe Live Weather & Marine Telemetry Ribbon */}
-        <div className="relative z-10 px-4 py-2 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border-b border-amber-400/15 flex items-center justify-between text-[11px] backdrop-blur-md">
-          <div className="flex items-center gap-2 text-slate-300">
-            <span className="inline-flex items-center gap-1 text-amber-300 font-medium">
-              <span>☀️</span> {weather.temp}°C
-            </span>
-            <span className="text-slate-700">|</span>
-            <span className="inline-flex items-center gap-1 text-teal-300 font-medium">
-              <Waves className="w-3.5 h-3.5 text-teal-400" /> Sea {weather.seaTemp}°C
-            </span>
-            <span className="text-slate-700">|</span>
-            <span className="text-slate-400 text-[10px] hidden sm:inline">{weather.seaStatus}</span>
-          </div>
-          <div className="inline-flex items-center gap-1 text-[10px] text-emerald-400 font-medium bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20 whitespace-nowrap">
-            <ShieldCheck className="w-3 h-3 text-emerald-400" />
-            Verified Tour Operator
-          </div>
-        </div>
-
-        {/* Messages Body */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4 scroll-smooth">
-          {messages.map((msg) => (
-            <div
-              key={msg.id}
-              className={`flex gap-3 ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}
-            >
-              {/* Role Avatar */}
-              <div className="shrink-0 mt-0.5">
-                {msg.role === 'assistant' ? (
-                  <div className="w-7 h-7 rounded-xl bg-gradient-to-tr from-amber-500 via-amber-300 to-yellow-500 p-[1px] shadow-sm">
-                    <div className="w-full h-full rounded-[10px] bg-slate-950 flex items-center justify-center">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                    </div>
-                  </div>
-                ) : (
-                  <div className="w-7 h-7 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300">
-                    <User className="w-3.5 h-3.5" />
-                  </div>
-                )}
-              </div>
-
-              {/* Bubble & Cards Container */}
-              <div className={`space-y-3 max-w-[85%] ${msg.role === 'user' ? 'items-end' : 'items-start'}`}>
-                {/* Text Bubble */}
-                <div
-                  className={`rounded-2xl p-4 text-sm leading-relaxed shadow-lg ${
-                    msg.role === 'user'
-                      ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-semibold rounded-tr-none shadow-amber-500/20'
-                      : 'bg-slate-900/90 text-slate-200 border border-slate-800/90 backdrop-blur-md rounded-tl-none font-normal'
-                  }`}
-                >
-                  {msg.content.split('\n').map((line, idx) => {
-                    if (!line.trim()) return <div key={idx} className="h-2" />;
-                    return (
-                      <p
-                        key={idx}
-                        className={`${
-                          line.startsWith('•') || line.startsWith('🏛️') || line.startsWith('🌊') || line.startsWith('🏜️') || line.startsWith('✨')
-                            ? 'pl-2 py-0.5 text-slate-300'
-                            : 'py-0.5'
-                        }`}
-                        dangerouslySetInnerHTML={{
-                          __html: line
-                            .replace(/\*\*(.*?)\*\*/g, '<strong class="text-amber-300 font-bold">$1</strong>')
-                        }}
-                      />
-                    );
-                  })}
-                </div>
-
-                {/* Optional Concierge Advisory Banner */}
-                {msg.advisory && (
-                  <div className="rounded-2xl bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-red-500/10 border border-amber-400/30 p-3 flex items-start gap-2.5 shadow-sm">
-                    <div className="p-1 rounded-lg bg-amber-500/20 text-amber-400 shrink-0 mt-0.5">
-                      {msg.advisory.type === 'sea' ? <Waves className="w-4 h-4" /> : <Sparkles className="w-4 h-4" />}
-                    </div>
-                    <div>
-                      <h4 className="text-amber-300 font-bold text-xs tracking-wide">
-                        {msg.advisory.title}
-                      </h4>
-                      <p className="text-slate-300 text-xs mt-0.5 leading-snug">
-                        {msg.advisory.text}
-                      </p>
-                    </div>
-                  </div>
-                )}
-
-                {/* Interactive Recommended Trip Cards */}
-                {msg.recommendedTrips && msg.recommendedTrips.length > 0 && (
-                  <div className="space-y-2.5 pt-1">
-                    <div className="flex items-center justify-between text-xs text-amber-400/80 font-bold tracking-wider uppercase px-1">
-                      <span>Curated Recommendations</span>
-                      <span className="text-[10px] text-slate-500 font-normal">5-Star Verified</span>
-                    </div>
-
-                    <div className="grid gap-2.5">
-                      {msg.recommendedTrips.map((trip) => (
-                        <div
-                          key={trip.id}
-                          className="group relative rounded-2xl bg-slate-900/95 border border-slate-800 hover:border-amber-400/50 p-3 transition-all duration-300 shadow-md hover:shadow-xl hover:shadow-amber-500/10 flex gap-3 overflow-hidden"
-                        >
-                          {/* Image Thumbnail */}
-                          <div className="relative w-24 h-24 rounded-xl overflow-hidden shrink-0 bg-slate-950">
-                            <img
-                              src={trip.image}
-                              alt={trip.title}
-                              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                            />
-                            {trip.hot && (
-                              <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded-md bg-red-500/90 text-white text-[9px] font-extrabold flex items-center gap-0.5">
-                                <Flame className="w-2.5 h-2.5" /> HOT
-                              </span>
-                            )}
-                          </div>
-
-                          {/* Content */}
-                          <div className="flex-1 flex flex-col justify-between min-w-0">
-                            <div>
-                              <div className="flex items-center gap-1.5 text-[11px] text-amber-400 font-bold">
-                                <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                                <span>{trip.rating}</span>
-                                <span className="text-slate-500">•</span>
-                                <span className="text-slate-400 font-medium truncate">{trip.location}</span>
-                              </div>
-
-                              <h5 className="text-white text-xs font-bold truncate mt-0.5 group-hover:text-amber-300 transition-colors">
-                                {trip.title}
-                              </h5>
-
-                              <div className="flex items-center gap-3 text-[11px] text-slate-400 mt-1">
-                                <span className="flex items-center gap-1">
-                                  <Clock className="w-3 h-3 text-slate-500" />
-                                  {trip.duration.split('(')[0]}
-                                </span>
-                              </div>
-                            </div>
-
-                            {/* Bottom Price & CTA */}
-                            <div className="flex items-center justify-between pt-2 border-t border-slate-800/80 mt-1">
-                              <div>
-                                <span className="text-slate-500 text-[10px] font-medium">From </span>
-                                <span className="text-amber-400 font-extrabold text-sm">
-                                  {formatPrice(trip.price)}
-                                </span>
-                              </div>
-
-                              <div className="flex items-center gap-1.5">
-                                <button
-                                  onClick={() => {
-                                    setIsChatOpen(false);
-                                    navigate(`/trip/${trip.id}`);
-                                  }}
-                                  className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-semibold transition-colors flex items-center gap-1"
-                                >
-                                  Details
-                                </button>
-                                <button
-                                  onClick={() => handleConnectWhatsApp(trip.title)}
-                                  className="px-2.5 py-1 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-[11px] font-bold transition-colors flex items-center gap-1 shadow-sm"
-                                >
-                                  Hold Slot
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Direct WhatsApp Callout Button */}
-                {msg.showWhatsAppCta && (
-                  <button
-                    onClick={() => handleConnectWhatsApp()}
-                    className="w-full rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white font-bold p-3 text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/30 hover:shadow-emerald-700/50 hover:scale-[1.01] active:scale-[0.99] transition-all duration-300 group"
-                  >
-                    <Phone className="w-4 h-4 text-emerald-200" />
-                    <span>Connect with Senior Concierge on WhatsApp</span>
-                    <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </button>
-                )}
-              </div>
-            </div>
-          ))}
-
-          {/* Inline Date Picker */}
-          {showDatePicker && (
-            <div className="flex justify-center p-2">
-              <div className="rounded-2xl bg-slate-900 border border-amber-400/30 p-3 shadow-xl max-w-[290px] w-full">
-                <div className="flex items-center gap-2 text-amber-300 font-bold text-xs mb-2 px-1">
-                  <Calendar className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Select Preferred Travel Date</span>
-                </div>
-                <DayPicker
-                  mode="single"
-                  selected={selectedDate}
-                  onSelect={handleDateSelect}
-                  disabled={{ before: new Date() }}
-                  fromDate={new Date()}
-                  toDate={new Date(new Date().setFullYear(new Date().getFullYear() + 1))}
-                  classNames={{
-                    today: 'text-amber-400 font-bold',
-                    selected: 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-black rounded-full',
-                    day: 'text-slate-300 hover:bg-slate-800 rounded-full w-8 h-8 text-xs cursor-pointer',
-                    nav_button: 'text-amber-400 hover:bg-slate-800 rounded-lg p-1',
-                    nav: 'flex justify-between items-center mb-1',
-                    caption: 'text-white font-semibold text-xs mb-2',
-                    head_cell: 'text-slate-500 text-[10px] font-bold w-8 h-8',
-                    row: 'flex justify-center gap-0.5',
-                    cell: 'flex items-center justify-center',
-                    table: 'w-full border-collapse',
-                    month: 'w-full',
-                  }}
-                />
-              </div>
-            </div>
-          )}
-
-          {/* Typing Indicator */}
-          {isTyping && (
-            <div className="flex gap-3 items-center">
-              <div className="w-7 h-7 rounded-xl bg-gradient-to-tr from-amber-500 via-amber-300 to-yellow-500 p-[1px] shadow-sm">
-                <div className="w-full h-full rounded-[10px] bg-slate-950 flex items-center justify-center">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                </div>
-              </div>
-              <div className="rounded-2xl bg-slate-900/90 border border-slate-800 px-4 py-3 rounded-tl-none flex items-center gap-1.5 shadow-sm">
-                <span className="text-xs text-slate-400 font-medium mr-1">Ram is typing</span>
-                <div className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-bounce [animation-delay:0ms]" />
-                <div className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-bounce [animation-delay:150ms]" />
-                <div className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-bounce [animation-delay:300ms]" />
-              </div>
-            </div>
-          )}
-
-          <div ref={messagesEndRef} />
-        </div>
-
-        {/* Quick Suggestion Chips */}
-        <div className="px-3.5 py-2.5 bg-slate-950/90 border-t border-slate-900 overflow-x-auto no-scrollbar flex items-center gap-2">
-          {quickChips.map((chip, idx) => (
-            <button
-              key={idx}
-              onClick={chip.action}
-              className="px-3 py-1.5 rounded-full bg-slate-900/90 hover:bg-amber-500/20 border border-slate-800 hover:border-amber-400/40 text-slate-300 hover:text-amber-300 text-xs font-semibold whitespace-nowrap transition-all duration-200 shrink-0 cursor-pointer flex items-center gap-1.5"
-            >
-              <span>{chip.label}</span>
-            </button>
-          ))}
-        </div>
-
-        {/* Input Bar */}
-        <div className="p-3 bg-slate-950 border-t border-amber-400/20">
-          <div className="relative flex items-center gap-2 bg-slate-900/95 border border-slate-800 focus-within:border-amber-400/60 rounded-2xl p-1.5 px-3 transition-colors shadow-inner">
-            {/* Mic button */}
-            <button
-              onClick={toggleListening}
-              title={isListening ? 'Stop listening' : 'Speak to Concierge'}
-              aria-label={isListening ? 'Stop voice input' : 'Start voice input'}
-              className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all ${
-                isListening
-                  ? 'bg-red-500/20 text-red-400 border border-red-500/50 animate-pulse'
-                  : 'text-slate-400 hover:text-amber-300 hover:bg-slate-800'
-              }`}
-            >
-              {isListening ? <Mic className="w-4 h-4" /> : <MicOff className="w-4 h-4" />}
-            </button>
-
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && handleSend()}
-              placeholder={isListening ? 'Listening to your voice...' : 'Ask Ram about any trip, weather, or pricing...'}
-              aria-label="Message your VIP concierge"
-              className="flex-1 bg-transparent text-white text-xs md:text-sm placeholder:text-slate-500 focus:outline-none"
-            />
-
-            <button
-              onClick={() => handleSend()}
-              disabled={!input.trim()}
-              title="Send inquiry"
-              aria-label="Send message"
-              className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all ${
-                input.trim()
-                  ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 shadow-md shadow-amber-500/30 hover:scale-105 active:scale-95 cursor-pointer'
-                  : 'bg-slate-800/80 text-slate-600 cursor-not-allowed'
-              }`}
-            >
-              <Send className="w-4 h-4" />
-            </button>
-          </div>
-
-          <div className="flex items-center justify-between text-[10px] text-slate-500 px-2 pt-2">
-            <span className="flex items-center gap-1">
-              <ShieldCheck className="w-3 h-3 text-emerald-500" />
-              Direct Official Tour Operator Desk
-            </span>
-            <span className="text-amber-400/80 font-medium">Zero Booking Fees</span>
-          </div>
-        </div>
+        <button type="button" onClick={onClose} aria-label="RAM" className="rounded-full p-2 text-white/70 transition hover:bg-white/10 hover:text-white">
+          <X className="h-5 w-5" />
+        </button>
       </div>
+
+      <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+        {messages.map((msg) => (
+          <div key={msg.id} className={msg.role === 'user' ? 'flex justify-end' : 'flex items-start gap-2'}>
+            {msg.role === 'bot' && (
+              <img src="/logo.webp" alt="RAM" className="mt-1 h-8 w-8 shrink-0 rounded-full border border-amber-400/50 bg-black object-contain p-0.5" />
+            )}
+            <div className={msg.role === 'user'
+              ? 'max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-amber-400 px-3.5 py-2.5 text-sm font-medium text-black'
+              : 'max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-bl-sm bg-white/10 px-3.5 py-2.5 text-sm leading-relaxed text-white'}>
+              {msg.text}
+              {msg.trips?.map((trip: any) => (
+                <div key={trip.id} className="mt-3 overflow-hidden rounded-xl bg-black/50">
+                  {trip.image && <img src={trip.image} alt={trip.title} className="h-28 w-full object-cover" loading="lazy" />}
+                  <div className="p-3">
+                    <div className="font-semibold text-amber-200">{trip.title}</div>
+                    <div className="mt-1 text-xs text-white/70">{trip.duration} · {trip.location} · ★ {trip.rating}</div>
+                    <div className="mt-1 text-sm font-bold text-amber-300">{t[7]} {fmt(trip.price)} <span className="text-xs font-normal text-white/60">{t[8]}</span></div>
+                    <div className="mt-2 flex gap-2">
+                      <Link to={`/trips/${trip.id}`} onClick={onClose} className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20">{t[4]}</Link>
+                      <a href={waLink(`RAM / KEMET\n${trip.title} · ${fmt(trip.price)} ${t[8]}`)} target="_blank" rel="noreferrer" className="rounded-full bg-emerald-500 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-400">{t[3]}</a>
+                    </div>
+                  </div>
+                </div>
+              ))}
+              {!!msg.links?.length && (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {msg.links.map((link) => link.href.startsWith('http') ? (
+                    <a key={link.label + link.href} href={link.href} target="_blank" rel="noreferrer"
+                      className={link.primary
+                        ? 'rounded-full bg-emerald-500 px-4 py-2 text-xs font-bold text-white transition hover:bg-emerald-400'
+                        : 'rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-white transition hover:bg-white/20'}>{link.label}</a>
+                  ) : (
+                    <Link key={link.label + link.href} to={link.href} onClick={onClose}
+                      className="rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-white transition hover:bg-white/20">{link.label}</Link>
+                  ))}
+                </div>
+              )}
+              {msg.role === 'bot' && (
+                <button type="button" onClick={() => speak(msg)} aria-label={speakingId === msg.id ? t[15] : t[14]}
+                  className="mt-2 flex items-center gap-1 text-xs text-amber-300/90 transition hover:text-amber-200">
+                  {speakingId === msg.id ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+                  {speakingId === msg.id ? t[15] : t[14]}
+                </button>
+              )}
+            </div>
+          </div>
+        ))}
+        {typing && <div className="ps-10 text-sm text-amber-300">RAM …</div>}
+        {listening && <div className="ps-10 text-sm text-emerald-400">🎙 {t[12]}</div>}
+      </div>
+
+      <div className="flex gap-2 overflow-x-auto px-4 pb-2">
+        {quick.map((label) => (
+          <button key={label} type="button" onClick={() => send(label)}
+            className="shrink-0 rounded-full border border-amber-400/40 px-3 py-1.5 text-xs text-amber-200 transition hover:bg-amber-400 hover:text-black">
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <form className="flex items-center gap-2 border-t border-white/10 p-3" onSubmit={(e) => { e.preventDefault(); send(); }}>
+        <button type="button" onClick={listening ? () => recogRef.current?.stop() : startVoice}
+          aria-label={speechSupported ? t[12] : t[13]} title={speechSupported ? t[12] : t[13]}
+          className={listening
+            ? 'shrink-0 rounded-full bg-red-500 p-3 text-white'
+            : 'shrink-0 rounded-full bg-white/10 p-3 text-amber-300 transition hover:bg-white/20'}>
+          {listening ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
+        </button>
+        <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={t[2]}
+          className="min-w-0 flex-1 rounded-full bg-white/10 px-4 py-3 text-sm text-white outline-none placeholder:text-white/40 focus:ring-2 focus:ring-amber-400/60" />
+        <button type="submit" aria-label="RAM" className="shrink-0 rounded-full bg-amber-400 p-3 text-black transition hover:bg-amber-300">
+          <Send className="h-5 w-5" />
+        </button>
+      </form>
     </div>
   );
 }
