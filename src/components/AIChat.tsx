@@ -12,7 +12,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { Mic, MicOff, Send, Volume2, VolumeX, X } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
-import { trips, whatsappNumbers } from '@/data/trips';
+import { trips } from '@/data/trips';
+import {
+  detectLanguage, frameFor, localizeDuration, localizedPackageSummary,
+  localizedTripSummary, norm, pickVoice, transportLine,
+} from './ramLanguage';
 import * as packagesModule from '@/data/packages';
 import * as transportModule from '@/data/transportation';
 
@@ -20,9 +24,8 @@ const firstArray = (mod: any): any[] =>
   (Object.values(mod).find((v) => Array.isArray(v) && v.length > 0) as any[]) || [];
 const packagesList: any[] = firstArray(packagesModule);
 const transportList: any[] = firstArray(transportModule);
-const WA_NUMBER =
-  String((whatsappNumbers as any)?.[0]?.number ?? (whatsappNumbers as any)?.[0] ?? '').replace(/\D/g, '') ||
-  '201131312402';
+// RAM bookings go to this number only: +201131312402.
+const WA_NUMBER = '201131312402';
 
 const LOCALES: Record<string, string> = {
   ar: 'ar-EG', bg: 'bg-BG', cs: 'cs-CZ', da: 'da-DK', de: 'de-DE', el: 'el-GR',
@@ -81,26 +84,24 @@ const PAGES: Array<[string, string]> = [
   ['blog', '/blog'], ['about', '/about'], ['contact', '/contact'], ['faq', '/faq'],
 ];
 
-const norm = (s: string) =>
-  s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const tokens = (s: string) => norm(s).split(' ').filter((w) => w.length > 2);
 
 // Multilingual concept keywords -> words used in the website data.
 const CONCEPTS: Record<string, string[]> = {
-  snorkel: ['snorkel', 'snorkeling', 'schnorcheln', 'esnorquel', 'снорклинг', 'سنوركل', 'snorkelen', 'šnorchlování', 'sznorkelezés', 'snorklare'],
-  diving: ['diving', 'dive', 'tauchen', 'buceo', 'plongee', 'дайвинг', 'غوص', 'duiken', 'potápění', 'nurkování'],
-  safari: ['safari', 'desert', 'wuste', 'desierto', 'desert', 'пустыня', 'صحراء', 'woestijn', 'poušť', 'sivatag', 'quad', 'buggy', 'camel', 'kamel'],
-  culture: ['culture', 'history', 'historical', 'pyramid', 'pyramiden', 'piramides', 'museum', 'temple', 'tempel', 'история', 'пирамиды', 'أهرامات', 'تاريخ', 'geschiedenis', 'historia', 'storia'],
+  snorkel: ['snorkel', 'snorkeling', 'schnorcheln', 'esnorquel', 'снорклинг', 'سنوركل', 'snorkelen', 'šnorchlování', 'sznorkelezés', 'snorklare', 'šnorchlovanie', 'nardymas su vamzdeliu', 'snorkling', 'шнорхелинг'],
+  diving: ['diving', 'dive', 'tauchen', 'buceo', 'plongee', 'дайвинг', 'غوص', 'duiken', 'potápění', 'nurkování', 'potápanie', 'nardymas', 'dykking', 'гмуркане'],
+  safari: ['safari', 'desert', 'wuste', 'desierto', 'desert', 'пустыня', 'صحراء', 'woestijn', 'poušť', 'sivatag', 'quad', 'buggy', 'camel', 'kamel', 'púšť', 'dykuma', 'ørken', 'пустиня', 'ťava', 'kupra'],
+  culture: ['culture', 'history', 'historical', 'pyramid', 'pyramiden', 'piramides', 'museum', 'temple', 'tempel', 'история', 'пирамиды', 'أهرامات', 'تاريخ', 'geschiedenis', 'historia', 'storia', 'história', 'pyramídy', 'istorija', 'piramides', 'historie', 'pyramider', 'история', 'пирамиди', 'храм'],
   cruise: ['cruise', 'nile', 'nil', 'crucero', 'croisiere', 'круиз', 'нил', 'رحلة نيلية', 'crociera', 'rejs'],
-  island: ['island', 'insel', 'isla', 'ile', 'остров', 'جزيرة', 'eiland', 'ostrov', 'sziget', 'boat', 'boot', 'barco', 'bateau', 'yacht'],
-  beach: ['beach', 'strand', 'playa', 'plage', 'пляж', 'شاطئ', 'spiaggia', 'praia', 'pláž', 'part'],
-  family: ['family', 'familie', 'familia', 'famille', 'семья', 'عائلة', 'gezin', 'rodzina', 'rodina', 'család', 'kids', 'children', 'kinder', 'ninos', 'enfants', 'дети', 'أطفال'],
+  island: ['island', 'insel', 'isla', 'ile', 'остров', 'جزيرة', 'eiland', 'ostrov', 'sziget', 'boat', 'boot', 'barco', 'bateau', 'yacht', 'sala', 'øy', 'остров', 'loď', 'valtis', 'båt', 'лодка'],
+  beach: ['beach', 'strand', 'playa', 'plage', 'пляж', 'شاطئ', 'spiaggia', 'praia', 'pláž', 'part', 'papludimys', 'strand', 'плаж'],
+  family: ['family', 'familie', 'familia', 'famille', 'семья', 'عائلة', 'gezin', 'rodzina', 'rodina', 'család', 'kids', 'children', 'kinder', 'ninos', 'enfants', 'дети', 'أطفال', 'rodina', 'deti', 'šeima', 'vaikai', 'familie', 'barn', 'семейство', 'деца'],
   romantic: ['romantic', 'romantisch', 'romantico', 'romantique', 'романтика', 'رومانسي', 'honeymoon', 'flitterwochen', 'luna de miel'],
   luxury: ['luxury', 'luxus', 'lujo', 'luxe', 'люкс', 'فاخر', 'vip', 'private', 'privat', 'privado', 'prive', 'частный', 'خاص'],
-  cheap: ['cheap', 'budget', 'gunstig', 'barato', 'pas cher', 'дешево', 'бюджет', 'رخيص', 'goedkoop', 'tani', 'levný', 'olcsó', 'economico'],
+  cheap: ['cheap', 'budget', 'gunstig', 'barato', 'pas cher', 'дешево', 'бюджет', 'رخيص', 'goedkoop', 'tani', 'levný', 'olcsó', 'economico', 'lacný', 'pigus', 'billig', 'евтин', 'rozpočet', 'biudžetas', 'budsjett', 'бюджет'],
   adventure: ['adventure', 'abenteuer', 'aventura', 'aventure', 'приключения', 'مغامرة', 'avontuur', 'przygoda', 'dobrodružství'],
   relaxation: ['relax', 'relaxation', 'entspannung', 'relajacion', 'detente', 'отдых', 'استرخاء', 'ontspanning', 'relaks', 'spa', 'massage'],
-  airport: ['airport', 'flughafen', 'aeropuerto', 'aeroport', 'аэропорт', 'مطار', 'luchthaven', 'lotnisko', 'letiště', 'reptér', 'transfer', 'transfert', 'трансфер', 'نقل'],
+  airport: ['airport', 'flughafen', 'aeropuerto', 'aeroport', 'аэропорт', 'مطار', 'luchthaven', 'lotnisko', 'letiště', 'reptér', 'transfer', 'transfert', 'трансфер', 'نقل', 'letisko', 'oro uostas', 'flyplass', 'летище', 'prevoz', 'pervežimas', 'транспорт'],
 };
 const expand = (q: string) => {
   const n = ' ' + norm(q) + ' ';
@@ -111,39 +112,6 @@ const expand = (q: string) => {
   return [...tokens(q), ...extra];
 };
 
-function detectLanguage(text: string, fallback: string): string {
-  if (/[\u0600-\u06FF]/.test(text)) return 'ar';
-  if (/[\u0590-\u05FF]/.test(text)) return 'he';
-  if (/[\u0370-\u03FF]/.test(text)) return 'el';
-  if (/[\u0900-\u097F]/.test(text)) return 'hi';
-  if (/[\u3040-\u30FF]/.test(text)) return 'ja';
-  if (/[\uAC00-\uD7AF]/.test(text)) return 'ko';
-  if (/[\u4E00-\u9FFF]/.test(text)) return 'zh';
-  if (/[іїєґ]/i.test(text)) return 'uk';
-  if (/[Ѐ-ӿ]/.test(text)) return fallback === 'bg' || fallback === 'sr' || fallback === 'kk' ? fallback : 'ru';
-  const n = ' ' + norm(text) + ' ';
-  const hints: Array<[string, string[]]> = [
-    ['de', ['preis', 'preise', 'ausflug', 'ich mochte', 'buchen', 'wie viel', 'gaste', 'hotelname', 'empfehlen']],
-    ['es', ['precio', 'excursion', 'quiero', 'reservar', 'cuanto', 'huespedes', 'recomienda']],
-    ['fr', ['prix', 'excursion', 'je veux', 'reserver', 'combien', 'invites', 'recommandez']],
-    ['it', ['prezzo', 'escursione', 'voglio', 'prenotare', 'quanto', 'ospiti', 'consigliami']],
-    ['pt', ['preco', 'excursao', 'quero', 'reservar', 'quanto', 'hospedes', 'recomende']],
-    ['nl', ['prijs', 'prijzen', 'ik wil', 'boeken', 'hoeveel', 'gasten', 'aanbevelen']],
-    ['pl', ['cena', 'ceny', 'wycieczka', 'chce', 'zarezerwowac', 'gosci', 'polec']],
-    ['tr', ['fiyat', 'tur', 'istiyorum', 'rezervasyon', 'kac', 'misafir', 'onerin']],
-    ['id', ['harga', 'saya ingin', 'memesan', 'berapa', 'tamu', 'rekomendasikan']],
-    ['vi', ['gia', 'toi muon', 'dat tour', 'bao nhieu', 'khach', 'goi y']],
-    ['cs', ['cena', 'ceny', 'vylet', 'chci', 'rezervovat', 'hostu', 'doporucte']],
-    ['hu', ['ar', 'arak', 'kirandulas', 'szeretnek', 'foglalni', 'vendeg', 'ajanlja']],
-    ['ro', ['pret', 'preturi', 'excursie', 'vreau', 'rezerv', 'oaspeti', 'recomandati']],
-    ['da', ['pris', 'priser', 'jeg vil', 'booke', 'hvor mange', 'gaester', 'anbefal']],
-    ['sv', ['pris', 'priser', 'jag vill', 'boka', 'hur manga', 'gaster', 'rekommendera']],
-    ['fi', ['hinta', 'hinnat', 'haluan', 'varata', 'kuinka monta', 'vierasta', 'suosittele']],
-  ];
-  for (const [lang, words] of hints) if (words.some((w) => n.includes(' ' + w))) return lang;
-  return fallback;
-}
-
 type Lead = { item?: string; price?: number; date?: string; guests?: number; hotel?: string };
 type Msg = {
   id: number; role: 'user' | 'bot'; text: string; lang: string;
@@ -151,7 +119,7 @@ type Msg = {
 };
 
 const parseGuests = (q: string) => {
-  const m = q.match(/(\d{1,2})\s*(guests?|people|persons?|adults?|pax|gäste|gaste|huéspedes|huespedes|invités|invites|ospiti|hóspedes|hospedes|gasten|гостей|гости|ضيوف|أشخاص|gości|gosci|misafir|hostů|hostu|vendég|vendeg|oaspeți|oaspeti|гости|gosti|επισκέπτες|gæster|gaester|gäster|gaster|gjester|vierasta|svečių|sveciu|אורחים|मेहमान|tamu|ゲスト|қонақ|명|khách|人)/i)
+  const m = q.match(/(\d{1,2})\s*(guests?|people|persons?|adults?|pax|gäste|gaste|huéspedes|huespedes|invités|invites|ospiti|hóspedes|hospedes|gasten|гостей|гости|ضيوف|أشخاص|gości|gosci|misafir|hostů|hostu|hostí|hosti|hostia|svečių|sveciu|svečiai|sveciai|vendég|vendeg|oaspeți|oaspeti|гости|gosti|επισκέπτες|gæster|gaester|gäster|gaster|gjester|vierasta|svečių|sveciu|אורחים|मेहमान|tamu|ゲスト|қонақ|명|khách|人)/i)
     || q.match(/(?:for|für|fur|para|pour|per|voor|для|لـ|dla|için|icin|pro|számára|pentru|за|για|til|för|for|varten|dėl|del|עבור|के लिए|untuk|名|үшін|cho|位)\s*(\d{1,2})\b/i);
   return m ? Number(m[1]) : undefined;
 };
@@ -160,7 +128,7 @@ const parseDate = (q: string) => {
   if (iso) return iso[1];
   const dmy = q.match(/\b(\d{1,2})[./](\d{1,2})(?:[./](20\d{2}))?\b/);
   if (dmy) return `${dmy[1]}.${dmy[2]}${dmy[3] ? '.' + dmy[3] : ''}`;
-  const months = ['january','february','march','april','may','june','july','august','september','october','november','december','januar','februar','märz','marz','mai','juni','juli','oktober','dezember','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre','janvier','février','fevrier','mars','avril','juin','juillet','août','aout','septembre','octobre','novembre','décembre','decembre','gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre','января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const months = ['january','february','march','april','may','june','july','august','september','october','november','december','januar','februar','märz','marz','mai','juni','juli','oktober','dezember','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre','janvier','février','fevrier','mars','avril','juin','juillet','août','aout','septembre','octobre','novembre','décembre','decembre','gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre','января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря','januára','februára','marca','apríla','mája','júna','júla','augusta','septembra','októbra','novembra','decembra','sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio','januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember','януари','февруари','март','април','май','юни','юли','август','септември','октомври','ноември','декември','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   const n = q.toLowerCase();
   for (const mo of months) {
     const idx = n.indexOf(mo);
@@ -171,16 +139,17 @@ const parseDate = (q: string) => {
       return `${day ? day + ' ' : ''}${mo}`;
     }
   }
-  if (/tomorrow|morgen|mañana|manana|demain|domani|amanhã|amanha|завтра|غدًا|غدا|jutro|yarın|yarin|zítra|zitra|holnap|mâine|maine|утре|сутра|αύριο|i morgen|imorgon|i morgen|huomenna|rytoj|מחר|कल|besok|明日|ертең|내일|ngày mai|明天/i.test(q)) return q.match(/tomorrow|morgen|mañana|demain|domani|завтра|غدًا|غدا/i)?.[0] || 'tomorrow';
+  const tomorrow = q.match(/tomorrow|morgen|mañana|manana|demain|domani|amanhã|amanha|завтра|غدًا|غدا|jutro|yarın|yarin|zítra|zitra|zajtra|holnap|mâine|maine|утре|сутра|αύριο|i morgen|imorgon|huomenna|rytoj|מחר|कल|besok|明日|ертең|내일|ngày mai|明天/i);
+  if (tomorrow) return tomorrow[0];
   return undefined;
 };
 const parseHotel = (q: string) => {
   const m = q.match(/(?:hotel|hôtel|отель|فندق|hotelul|хотел|ξενοδοχείο|hotell|hotelli|viešbutis|מלון|होटल|ホテル|қонақүй|호텔|khách sạn|酒店)\s*[:\-]?\s+(.{2,60})$/i)
-    || q.match(/(?:staying at|stay at|wohne im|alojado en|logé à|alloggio al|hospedado no|verblijf in|жив[уё]м? в|نقيم في|mieszkam w|kalıyorum|bydlím v|lakom|stau la|отседнали в|boravim u|μένω στο|bor på|bor på|asun|apsistoję|מתאכסנים ב|रह रहे हैं|menginap di|滞在|тұрамын|숙박|ở tại|住在)\s+(.{2,60})$/i);
+    || q.match(/(?:staying at|stay at|wohne im|alojado en|logé à|alloggio al|hospedado no|verblijf in|жив[уё]м? в|نقيم في|mieszkam w|kalıyorum|bydlím v|bývam v|byvam v|lakom|stau la|отседнали в|настанени в|apsistoję|apsistojau|boravim u|μένω στο|bor på|bor på|asun|apsistoję|מתאכסנים ב|रह रहे हैं|menginap di|滞在|тұрамын|숙박|ở tại|住在)\s+(.{2,60})$/i);
   return m ? m[1].replace(/[.!?]+$/, '').trim() : undefined;
 };
 const parseBudget = (q: string) => {
-  const m = q.match(/(?:under|below|max|maximum|budget|up to|bis|unter|hasta|jusqu|fino a|até|ate|tot|до|حتى|do|en fazla|do|alatt|până la|pana la|до|μέχρι|op til|upp till|inntil|alle|iki|עד|तक|hingga|まで|дейін|까지|dưới|以下)\s*€?\s*(\d{2,4})/i)
+  const m = q.match(/(?:under|below|max|maximum|budget|up to|najviac|daugiausiai|maks|най-много|bis|unter|hasta|jusqu|fino a|até|ate|tot|до|حتى|do|en fazla|do|alatt|până la|pana la|до|μέχρι|op til|upp till|inntil|alle|iki|עד|तक|hingga|まで|дейін|까지|dưới|以下)\s*€?\s*(\d{2,4})/i)
     || q.match(/€\s*(\d{2,4})/) || q.match(/(\d{2,4})\s*(€|eur|euro)/i);
   return m ? Number(m[1]) : undefined;
 };
@@ -208,9 +177,8 @@ export default function AIChat() {
   const language: string = app?.language || 'en'; const isOpen: boolean = !!app?.isChatOpen; const onClose = () => app?.setIsChatOpen?.(false);
   const t = stringsFor(language);
   const rtl = language === 'ar' || language === 'he';
-  const fmt = (eur: number) => {
-    try { return app.formatPrice(eur); } catch { return `€${eur}`; }
-  };
+  // Exact EUR price from the website data — never converted or rounded in RAM.
+  const fmt = (eur: number) => `€${eur}`;
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
@@ -223,6 +191,9 @@ export default function AIChat() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const recogRef = useRef<any>(null);
   const voiceModeRef = useRef(false);
+  const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
+  const speakingRef = useRef<number | null>(null);
+  const speakTokenRef = useRef(0);
   const leadRef = useRef<Lead>({});
   const awaitingRef = useRef<typeof awaiting>(null);
   leadRef.current = lead;
@@ -277,25 +248,61 @@ export default function AIChat() {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
   }, [messages, typing, isOpen]);
 
+  // Browsers load speech voices asynchronously: preload them and keep the
+  // list fresh via voiceschanged, or the first Listen tap gets no voice.
+  useEffect(() => {
+    const synth = window.speechSynthesis;
+    if (!synth) return;
+    const tokenRef = speakTokenRef;
+    const load = () => { voicesRef.current = synth.getVoices(); };
+    load();
+    synth.addEventListener?.('voiceschanged', load);
+    return () => {
+      synth.removeEventListener?.('voiceschanged', load);
+      tokenRef.current++;
+      synth.cancel();
+    };
+  }, []);
+
+  const setSpeaking = (id: number | null) => { speakingRef.current = id; setSpeakingId(id); };
+
   const speak = (msg: Msg) => {
     try {
       const synth = window.speechSynthesis;
       if (!synth) return;
-      if (speakingId === msg.id) { synth.cancel(); setSpeakingId(null); return; }
+      if (speakingRef.current === msg.id) { speakTokenRef.current++; synth.cancel(); setSpeaking(null); return; }
+      const token = ++speakTokenRef.current;
       synth.cancel();
       const clean = msg.text.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, '').replace(/https?:\/\/\S+/g, '');
       const utter = new SpeechSynthesisUtterance(clean);
       utter.lang = LOCALES[msg.lang] || 'en-US';
-      const voice = synth.getVoices().find((v) => v.lang.toLowerCase().startsWith(msg.lang));
-      if (voice) utter.voice = voice;
       utter.rate = 0.98;
-      utter.onend = () => setSpeakingId(null);
-      utter.onerror = () => setSpeakingId(null);
-      setSpeakingId(msg.id);
-      synth.speak(utter);
-    } catch { setSpeakingId(null); }
+      utter.onend = () => { if (token === speakTokenRef.current) setSpeaking(null); };
+      utter.onerror = () => { if (token === speakTokenRef.current) setSpeaking(null); };
+      const start = () => {
+        if (token !== speakTokenRef.current) return;
+        const voices = voicesRef.current.length ? voicesRef.current : synth.getVoices();
+        const voice = pickVoice(voices, msg.lang, utter.lang);
+        if (voice) utter.voice = voice as SpeechSynthesisVoice;
+        setSpeaking(msg.id);
+        synth.speak(utter);
+      };
+      const loaded = synth.getVoices();
+      if (loaded.length) { voicesRef.current = loaded; start(); return; }
+      // No voices yet: wait for voiceschanged once, with a 1s fallback so
+      // speech still starts (utter.lang alone) if the event never fires.
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        synth.removeEventListener?.('voiceschanged', finish);
+        voicesRef.current = synth.getVoices();
+        start();
+      };
+      synth.addEventListener?.('voiceschanged', finish);
+      setTimeout(finish, 1000);
+    } catch { setSpeaking(null); }
   };
-
   const pushBot = (text: string, lang: string, extra?: Partial<Msg>) => {
     const msg: Msg = { id: idRef.current++, role: 'bot', text, lang, ...extra };
     setMessages((p) => [...p, msg]);
@@ -349,10 +356,10 @@ export default function AIChat() {
       return;
     }
 
-    const wantsTransport = /transport|transfer|airport|flughafen|aeropuerto|aeroport|трансфер|аэропорт|مطار|نقل|luchthaven|lotnisko|letiste|reptér|aeroport|летище|aerodrom|αεροδρόμιο|μεταφορά|lufthavn|flygplats|flyplass|lentokenttä|oro uostas|שדה תעופה|एयरपोर्ट|bandara|空港|әуежай|공항|sân bay|机场|taxi|bus|car hire|private car/i.test(q);
-    const wantsPackage = /package|paket|paquete|forfait|pacchetto|pacote|pakket|пакет|باقة|pakiet|paket|balíček|balíček|csomag|pachet|пакет|πακέτο|pakke|paket|pakke|paketti|paketas|חבילה|पैकेज|paket|パッケージ|пакет|패키지|gói|套餐|holiday|urlaub|vacaciones|vacances|vacanza|ferias|vakantie|отпуск|عطلة|wakacje|tatil|dovolená|nyaralás|vacanță|почивка|odmor|διακοπές|ferie|semester|ferie|loma|atostogos|חופשה|छुट्टी|liburan|休暇|демалыс|휴가|kỳ nghỉ|假期/i.test(q);
-    const wantsBook = /book|reserve|reserv|buchen|reservar|réserver|reserver|prenot|reservar|boeken|забронир|бронь|احجز|حجز|rezerw|rezervasyon|rezervovat|foglal|rezerv|резервир|rezerviš|κράτηση|booke|boka|bestill|varaa|rezervuoti|הזמין|बुक|pesan|予約|брондау|예약|đặt|预订/i.test(q);
-    const wantsPrice = /price|cost|how much|preis|kosten|wie viel|precio|cuanto|cuánto|prix|combien|prezzo|quanto|custa|quanto custa|prijs|hoeveel|цена|сколько|стоит|سعر|كم|cena|ile|fiyat|ne kadar|cena|kolik|ár|mennyibe|preț|pret|cât|cat|цена|колко|cena|koliko|τιμή|πόσο|pris|hvor meget|pris|hur mycket|pris|hvor mye|hinta|paljonko|kaina|kiek|מחיר|כמה|कीमत|कितना|harga|berapa|料金|いくら|баға|қанша|가격|얼마|giá|bao nhiêu|价格|多少钱/i.test(q);
+    const wantsTransport = /transport|transfer|airport|flughafen|aeropuerto|aeroport|трансфер|аэропорт|مطار|نقل|luchthaven|lotnisko|letiste|letisko|reptér|aeroport|летище|oro uostas|flyplass|aerodrom|prevoz|pervezimas|αεροδρόμιο|μεταφορά|lufthavn|flygplats|flyplass|lentokenttä|oro uostas|שדה תעופה|एयरपोर्ट|bandara|空港|әуежай|공항|sân bay|机场|taxi|bus|car hire|private car/i.test(q);
+    const wantsPackage = /package|paket|paquete|forfait|pacchetto|pacote|pakket|пакет|باقة|pakiet|paket|balíček|balicek|csomag|pachet|пакет|πακέτο|pakke|paket|paketti|paketas|feriepakke|atostogu paketas|חבילה|पैकेज|paket|パッケージ|пакет|패키지|gói|套餐|holiday|urlaub|vacaciones|vacances|vacanza|ferias|vakantie|отпуск|عطلة|wakacje|tatil|dovolená|nyaralás|vacanță|почивка|odmor|διακοπές|ferie|semester|ferie|loma|atostogos|חופשה|छुट्टी|liburan|休暇|демалыс|휴가|kỳ nghỉ|假期/i.test(q);
+    const wantsBook = /book|reserve|reserv|buchen|reservar|réserver|reserver|prenot|reservar|boeken|забронир|бронь|احجز|حجز|rezerw|rezervasyon|rezervovat|rezervovať|rezervuoti|bestill|foglal|rezerv|резервир|rezerviš|želim|zelim|κράτηση|booke|boka|bestill|varaa|rezervuoti|הזמין|बुक|pesan|予約|брондау|예약|đặt|预订/i.test(q);
+    const wantsPrice = /price|cost|how much|preis|kosten|wie viel|precio|cuanto|cuánto|prix|combien|prezzo|quanto|custa|quanto custa|prijs|hoeveel|цена|сколько|стоит|سعر|كم|cena|ile|fiyat|ne kadar|cena|kolik|koľko|kolko|ár|mennyibe|preț|pret|cât|cat|цена|цени|колко|cena|cene|koliko|kaina|kainos|kiek|hvor mye|τιμή|πόσο|pris|hvor meget|pris|hur mycket|pris|hvor mye|hinta|paljonko|kaina|kiek|מחיר|כמה|कीमत|कितना|harga|berapa|料金|いくら|баға|қанша|가격|얼마|giá|bao nhiêu|价格|多少钱/i.test(q);
     const budget = parseBudget(q);
 
     if (wantsTransport) {
@@ -360,8 +367,7 @@ export default function AIChat() {
         .map((item) => ({ item, score: scoreItem(item, words) }))
         .sort((a, b) => b.score - a.score);
       const best = (ranked[0]?.score > 0 ? ranked.filter((r) => r.score > 0) : ranked).slice(0, 4);
-      const lines = best.map(({ item }) =>
-        `• ${item.from} → ${item.to}${item.duration ? ` · ${item.duration}` : ''} · Sedan · ${item.sedanPrice ?? ''} · Hiace ${item.hiacePrice ?? ''} · Coaster ${item.coasterPrice ?? ''}`);
+      const lines = best.map(({ item }) => transportLine(item));
       const first = best[0]?.item;
       if (first) { current.item = `${first.from} → ${first.to}`; setLead(current); }
       pushBot(`${s[10]}\n${lines.join('\n')}\n\n${s[5]}`, lang, {
@@ -379,7 +385,7 @@ export default function AIChat() {
         .sort((a, b) => b.score - a.score)
         .slice(0, 3);
       const lines = ranked.map(({ item }) =>
-        `• ${item.title}${item.duration ? ` · ${item.duration}` : ''} · ${s[7]} ${fmt(item.pricePerPerson || item.price || 0)} ${s[8]}`);
+        `• ${localizedPackageSummary(item, lang, { from: s[7], perPerson: s[8], formatPrice: fmt })}`);
       const first = ranked[0]?.item;
       if (first) { current.item = first.title; current.price = first.pricePerPerson || first.price; setLead(current); }
       pushBot(`${s[27]}\n${lines.join('\n')}\n\n${s[5]}`, lang, {
@@ -400,12 +406,12 @@ export default function AIChat() {
       if (within.length) ranked = within;
     }
     const matched = ranked.filter((r) => r.score > 1.5);
-    const isCheapAsk = words.includes('cheap') || /best price|cheapest|lowest|günstig|gunstig|barato|pas cher|дешев|أرخص|goedkoop|najtań|nejlevn|legolcsó|cel mai ieftin|най-евтин|najjeftin|φθην|billig|billigast|billigst|halvin|pigiausi|הזול|सस्ता|termurah|最安|ең арзан|가장 저렴|rẻ nhất|最便宜/i.test(q);
+    const isCheapAsk = words.includes('cheap') || /best price|cheapest|lowest|günstig|gunstig|barato|pas cher|дешев|أرخص|goedkoop|najtań|nejlevn|najlacn|legolcsó|cel mai ieftin|най-евтин|najjeftin|pigiausi|billigste|φθην|billig|billigast|billigst|halvin|pigiausi|הזול|सस्ता|termurah|最安|ең арзан|가장 저렴|rẻ nhất|最便宜/i.test(q);
     let chosen = matched.slice(0, 3).map((r) => r.item);
     if (!chosen.length && (wantsPrice || isCheapAsk)) {
       chosen = [...(trips as any[])].sort((a, b) => a.price - b.price).slice(0, 3);
     }
-    if (!chosen.length && /best|recommend|top|popular|beliebt|empfehl|recom|conseil|consigl|aanbevel|рекоменд|أفضل|رشح|polec|öner|doporuč|ajánl|recomand|препоръч|preporuč|προτείν|anbefal|rekommender|suosit|rekomendu|המלצ|सिफ़ारिश|rekomendasi|おすすめ|ұсын|추천|gợi ý|推荐/i.test(q)) {
+    if (!chosen.length && /best|recommend|top|popular|beliebt|empfehl|recom|conseil|consigl|aanbevel|рекоменд|أفضل|رشح|polec|öner|doporuč|odporúč|odporuc|ajánl|recomand|препоръч|preporuč|προτείν|anbefal|rekommender|suosit|rekomendu|rekomenduokite|המלצ|सिफ़ारिश|rekomendasi|おすすめ|ұсын|추천|gợi ý|推荐/i.test(q)) {
       chosen = [...(trips as any[])].sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.reviews || 0) - (a.reviews || 0)).slice(0, 3);
     }
 
@@ -414,9 +420,10 @@ export default function AIChat() {
       current.item = top.title;
       current.price = top.price;
       setLead(current);
-      const detail = wantsPrice || budget
-        ? `${top.title} · ${top.duration} · ${s[7]} ${fmt(top.price)} ${s[8]}${current.guests ? ` · ${s[16]}: ${fmt(top.price * current.guests)}` : ''}`
-        : top.description || '';
+      const summary = localizedTripSummary(top, lang, { from: s[7], perPerson: s[8], formatPrice: fmt });
+      const detail = lang === 'en' && top.description && !wantsPrice && !budget
+        ? `${summary}\n${top.description}`
+        : `${summary}${current.guests ? ` · ${s[16]}: ${fmt(top.price * current.guests)}` : ''}`;
       pushBot(`${s[9]}\n${detail}\n\n${s[5]}`, lang, {
         trips: chosen,
         links: [{ label: s[3], href: waLink(`RAM / KEMET\n${leadSummary(current, s)}`), primary: true }],
@@ -427,9 +434,9 @@ export default function AIChat() {
 
     // Page / contact questions, answered from the site map knowledge.
     const pageHit = PAGES.find(([key]) => n.includes(' ' + key)) ||
-      (pages.some((p) => p.includes('contact')) && /contact|kontakt|contacto|контакт|تواصل|kontakt|iletişim|kontakt|kapcsolat|contact|контакт|επικοινωνία|kontakt|yhteys|kontaktai|צור קשר|संपर्क|kontak|連絡|байланыс|연락|liên hệ|联系/i.test(q) ? PAGES[7] : undefined);
+      (pages.some((p) => p.includes('contact')) && /contact|kontakt|contacto|контакт|تواصل|iletişim|kapcsolat|επικοινωνία|yhteys|kontaktai|kontaktai|kontakt|контакт|צור קשר|संपर्क|kontak|連絡|байланыс|연락|liên hệ|联系/i.test(q) ? PAGES[7] : undefined);
     if (pageHit) {
-      pushBot(`${s[9]} ${pageHit[0]}: kemetvacation.com${pageHit[1]}`, lang, {
+      pushBot(`${frameFor(lang)?.openPage || s[4]}: kemetvacation.com${pageHit[1]}`, lang, {
         links: [
           { label: s[4], href: pageHit[1] },
           { label: s[3], href: waLink('RAM / KEMET'), primary: true },
@@ -448,7 +455,7 @@ export default function AIChat() {
     const value = (text ?? input).trim();
     if (!value) return;
     setInput('');
-    setMessages((p) => [...p, { id: idRef.current++, role: 'user', text: value, lang: language }]);
+    setMessages((p) => [...p, { id: idRef.current++, role: 'user', text: value, lang: detectLanguage(value, language) }]);
     setTyping(true);
     setTimeout(() => { setTyping(false); answer(value); }, 450);
   };
@@ -473,7 +480,10 @@ export default function AIChat() {
         setInput(transcript);
         if (final && transcript.trim()) { setListening(false); send(transcript); }
       };
-      recog.onerror = () => { setListening(false); pushBot(t[13], language); };
+      recog.onerror = (event: { error?: string }) => {
+        setListening(false);
+        if (event?.error !== 'no-speech' && event?.error !== 'aborted') pushBot(t[13], language);
+      };
       recog.onend = () => setListening(false);
       setListening(true);
       recog.start();
@@ -494,7 +504,7 @@ export default function AIChat() {
           <div className="text-lg font-bold tracking-[0.2em] text-amber-300">RAM</div>
           <div className="truncate text-xs text-white/70">{t[0]} · <span className="text-emerald-400">● {t[28]}</span></div>
         </div>
-        <button type="button" onClick={onClose} aria-label="RAM" className="rounded-full p-2 text-white/70 transition hover:bg-white/10 hover:text-white">
+        <button type="button" onClick={() => { speakTokenRef.current++; window.speechSynthesis?.cancel(); setSpeaking(null); onClose(); }} aria-label="RAM" className="rounded-full p-2 text-white/70 transition hover:bg-white/10 hover:text-white">
           <X className="h-5 w-5" />
         </button>
       </div>
@@ -514,11 +524,11 @@ export default function AIChat() {
                   {trip.image && <img src={trip.image} alt={trip.title} className="h-28 w-full object-cover" loading="lazy" />}
                   <div className="p-3">
                     <div className="font-semibold text-amber-200">{trip.title}</div>
-                    <div className="mt-1 text-xs text-white/70">{trip.duration} · {trip.location} · ★ {trip.rating}</div>
-                    <div className="mt-1 text-sm font-bold text-amber-300">{t[7]} {fmt(trip.price)} <span className="text-xs font-normal text-white/60">{t[8]}</span></div>
+                    <div className="mt-1 text-xs text-white/70">{localizeDuration(trip.duration, msg.lang)} · {trip.location} · ★ {trip.rating}</div>
+                    <div className="mt-1 text-sm font-bold text-amber-300">{stringsFor(msg.lang)[7]} {fmt(trip.price)} <span className="text-xs font-normal text-white/60">{stringsFor(msg.lang)[8]}</span></div>
                     <div className="mt-2 flex gap-2">
-                      <Link to={`/trips/${trip.id}`} onClick={onClose} className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20">{t[4]}</Link>
-                      <a href={waLink(`RAM / KEMET\n${trip.title} · ${fmt(trip.price)} ${t[8]}`)} target="_blank" rel="noreferrer" className="rounded-full bg-emerald-500 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-400">{t[3]}</a>
+                      <Link to={`/trips/${trip.id}`} onClick={onClose} className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20">{stringsFor(msg.lang)[4]}</Link>
+                      <a href={waLink(`RAM / KEMET\n${trip.title} · ${fmt(trip.price)} ${stringsFor(msg.lang)[8]}`)} target="_blank" rel="noreferrer" className="rounded-full bg-emerald-500 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-400">{stringsFor(msg.lang)[3]}</a>
                     </div>
                   </div>
                 </div>
@@ -537,10 +547,10 @@ export default function AIChat() {
                 </div>
               )}
               {msg.role === 'bot' && (
-                <button type="button" onClick={() => speak(msg)} aria-label={speakingId === msg.id ? t[15] : t[14]}
+                <button type="button" onClick={() => speak(msg)} aria-label={speakingId === msg.id ? stringsFor(msg.lang)[15] : stringsFor(msg.lang)[14]}
                   className="mt-2 flex items-center gap-1 text-xs text-amber-300/90 transition hover:text-amber-200">
                   {speakingId === msg.id ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-                  {speakingId === msg.id ? t[15] : t[14]}
+                  {speakingId === msg.id ? stringsFor(msg.lang)[15] : stringsFor(msg.lang)[14]}
                 </button>
               )}
             </div>

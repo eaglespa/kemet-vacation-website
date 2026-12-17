@@ -146,7 +146,7 @@ ${priceLine}
 
 Thank you! I look forward to your confirmation. 🙏`;
     const encodedText = encodeURIComponent(message);
-    const whatsappNumber = whatsappNumbers[0];
+    const whatsappNumber = whatsappNumbers[0].replace(/\D/g, '');
     window.open(`https://wa.me/${whatsappNumber}?text=${encodedText}`, '_blank');
   };
 

@@ -1,0 +1,90 @@
+// RAM language unit checks (no deps; Node >= 22 type-stripping).
+// Run: node scripts/test-ram-language.mjs
+import { readFileSync } from 'node:fs';
+import {
+  detectLanguage, localizeCategory, localizeDuration, localizedPackageSummary,
+  localizedTripSummary, pickVoice, transportLine,
+} from '../src/components/ramLanguage.ts';
+
+let fails = 0;
+const eq = (got, want, label) => {
+  if (got !== want) { console.log('FAIL', label, 'want', want, 'got', got); fails++; }
+};
+
+// Every website language's own quick prompts must detect as that language
+// (site language = en, so detection has to do the work alone).
+const src = readFileSync(new URL('../src/components/AIChat.tsx', import.meta.url), 'utf8');
+const strBlock = src.slice(src.indexOf('const STR'), src.indexOf('\n};', src.indexOf('const STR')));
+let quickCount = 0;
+for (const m of strBlock.matchAll(/^  ([a-z]{2}): (\[.*\]),$/gm)) {
+  const lang = m[1];
+  if (lang === 'he') continue;
+  const arr = JSON.parse(m[2]);
+  for (const i of [20, 21, 22, 23]) { eq(detectLanguage(arr[i], 'en'), lang, `quick ${lang}[${i}]`); quickCount++; }
+}
+
+// Neighbour disambiguation: sk/cs, lt, no/da/sv, bg vs ru.
+const cases = [
+  ['Aké sú vaše najlepšie ceny?', 'en', 'sk'],
+  ['Chcem si rezervovať výlet, koľko to stojí?', 'cs', 'sk'],
+  ['Chci si rezervovat výlet, kolik stojí?', 'sk', 'cs'],
+  ['Kokios geriausios jūsų kainos?', 'en', 'lt'],
+  ['Noriu rezervuoti ekskursiją, kiek kainuoja?', 'en', 'lt'],
+  ['Hva er deres beste priser?', 'en', 'no'],
+  ['Jeg vil bestille en tur, hvor mye koster det?', 'da', 'no'],
+  ['Hvad er jeres bedste priser?', 'no', 'da'],
+  ['Vilka är era bästa priser?', 'no', 'sv'],
+  ['Кои са най-добрите ви цени?', 'en', 'bg'],
+  ['Искам да резервирам екскурзия, колко струва?', 'ru', 'bg'],
+  ['Благодаря, искам почивка', 'en', 'bg'],
+  ['Хочу забронировать экскурсию, сколько стоит?', 'bg', 'ru'],
+  ['Спасибо, лучшие цены пожалуйста', 'bg', 'ru'],
+  ['Koje su vaše najbolje cene?', 'en', 'sr'],
+  ['Ең жақсы бағаларыңыз қандай?', 'ru', 'kk'],
+  ['Які у вас найкращі ціни?', 'ru', 'uk'],
+  ['How much is the best trip for 2 guests?', 'sk', 'en'],
+  ['cena', 'sk', 'sk'], // single shared word keeps site language
+  ['pris', 'no', 'no'],
+  ['гости', 'bg', 'bg'], // ambiguous Cyrillic keeps site language
+  ['гости', 'en', 'ru'],
+];
+for (const [text, fb, want] of cases) eq(detectLanguage(text, fb), want, text);
+
+// Localized framing: duration/category words translated, numbers/prices exact.
+eq(localizeDuration('Full Day (8-10 Hours)', 'sk'), 'Celý deň (8-10 hodín)', 'duration sk');
+eq(localizeDuration('4 Days / 3 Nights', 'lt'), '4 dienų / 3 naktų', 'duration lt');
+eq(localizeDuration('Half Day (approx. 4 hours)', 'no'), 'Halv dag (ca. 4 timer)', 'duration no');
+eq(localizeDuration('6-7 hours (Afternoon & Evening)', 'bg'), '6-7 часа (следобед & вечер)', 'duration bg');
+eq(localizeCategory('Historical', 'bg'), 'Исторически', 'category bg');
+eq(localizeCategory('Cruises', 'sk'), 'Plavba', 'category sk');
+eq(
+  localizedTripSummary(
+    { title: 'Orange Bay', duration: 'Full Day', location: 'Hurghada', category: 'Sea', rating: 4.9, price: 35 },
+    'sk', { from: 'od', perPerson: 'na osobu', formatPrice: (e) => `€${e}` },
+  ),
+  'Orange Bay · Trvanie: Celý deň · Miesto: Hurghada · Kategória: More · ★ 4.9 · od €35 na osobu',
+  'trip summary sk',
+);
+eq(
+  localizedPackageSummary(
+    { title: 'Grand Odyssey', duration: '10 Days / 9 Nights', destinations: ['Cairo', 'Luxor'], rating: 4.98, price: 3450 },
+    'bg', { from: 'от', perPerson: 'на човек', formatPrice: (e) => `€${e}` },
+  ),
+  'Grand Odyssey · Продължителност: 10 дни / 9 нощи · Място: Cairo, Luxor · ★ 4.98 · от €3450 на човек',
+  'package summary bg',
+);
+eq(
+  transportLine({ from: 'Cairo', to: 'Hurghada', sedanPrice: '€137', hiacePrice: '€179', coasterPrice: '€305' }),
+  '• Cairo → Hurghada · Sedan: €137 · Hiace: €179 · Coaster: €305',
+  'transport line exact prices',
+);
+
+// Voice picking: Norwegian voices report nb/nn; exact locale wins.
+eq(pickVoice([{ lang: 'da-DK' }, { lang: 'nb-NO' }, { lang: 'en-US' }], 'no', 'nb-NO')?.lang, 'nb-NO', 'voice no');
+eq(pickVoice([{ lang: 'nn-NO' }], 'no', 'nb-NO')?.lang, 'nn-NO', 'voice nn');
+eq(pickVoice([{ lang: 'bg_BG' }], 'bg', 'bg-BG')?.lang, 'bg_BG', 'voice bg underscore');
+eq(pickVoice([{ lang: 'en-US' }], 'sk', 'sk-SK'), undefined, 'voice none for sk');
+
+console.log(`quick prompts checked: ${quickCount}, cases: ${cases.length}`);
+console.log(fails ? `FAILURES: ${fails}` : 'ALL PASS');
+process.exit(fails ? 1 : 0);

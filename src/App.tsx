@@ -6,7 +6,6 @@ import CinematicIntro from '@/components/CinematicIntro';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import CookieConsent from '@/components/CookieConsent';
 import PushPermission from '@/components/PushPermission';
-import LiveBookingTicker from '@/components/LiveBookingTicker';
 import SpotlightSearch from '@/components/SpotlightSearch';
 import BackgroundMusic from '@/components/BackgroundMusic';
 
@@ -15,7 +14,6 @@ function GlobalAppFeatures() {
   return (
     <>
       <SpotlightSearch isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
-      <LiveBookingTicker />
     </>
   );
 }

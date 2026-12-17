@@ -286,14 +286,6 @@ export default function Hero() {
 
               <div className="hidden sm:block w-px h-8 bg-white/20 relative z-10" />
 
-              {/* Sea Temp */}
-              <div className="flex items-center gap-3 relative z-10">
-                <Waves className="w-8 h-8 text-cyan-300 animate-pulse-glow drop-shadow-[0_0_12px_rgba(6,182,212,0.8)]" />
-                <div className="flex flex-col">
-                  <span className="text-white font-extrabold text-xl tracking-tight leading-none drop-shadow-md">{weather.seaTemp}°C</span>
-                  <span className="text-cyan-300 text-[11px] font-bold uppercase tracking-wider mt-1">{t('weather.sea')}</span>
-                </div>
-              </div>
 
               {exchangeRates.eur && (
                 <>

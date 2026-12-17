@@ -18,7 +18,7 @@ interface AppContextType {
   setIsSearchOpen: (open: boolean) => void;
   selectedTrip: string | null;
   setSelectedTrip: (trip: string | null) => void;
-  weather: { temp: number; condition: string; seaTemp: number; windSpeed: number; seaStatus: string };
+  weather: { temp: number; condition: string; windSpeed: number; seaStatus: string };
   wishlist: string[];
   toggleWishlist: (id: string) => void;
 }
@@ -36,7 +36,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [weather, setWeather] = useState({
     temp: 28,
     condition: 'Sunny',
-    seaTemp: 24,
     windSpeed: 14,
     seaStatus: 'Crystal Calm'
   });
@@ -83,7 +82,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           setWeather({
             temp: Math.round(w.temperature),
             condition: conditionStr,
-            seaTemp: Math.max(22, Math.min(29, Math.round(w.temperature * 0.8 + 5))),
             windSpeed: wind,
             seaStatus: seaCond
           });
