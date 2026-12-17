@@ -502,7 +502,7 @@ export const EgyptMap: React.FC<EgyptMapProps> = ({ onSelectCity, selectedCity: 
 
   const handleWhatsAppInquire = (landmarkName: string) => {
     const text = encodeURIComponent(`Hello KEMET VACATION! I am exploring your interactive map and would love VIP pricing and details for visiting: *${landmarkName}*. Please share availability!`);
-    window.open(`https://wa.me/201000000000?text=${text}`, '_blank');
+    window.open(`https://wa.me/201065206833?text=${text}`, '_blank');
   };
 
   return (
