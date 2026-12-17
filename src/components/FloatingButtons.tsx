@@ -1,5 +1,5 @@
 import { useApp } from '@/context/AppContext';
-import { MessageCircle, Phone, ChevronUp } from 'lucide-react';
+import { Phone, ChevronUp } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 export default function FloatingButtons() {
@@ -40,10 +40,10 @@ export default function FloatingButtons() {
         <button
           onClick={() => setIsChatOpen(true)}
           className="relative w-14 h-14 rounded-full bg-gradient-to-tr from-amber-600 via-amber-400 to-yellow-300 p-[2px] shadow-[0_10px_30px_rgba(245,158,11,0.45)] hover:shadow-[0_15px_40px_rgba(245,158,11,0.7)] hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center cursor-pointer"
-          aria-label="Open VIP AI Concierge"
+          aria-label="RAM"
         >
           <div className="w-full h-full rounded-full bg-slate-950/90 backdrop-blur-md flex items-center justify-center group-hover:bg-slate-900 transition-colors">
-            <MessageCircle className="w-6 h-6 text-amber-400 group-hover:scale-110 transition-transform" />
+            <img src="/logo.webp" alt="RAM" className="h-11 w-11 rounded-full object-contain p-1 group-hover:scale-110 transition-transform" />
           </div>
           {/* Pulsing Live Beacon */}
           <span className="absolute top-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-slate-950 flex items-center justify-center">
@@ -52,7 +52,7 @@ export default function FloatingButtons() {
         </button>
         {/* Luxury Concierge Tooltip */}
         <div className="absolute right-16 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-xl bg-slate-950/95 backdrop-blur-md border border-amber-400/40 text-amber-300 text-xs font-bold tracking-wider uppercase whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none shadow-2xl">
-          VIP Concierge Online
+          RAM
         </div>
       </div>
 
