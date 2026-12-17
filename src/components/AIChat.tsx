@@ -186,7 +186,7 @@ const parseBudget = (q: string) => {
 
 function scoreItem(item: any, words: string[]) {
   const hay = norm([item.title, item.category, item.location, item.description, item.from, item.to,
-    ...(item.highlights || []), ...(item.included || [])].filter(Boolean).join(' '));
+    ...(item.highlights || []), ...(item.included || []), ...(item.destinations || []), ...(item.privileges || []), item.tagline].filter(Boolean).join(' '));
   let score = 0;
   for (const w of words) {
     if (w.length < 3) continue;
@@ -360,7 +360,7 @@ export default function AIChat() {
         .sort((a, b) => b.score - a.score);
       const best = (ranked[0]?.score > 0 ? ranked.filter((r) => r.score > 0) : ranked).slice(0, 4);
       const lines = best.map(({ item }) =>
-        `• ${item.from} → ${item.to}${item.duration ? ` · ${item.duration}` : ''}${item.vehicleType ? ` · ${item.vehicleType}` : ''} · ${item.price ?? ''}`);
+        `• ${item.from} → ${item.to}${item.duration ? ` · ${item.duration}` : ''} · Sedan · ${item.sedanPrice ?? ''} · Hiace ${item.hiacePrice ?? ''} · Coaster ${item.coasterPrice ?? ''}`);
       const first = best[0]?.item;
       if (first) { current.item = `${first.from} → ${first.to}`; setLead(current); }
       pushBot(`${s[10]}\n${lines.join('\n')}\n\n${s[5]}`, lang, {
