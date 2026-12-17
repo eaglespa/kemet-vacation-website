@@ -1,6 +1,6 @@
 import Navigation from '@/components/Navigation';
 import Footer from '@/sections/Footer';
-import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router';
@@ -31,7 +31,7 @@ export default function ContactPage() {
         <title>Contact KEMET VACATION | Reservations &amp; VIP Concierge in Egypt</title>
         <meta
           name="description"
-          content="Contact KEMET VACATION in Hurghada, Egypt. Reach our 24/7 VIP concierge by WhatsApp, phone, or email at hello@kemetvacation.com."
+          content="Contact KEMET VACATION in Hurghada, Egypt. Reach our 24/7 VIP concierge by WhatsApp or phone."
         />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://kemetvacation.com/contact" />
@@ -88,17 +88,6 @@ export default function ContactPage() {
                     <a href="tel:+201131312402" className="text-gold hover:underline">+20 113 131 2402</a>
                   </div>
                 </div>
-
-                <div className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-gold shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-ink">Email</p>
-                    <a href="mailto:hello@kemetvacation.com" className="text-gold hover:underline">
-                      hello@kemetvacation.com
-                    </a>
-                  </div>
-                </div>
-
                 <div className="flex items-start gap-3">
                   <Clock className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                   <div>
