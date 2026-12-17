@@ -119,7 +119,7 @@ export default function ContactPage() {
                   WhatsApp Concierge
                 </a>
                 <a
-                  href="https://wa.me/201133619446"
+                  href="https://wa.me/201065206833"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-ink/20 hover:border-gold text-ink font-semibold text-sm transition-colors"
