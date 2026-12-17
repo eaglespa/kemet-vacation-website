@@ -104,22 +104,14 @@ export default function Footer() {
                 style={{ background: 'radial-gradient(circle, rgba(212,175,55,0.3), transparent)' }}
               />
               <img
-                src="/logo.jpg"
+                src="/logo.webp"
                 alt="KEMET VACATION"
                 loading="lazy"
                 width={64}
                 height={64}
-                className="h-14 w-auto rounded-xl relative z-10 shrink-0 object-contain"
+                className="h-14 w-auto relative z-10 shrink-0 object-contain"
                 style={{ filter: 'drop-shadow(0 0 12px rgba(212,175,55,0.4))' }}
               />
-              <div className="flex flex-col text-start relative z-10 select-none">
-                <span className="font-display font-black tracking-[0.16em] text-white text-xl leading-tight group-hover:text-gold-light transition-colors duration-300 uppercase">
-                  KEMET
-                </span>
-                <span className="font-sans font-bold tracking-[0.26em] text-gold text-xs leading-tight uppercase mt-0.5 group-hover:text-white transition-colors duration-300">
-                  VACATION
-                </span>
-              </div>
             </motion.button>
 
             <p className="text-white/40 text-sm leading-relaxed mb-6">
