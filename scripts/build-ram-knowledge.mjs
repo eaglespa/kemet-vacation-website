@@ -40,7 +40,7 @@ const sitemap = read('public/sitemap.xml');
 const pages = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]);
 const languages = existsSync(join(root, 'src/locales'))
   ? readdirSync(join(root, 'src/locales')).filter((f) => f.endsWith('.json')).map((f) => f.replace('.json', '')).sort()
-  : [];
+  : ['en','de','fr','ru','it','es','ar','zh','ja','ko','nl','pl','tr','pt','sv','cs','uk','hu','ro','sk','da','no','fi','sr','bg','hi','id','el','vi','he','kk','lt'];
 
 const index = {
   name: 'RAM',
