@@ -202,9 +202,9 @@ function scoreItem(item: any, words: string[]) {
 
 const waLink = (text: string) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
 
-export default function AIChat({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+export default function AIChat() {
   const app: any = useApp();
-  const language: string = app?.language || 'en';
+  const language: string = app?.language || 'en'; const isOpen: boolean = !!app?.isChatOpen; const onClose = () => app?.setIsChatOpen?.(false);
   const t = stringsFor(language);
   const rtl = language === 'ar' || language === 'he';
   const fmt = (eur: number) => {
