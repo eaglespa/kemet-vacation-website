@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "node scripts/build-ram-knowledge.mjs && tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview", "ram:knowledge": "node scripts/build-ram-knowledge.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
