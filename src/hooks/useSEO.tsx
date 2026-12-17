@@ -180,8 +180,8 @@ export function useSEO(cityName?: string, trip?: Trip) {
         {
           "@type": "ListItem",
           "position": 2,
-          "name": trip.city,
-          "item": `https://kemetvacation.com/city/${trip.city.toLowerCase().replace(/\s+/g, '-')}`
+          "name": ((trip as any).city || 'Egypt'),
+          "item": `https://kemetvacation.com/city/${((trip as any).city || 'Egypt').toLowerCase().replace(/\s+/g, '-')}`
         },
         {
           "@type": "ListItem",
