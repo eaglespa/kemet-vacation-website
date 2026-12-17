@@ -51,7 +51,7 @@ export function useSEO(cityName?: string, trip?: Trip) {
     "logo": "https://kemetvacation.com/logo.png",
     "image": "https://kemetvacation.com/logo.jpg",
     "description": description,
-    "telephone": "+201224278490",
+    "telephone": "+201065206833",
     "email": "info@kemetvacation.com",
     "priceRange": "$$",
     "address": {
