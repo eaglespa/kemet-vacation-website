@@ -22,7 +22,7 @@ const packagesList: any[] = firstArray(packagesModule);
 const transportList: any[] = firstArray(transportModule);
 const WA_NUMBER =
   String((whatsappNumbers as any)?.[0]?.number ?? (whatsappNumbers as any)?.[0] ?? '').replace(/\D/g, '') ||
-  '201000000000';
+  '201065206833';
 
 const LOCALES: Record<string, string> = {
   ar: 'ar-EG', bg: 'bg-BG', cs: 'cs-CZ', da: 'da-DK', de: 'de-DE', el: 'el-GR',
