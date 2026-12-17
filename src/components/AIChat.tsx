@@ -1,4 +1,5 @@
 // RAM — KEMET AI Concierge (free, no paid API, no secrets).
+
 // Knowledge: trips / packages / transportation / pages data from this
 // website's own code, plus a generated index (public/ram-knowledge.json)
 // rebuilt at build time and twice daily by GitHub Actions, and refreshed
