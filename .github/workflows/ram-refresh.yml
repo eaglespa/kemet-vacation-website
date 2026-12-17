@@ -1,0 +1,35 @@
+name: RAM knowledge refresh (twice daily)
+
+# Free scheduled refresh: rebuilds RAM's knowledge index from the website
+# data in this repo twice a day and commits it, which also triggers the
+# connected Cloudflare Pages deploy. No paid API and no secrets: the
+# built-in GITHUB_TOKEN is used.
+'on':
+  schedule:
+    - cron: '17 0,12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Rebuild RAM knowledge index from website data
+        run: node scripts/build-ram-knowledge.mjs
+      - name: Commit refreshed index
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/ram-knowledge.json
+          if git diff --cached --quiet; then
+            echo 'RAM knowledge already up to date.'
+          else
+            git commit -m 'RAM: twice-daily knowledge refresh'
+            git push
+          fi
