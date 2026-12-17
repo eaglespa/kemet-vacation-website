@@ -34,19 +34,19 @@ export default function SchemaMarkup() {
       "postalCode": "84511",
       "addressCountry": "EG"
     },
-    "telephone": "+201224278490",
+    "telephone": "+201065206833",
     "email": "hello@kemetvacation.com",
     "contactPoint": [
       {
         "@type": "ContactPoint",
-        "telephone": "+201224278490",
+        "telephone": "+201065206833",
         "contactType": "sales",
         "areaServed": ["EG", "US", "GB", "DE", "FR", "RU", "IT", "ES", "CH", "AT", "NL", "BE", "AE", "SA"],
         "availableLanguage": availableLanguage
       },
       {
         "@type": "ContactPoint",
-        "telephone": "+201133619446",
+        "telephone": "+201065206833",
         "contactType": "customer support",
         "areaServed": ["EG", "US", "GB", "DE", "FR", "RU", "IT", "ES", "CH", "AT", "NL", "BE", "AE", "SA"],
         "availableLanguage": availableLanguage
