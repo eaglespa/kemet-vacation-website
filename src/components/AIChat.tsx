@@ -390,7 +390,7 @@ export default function AIChat() {
       return;
     }
 
-    // Trip search over the full website trip data.
+    if (wantsBook && current.item && (parsedDate || parsedGuests || parsedHotel)) { setLead(current); askNextLead(current, s, lang); return; } // Trip search over the full website trip data.
     let ranked = (trips as any[])
       .map((item) => ({ item, score: scoreItem(item, words) }))
       .sort((a, b) => b.score - a.score || (b.item.rating || 0) - (a.item.rating || 0));
