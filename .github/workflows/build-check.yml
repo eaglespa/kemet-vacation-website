@@ -15,3 +15,4 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: ls -la dist | head -50
+      - run: npx --yes wrangler@latest deploy --dry-run --assets dist --name kemet-vacation-website --compatibility-date 2025-06-01
