@@ -53,27 +53,23 @@ export default function TransportationPage() {
   const { vehicle, totalPrice, originalPrice, discountPercent } = useMemo(() => {
     if (!selectedRoute) return { vehicle: 'Select Route', totalPrice: '-', originalPrice: 0, discountPercent: 0 };
 
-    let selectedVehicle = 'Sedan / Limo';
+    let selectedVehicle = 'Sedan (1–3 passengers · 1–3 bags)';
     let basePriceStr = selectedRoute.sedanPrice;
 
-    if (passengers > 30) {
-      selectedVehicle = 'Custom Fleet';
+    // Smallest vehicle that fits both the passengers and the bags.
+    const capacityNeeded = Math.max(passengers, bags);
+    if (capacityNeeded > 15) {
+      selectedVehicle = 'Bus (1–50 passengers · 1–50 bags)';
       basePriceStr = 'Price on Request';
-    } else if (passengers >= 9) {
-      selectedVehicle = 'Coaster Bus';
+    } else if (capacityNeeded > 8) {
+      selectedVehicle = 'Coaster (1–15 passengers · 1–15 bags)';
       basePriceStr = selectedRoute.coasterPrice || 'Price on Request';
-    } else if (passengers >= 4) {
-      selectedVehicle = 'Toyota Hiace';
+    } else if (capacityNeeded > 3) {
+      selectedVehicle = 'Toyota Hiace (1–8 passengers · 1–8 bags)';
       basePriceStr = selectedRoute.hiacePrice || 'Price on Request';
     } else {
-      // 1–3 passengers: bags determine vehicle
-      if (bags > 2) {
-        selectedVehicle = 'Toyota Hiace';
-        basePriceStr = selectedRoute.hiacePrice || 'Price on Request';
-      } else {
-        selectedVehicle = 'Sedan / Limo';
-        basePriceStr = selectedRoute.sedanPrice;
-      }
+      selectedVehicle = 'Sedan (1–3 passengers · 1–3 bags)';
+      basePriceStr = selectedRoute.sedanPrice;
     }
 
     let calculatedPrice = basePriceStr;
@@ -158,7 +154,7 @@ Thank you! I look forward to your confirmation. 🙏`;
     "@context": "https://schema.org",
     "@type": "TaxiService",
     "name": "KEMET VACATION — Private Chauffeur & Airport Transfers",
-    "description": "Premium private airport transfers, luxury chauffeured sedans, VIP Hiace, and coaster buses across Cairo, Hurghada, Luxor, Aswan, and Sharm El Sheikh.",
+    "description": "Premium private airport transfers, luxury chauffeured sedans, VIP Hiace, coaster buses, and buses across Cairo, Hurghada, Luxor, Aswan, and Sharm El Sheikh.",
     "provider": {
       "@type": "TravelAgency",
       "name": "KEMET VACATION",
@@ -182,7 +178,7 @@ Thank you! I look forward to your confirmation. 🙏`;
     <>
       <Helmet>
         <title>Private Airport Transfers & Luxury Fleet | KEMET VACATION</title>
-        <meta name="description" content="Book private chauffeured transfers across Egypt. Safe, air-conditioned luxury sedans, VIP Hiace vans, and coaster buses connecting Cairo, Hurghada, Luxor, Aswan, and Sharm El Sheikh." />
+        <meta name="description" content="Book private chauffeured transfers across Egypt. Safe, air-conditioned luxury sedans, VIP Hiace vans, coaster buses, and buses connecting Cairo, Hurghada, Luxor, Aswan, and Sharm El Sheikh." />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href={baseUrl} />
         <meta property="og:title" content="Private Airport Transfers & Luxury Fleet | KEMET VACATION" />
@@ -353,7 +349,7 @@ Thank you! I look forward to your confirmation. 🙏`;
                             aria-label="Select Number of Passengers"
                             className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 text-white outline-none focus:border-gold/50 transition-colors appearance-none cursor-pointer"
                           >
-                            {Array.from({ length: 35 }, (_, i) => i + 1).map(num => (
+                            {Array.from({ length: 50 }, (_, i) => i + 1).map(num => (
                               <option key={num} value={num} className="text-black">
                                 {num} {num === 1 ? 'Passenger' : 'Passengers'}
                               </option>
@@ -369,7 +365,7 @@ Thank you! I look forward to your confirmation. 🙏`;
                           aria-label="Select Number of Bags"
                           className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 text-white outline-none focus:border-gold/50 transition-colors appearance-none cursor-pointer"
                         >
-                          {Array.from({ length: 16 }, (_, i) => (
+                          {Array.from({ length: 51 }, (_, i) => (
                             <option key={i} value={i} className="text-black">{i} {i === 1 ? 'Bag' : 'Bags'}</option>
                           ))}
                         </select>
