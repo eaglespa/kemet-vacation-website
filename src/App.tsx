@@ -34,7 +34,7 @@ const FAQPage = lazy(() => import('@/pages/FAQPage'));
 const BlogPage = lazy(() => import('@/pages/BlogPage'));
 
 export default function App() {
-  const [phase, setPhase] = useState<'loading' | 'fading' | 'done'>('done');
+  const [phase, setPhase] = useState<'loading' | 'fading' | 'done'>(() => { try { return sessionStorage.getItem('hasSeenIntro') ? 'done' : 'loading'; } catch { return 'loading'; } });
 
   useEffect(() => {
     if (phase === 'done') return;
