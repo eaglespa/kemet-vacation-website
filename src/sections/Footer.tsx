@@ -307,8 +307,8 @@ export default function Footer() {
                 >
                   <Phone className="w-4 h-4 text-gold" />
                 </motion.div>
-                <a href="tel:+201224278490" className="text-white/40 hover:text-gold text-sm transition-colors">
-                  +20 122 427 8490
+                <a href="tel:+201065206833" className="text-white/40 hover:text-gold text-sm transition-colors">
+                  +20 106 520 6833
                 </a>
               </li>
               <li className="flex items-center gap-3 group">
@@ -361,11 +361,11 @@ export default function Footer() {
                   DESIGNED BY ROMERO'S STUDIOS
                 </motion.span>
                 <span className="text-xs tracking-widest font-bold transition-all duration-300 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 absolute text-white/90 text-center whitespace-nowrap drop-shadow-[0_0_10px_rgba(255,255,255,0.9)]">
-                  +20 122 427 8490 • +20 113 36 19 446
+                  +20 106 520 6833 • +20 106 520 6833
                 </span>
                 {/* Invisible spacer to maintain correct width so layout doesn't shift */}
                 <span className="text-xs tracking-widest font-bold invisible pointer-events-none whitespace-nowrap">
-                  +20 122 427 8490 • +20 113 36 19 446
+                  +20 106 520 6833 • +20 106 520 6833
                 </span>
               </motion.div>
             </div>
