@@ -1033,6 +1033,8 @@ export const EgyptMap: React.FC<EgyptMapProps> = ({ onSelectCity, selectedCity: 
                   <img
                     src={selectedLandmark.image}
                     alt={selectedLandmark.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent" />
@@ -1110,6 +1112,8 @@ export const EgyptMap: React.FC<EgyptMapProps> = ({ onSelectCity, selectedCity: 
                   <img
                     src={currentCity.image}
                     alt={currentCity.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />

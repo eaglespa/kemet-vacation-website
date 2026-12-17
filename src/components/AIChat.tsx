@@ -29,7 +29,7 @@ const WA_NUMBER = '201131312402';
 
 const LOCALES: Record<string, string> = {
   ar: 'ar-EG', bg: 'bg-BG', cs: 'cs-CZ', da: 'da-DK', de: 'de-DE', el: 'el-GR',
-  en: 'en-US', es: 'es-ES', fi: 'fi-FI', fr: 'fr-FR', he: 'he-IL', hi: 'hi-IN',
+  en: 'en-US', es: 'es-ES', fi: 'fi-FI', fr: 'fr-FR', hi: 'hi-IN',
   hu: 'hu-HU', id: 'id-ID', it: 'it-IT', ja: 'ja-JP', kk: 'kk-KZ', ko: 'ko-KR',
   lt: 'lt-LT', nl: 'nl-NL', no: 'nb-NO', pl: 'pl-PL', pt: 'pt-PT', ro: 'ro-RO',
   ru: 'ru-RU', sk: 'sk-SK', sr: 'sr-RS', sv: 'sv-SE', tr: 'tr-TR', uk: 'uk-UA',
@@ -67,7 +67,6 @@ const STR: Record<string, string[]> = {
   no: ["AI-concierge · KEMET","Hei, jeg er RAM, din KEMET AI-concierge. Fortell meg hva du elsker — hav, historie, ørken eller avslapning — så finner jeg den beste turen til beste pris.","Spør RAM om turer, priser, transport…","Bestill på WhatsApp","Se detaljer","Skal jeg reservere for deg? Oppgi dato, antall gjester og hotellnavn.","Perfekt, forespørselen din er klar. Trykk på WhatsApp, så bekrefter teamet vårt tilgjengelighet og sluttpris.","fra","per person","Her er mine beste anbefalinger:","Her er de beste transportalternativene:","Jeg søkte i turer, pakker og transport, men trenger flere detaljer. Prøv en destinasjon (Kairo, Luxor, Orange Bay), aktivitet (snorkling, safari) eller budsjettet ditt.","Lytter… snakk nå","Stemme støttes ikke i denne nettleseren — skriv meldingen din, så hjelper jeg likevel.","Lytt","Stopp","Estimert total","Dato","Gjester","Hotell","Hva er deres beste priser?","Anbefal meg den beste turen","Priser på flyplasstransfer","Jeg vil bestille en tur","Hvilken dato vil du dra?","Hvor mange gjester kommer?","Hva heter hotellet ditt?","Her er våre beste feriepakker:","På nett"],
   fi: ["AI-concierge · KEMET","Hei, olen RAM, KEMET AI-conciergesi. Kerro, mistä pidät — merestä, historiasta, aavikosta tai rentoutumisesta — niin löydän parhaan retken parhaaseen hintaan.","Kysy RAM:lta retkistä, hinnoista, kuljetuksista…","Varaa WhatsAppissa","Katso tiedot","Varaanko sinulle? Kerro päivämäärä, vieraiden määrä ja hotellin nimi.","Hienoa, pyyntösi on valmis. Napauta WhatsAppia, tiimimme vahvistaa saatavuuden ja lopullisen hinnan.","alkaen","henkilöltä","Tässä parhaat suositukseni:","Tässä parhaat kuljetusvaihtoehdot:","Hain retkiä, paketteja ja kuljetuksia, mutta tarvitsen lisää tietoja. Kokeile kohdetta (Kairo, Luxor, Orange Bay), aktiviteettia (snorklaus, safari) tai budjettiasi.","Kuuntelen… puhu nyt","Ääntä ei tueta tässä selaimessa — kirjoita viestisi, autan silti.","Kuuntele","Pysäytä","Arvioitu yhteensä","Päivämäärä","Vieraat","Hotelli","Mitkä ovat parhaat hintanne?","Suosittele minulle paras retki","Lentokenttäkuljetuksen hinnat","Haluan varata retken","Minä päivänä haluat lähteä?","Kuinka monta vierasta tulee?","Mikä on hotellisi nimi?","Tässä parhaat lomapakettimme:","Verkossa"],
   lt: ["AI konsjeržas · KEMET","Sveiki, aš RAM, jūsų KEMET AI konsjeržas. Pasakykite, ką mėgstate — jūrą, istoriją, dykumą ar poilsį — ir rasiu geriausią ekskursiją už geriausią kainą.","Klauskite RAM apie ekskursijas, kainas, transportą…","Rezervuoti WhatsApp","Žiūrėti detales","Rezervuoti jums? Nurodykite datą, svečių skaičių ir viešbučio pavadinimą.","Puiku, jūsų užklausa paruošta. Bakstelėkite WhatsApp, komanda patvirtins prieinamumą ir galutinę kainą.","nuo","asmeniui","Štai geriausios mano rekomendacijos:","Štai geriausi transporto variantai:","Ieškojau ekskursijų, paketų ir transporto, bet reikia daugiau detalių. Nurodykite kryptį (Kairas, Luksoras, Orange Bay), veiklą (nardymas su vamzdeliu, safaris) arba biudžetą.","Klausau… kalbėkite","Balsas šioje naršyklėje nepalaikomas — parašykite žinutę, vis tiek padėsiu.","Klausyti","Stop","Apytikslė suma","Data","Svečiai","Viešbutis","Kokios geriausios jūsų kainos?","Rekomenduokite geriausią ekskursiją","Oro uosto pervežimo kainos","Noriu rezervuoti ekskursiją","Kurią datą norite vykti?","Kiek svečių atvyks?","Kaip vadinasi jūsų viešbutis?","Štai geriausi mūsų atostogų paketai:","Prisijungęs"],
-  he: ["קונסיירז' AI · KEMET","שלום, אני RAM, קונסיירז' ה-AI של KEMET. ספרו לי מה אתם אוהבים — ים, היסטוריה, מדבר או רגיעה — ואמצא את הטיול הטוב ביותר במחיר הטוב ביותר.","שאלו את RAM על טיולים, מחירים, הסעות…","הזמינו בוואטסאפ","צפו בפרטים","להזמין עבורכם? ציינו תאריך, מספר אורחים ושם המלון.","מושלם, הבקשה מוכנה. הקישו על וואטסאפ והצוות יאשר זמינות ומחיר סופי.","החל מ","לאדם","הנה ההמלצות הטובות ביותר שלי:","הנה אפשרויות ההסעה הטובות ביותר:","חיפשתי בטיולים, בחבילות ובהסעות, אך דרושים עוד פרטים. נסו יעד (קהיר, לוקסור, Orange Bay), פעילות (שנורקלינג, ספארי) או תקציב.","מקשיב… דברו עכשיו","קול אינו נתמך בדפדפן זה — כתבו הודעה ואעזור בכל זאת.","האזינו","עצור","סה\"כ משוער","תאריך","אורחים","מלון","מה המחירים הטובים ביותר שלכם?","המליצו לי על הטיול הטוב ביותר","מחירי הסעה משדה התעופה","אני רוצה להזמין טיול","באיזה תאריך תרצו לצאת?","כמה אורחים יבואו?","מה שם המלון שלכם?","הנה חבילות החופשה הטובות ביותר שלנו:","מחובר"],
   hi: ["AI कंसीयर्ज · KEMET","नमस्ते, मैं RAM हूँ, आपका KEMET AI कंसीयर्ज। बताइए आपको क्या पसंद है — समुद्र, इतिहास, रेगिस्तान या आराम — और मैं सबसे अच्छी यात्रा सबसे अच्छे दाम पर खोजूँगा।","RAM से यात्राओं, कीमतों, परिवहन के बारे में पूछें…","WhatsApp पर बुक करें","विवरण देखें","क्या मैं आपके लिए बुक करूँ? तारीख, मेहमानों की संख्या और होटल का नाम बताइए।","बढ़िया, आपका अनुरोध तैयार है। WhatsApp दबाएँ, हमारी टीम उपलब्धता और अंतिम कीमत की पुष्टि करेगी।","से शुरू","प्रति व्यक्ति","ये मेरी सबसे अच्छी सिफ़ारिशें हैं:","ये सबसे अच्छे परिवहन विकल्प हैं:","मैंने यात्राएँ, पैकेज और परिवहन खोजे, पर थोड़ी और जानकारी चाहिए। गंतव्य (काहिरा, लक्सर, Orange Bay), गतिविधि (स्नॉर्कलिंग, सफ़ारी) या बजट बताइए।","सुन रहा हूँ… अब बोलिए","इस ब्राउज़र में आवाज़ समर्थित नहीं है — संदेश लिखिए, मैं फिर भी मदद करूँगा।","सुनें","रोकें","अनुमानित कुल","तारीख","मेहमान","होटल","आपकी सबसे अच्छी कीमतें क्या हैं?","मुझे सबसे अच्छी यात्रा सुझाइए","एयरपोर्ट ट्रांसफ़र की कीमतें","मैं यात्रा बुक करना चाहता हूँ","आप किस तारीख को जाना चाहेंगे?","कितने मेहमान आएँगे?","आपके होटल का नाम क्या है?","ये हमारे सबसे अच्छे हॉलिडे पैकेज हैं:","ऑनलाइन"],
   id: ["Concierge AI · KEMET","Halo, saya RAM, concierge AI KEMET Anda. Beri tahu saya yang Anda sukai — laut, sejarah, gurun, atau relaksasi — dan saya akan menemukan tur terbaik dengan harga terbaik.","Tanya RAM tentang tur, harga, transportasi…","Pesan via WhatsApp","Lihat detail","Saya pesankan untuk Anda? Beri tahu tanggal, jumlah tamu, dan nama hotel.","Sempurna, permintaan Anda siap. Ketuk WhatsApp dan tim kami akan mengonfirmasi ketersediaan dan harga akhir.","mulai","per orang","Ini rekomendasi terbaik saya:","Ini pilihan transportasi terbaik:","Saya mencari tur, paket, dan transportasi, tetapi perlu detail lebih. Coba tujuan (Kairo, Luxor, Orange Bay), aktivitas (snorkeling, safari), atau anggaran Anda.","Mendengarkan… silakan bicara","Suara tidak didukung di browser ini — ketik pesan Anda, saya tetap membantu.","Dengarkan","Berhenti","Perkiraan total","Tanggal","Tamu","Hotel","Berapa harga terbaik Anda?","Rekomendasikan tur terbaik untuk saya","Harga transfer bandara","Saya ingin memesan tur","Tanggal berapa Anda ingin pergi?","Berapa tamu yang ikut?","Apa nama hotel Anda?","Ini paket liburan terbaik kami:","Online"],
   ja: ["AIコンシェルジュ · KEMET","こんにちは、RAMです。KEMETのAIコンシェルジュです。海、歴史、砂漠、リラックスなどお好みを教えてください。最高のツアーを最良の価格でお探しします。","RAMにツアー、料金、送迎について聞く…","WhatsAppで予約","詳細を見る","ご予約しましょうか？日付、人数、ホテル名を教えてください。","完璧です。リクエストの準備ができました。WhatsAppをタップすると、チームが空き状況と最終料金を確認します。","〜から","1名あたり","おすすめはこちらです：","最適な送迎オプションはこちらです：","ツアー、パッケージ、送迎を検索しましたが、もう少し詳しく教えてください。目的地（カイロ、ルクソール、Orange Bay）、アクティビティ（シュノーケリング、サファリ）、または予算をお試しください。","聞いています…話してください","このブラウザでは音声がサポートされていません。メッセージを入力してください。お手伝いします。","聞く","停止","推定合計","日付","ゲスト","ホテル","最良の料金を教えてください","最高のツアーをおすすめしてください","空港送迎の料金","ツアーを予約したいです","いつ行きたいですか？","何名様ですか？","ホテル名を教えてください","最高のホリデーパッケージはこちらです：","オンライン"],
@@ -75,6 +74,40 @@ const STR: Record<string, string[]> = {
   ko: ["AI 컨시어지 · KEMET","안녕하세요, 저는 RAM, KEMET AI 컨시어지입니다. 바다, 역사, 사막, 휴식 중 좋아하는 것을 알려주시면 최고의 투어를 최고의 가격에 찾아드리겠습니다.","RAM에게 투어, 가격, 교통을 물어보세요…","WhatsApp으로 예약","자세히 보기","예약해 드릴까요? 날짜, 인원, 호텔 이름을 알려주세요.","완벽합니다. 요청이 준비됐습니다. WhatsApp을 누르면 팀이 가능 여부와 최종 가격을 확인해 드립니다.","부터","1인당","최고의 추천입니다:","최고의 교통 옵션입니다:","투어, 패키지, 교통을 검색했지만 조금 더 자세한 정보가 필요합니다. 목적지(카이로, 룩소르, Orange Bay), 활동(스노클링, 사파리) 또는 예산을 알려주세요.","듣고 있습니다… 말씀하세요","이 브라우저에서는 음성이 지원되지 않습니다. 메시지를 입력하시면 도와드리겠습니다.","듣기","중지","예상 총액","날짜","인원","호텔","최고의 가격을 알려주세요","최고의 투어를 추천해 주세요","공항 픽업 가격","투어를 예약하고 싶습니다","언제 가고 싶으세요?","몇 명이 함께하나요?","호텔 이름이 무엇인가요?","최고의 휴가 패키지입니다:","온라인"],
   vi: ["Concierge AI · KEMET","Xin chào, tôi là RAM, concierge AI của KEMET. Hãy cho tôi biết bạn thích gì — biển, lịch sử, sa mạc hay thư giãn — tôi sẽ tìm tour tốt nhất với giá tốt nhất.","Hỏi RAM về tour, giá, phương tiện…","Đặt qua WhatsApp","Xem chi tiết","Tôi đặt cho bạn nhé? Cho tôi biết ngày, số khách và tên khách sạn.","Hoàn hảo, yêu cầu của bạn đã sẵn sàng. Nhấn WhatsApp, đội ngũ sẽ xác nhận tình trạng và giá cuối.","từ","mỗi người","Đây là gợi ý tốt nhất của tôi:","Đây là lựa chọn phương tiện tốt nhất:","Tôi đã tìm tour, gói và phương tiện nhưng cần thêm chi tiết. Thử điểm đến (Cairo, Luxor, Orange Bay), hoạt động (lặn ống thở, safari) hoặc ngân sách.","Đang nghe… hãy nói","Giọng nói không được hỗ trợ trên trình duyệt này — hãy nhập tin nhắn, tôi vẫn giúp bạn.","Nghe","Dừng","Tổng ước tính","Ngày","Khách","Khách sạn","Giá tốt nhất của bạn là bao nhiêu?","Gợi ý tour tốt nhất cho tôi","Giá đưa đón sân bay","Tôi muốn đặt tour","Bạn muốn đi ngày nào?","Bao nhiêu khách sẽ đi?","Tên khách sạn của bạn là gì?","Đây là gói kỳ nghỉ tốt nhất của chúng tôi:","Trực tuyến"],
   zh: ["AI 礼宾 · KEMET","您好，我是 RAM，您的 KEMET AI 礼宾。告诉我您喜欢什么——大海、历史、沙漠或放松——我会为您找到最佳行程和最优价格。","向 RAM 询问行程、价格、交通…","通过 WhatsApp 预订","查看详情","需要我为您预订吗？请告诉我日期、人数和酒店名称。","太好了，您的请求已准备好。点击 WhatsApp，我们的团队将确认名额和最终价格。","起","每人","这是我为您精选的最佳推荐：","这是我找到的最佳交通选项：","我搜索了所有行程、套餐和交通，但需要更多细节。请尝试目的地（开罗、卢克索、Orange Bay）、活动（浮潜、沙漠探险）或您的预算。","正在聆听…请说话","此浏览器不支持语音——请打字留言，我仍会帮助您。","收听","停止","预估总价","日期","人数","酒店","你们的最优价格是多少？","为我推荐最佳行程","机场接送价格","我想预订行程","您想哪天出发？","有多少位客人？","您的酒店叫什么名字？","这是我们最佳的度假套餐：","在线"],
+};
+// Distinct from "voice unsupported": the browser has voice, the mic is blocked.
+const MIC_DENIED: Record<string, string> = {
+  en: 'Microphone permission was denied — please allow the microphone, or type your message.',
+  de: 'Mikrofonzugriff wurde verweigert — bitte erlauben Sie das Mikrofon oder schreiben Sie Ihre Nachricht.',
+  es: 'Permiso de micrófono denegado: permita el micrófono o escriba su mensaje.',
+  fr: "Autorisation du microphone refusée — autorisez le microphone ou écrivez votre message.",
+  it: 'Permesso microfono negato: consenti il microfono o scrivi il tuo messaggio.',
+  pt: 'Permissão do microfone negada — permita o microfone ou escreva a sua mensagem.',
+  nl: 'Microfoontoegang geweigerd — sta de microfoon toe of typ uw bericht.',
+  ru: 'Доступ к микрофону запрещён — разрешите микрофон или напишите сообщение.',
+  ar: 'تم رفض إذن الميكروفون — اسمح بالميكروفون أو اكتب رسالتك.',
+  pl: 'Odmówiono dostępu do mikrofonu — zezwól na mikrofon lub napisz wiadomość.',
+  tr: 'Mikrofon izni reddedildi — mikrofona izin verin veya mesajınızı yazın.',
+  uk: 'Доступ до мікрофона заборонено — дозвольте мікрофон або напишіть повідомлення.',
+  cs: 'Přístup k mikrofonu byl odepřen — povolte mikrofon, nebo napište zprávu.',
+  sk: 'Prístup k mikrofónu bol odmietnutý — povoľte mikrofón, alebo napíšte správu.',
+  hu: 'A mikrofonhozzáférés megtagadva — engedélyezze a mikrofont, vagy írja le üzenetét.',
+  ro: 'Accesul la microfon a fost refuzat — permiteți microfonul sau scrieți mesajul.',
+  bg: 'Достъпът до микрофона е отказан — разрешете микрофона или напишете съобщение.',
+  sr: 'Pristup mikrofonu je odbijen — dozvolite mikrofon ili napišite poruku.',
+  el: 'Η πρόσβαση στο μικρόφωνο απορρίφθηκε — επιτρέψτε το μικρόφωνο ή γράψτε το μήνυμά σας.',
+  da: 'Mikrofonadgang blev afvist — tillad mikrofonen, eller skriv din besked.',
+  sv: 'Mikrofonåtkomst nekades — tillåt mikrofonen eller skriv ditt meddelande.',
+  no: 'Mikrofontilgang ble avvist — tillat mikrofonen, eller skriv meldingen din.',
+  fi: 'Mikrofonin käyttö estettiin — salli mikrofoni tai kirjoita viestisi.',
+  lt: 'Prieiga prie mikrofono atmesta — leiskite mikrofoną arba parašykite žinutę.',
+  hi: 'माइक्रोफ़ोन की अनुमति अस्वीकार हुई — कृपया माइक्रोफ़ोन की अनुमति दें या संदेश लिखें।',
+  id: 'Izin mikrofon ditolak — izinkan mikrofon, atau ketik pesan Anda.',
+  ja: 'マイクの許可が拒否されました。マイクを許可するか、メッセージを入力してください。',
+  kk: 'Микрофонға рұқсат берілмеді — микрофонды рұқсат етіңіз немесе хабарлама жазыңыз.',
+  ko: '마이크 권한이 거부되었습니다. 마이크를 허용하거나 메시지를 입력하세요.',
+  vi: 'Quyền micro bị từ chối — hãy cho phép micro hoặc nhập tin nhắn.',
+  zh: '麦克风权限被拒绝——请允许使用麦克风，或打字留言。',
 };
 const stringsFor = (lang: string) => STR[lang] || STR.en;
 
@@ -85,12 +118,15 @@ const PAGES: Array<[string, string]> = [
 ];
 
 const tokens = (s: string) => norm(s).split(' ').filter((w) => w.length > 2);
+// Intent regexes run on raw text AND accent-stripped norm(q): accents
+// (pl "poleć", fr "aéroport", cs "letiště") must not kill an intent.
+const intentTest = (re: RegExp, q: string) => re.test(q) || re.test(norm(q));
 
 // Multilingual concept keywords -> words used in the website data.
 const CONCEPTS: Record<string, string[]> = {
-  snorkel: ['snorkel', 'snorkeling', 'schnorcheln', 'esnorquel', 'снорклинг', 'سنوركل', 'snorkelen', 'šnorchlování', 'sznorkelezés', 'snorklare', 'šnorchlovanie', 'nardymas su vamzdeliu', 'snorkling', 'шнорхелинг'],
-  diving: ['diving', 'dive', 'tauchen', 'buceo', 'plongee', 'дайвинг', 'غوص', 'duiken', 'potápění', 'nurkování', 'potápanie', 'nardymas', 'dykking', 'гмуркане'],
-  safari: ['safari', 'desert', 'wuste', 'desierto', 'desert', 'пустыня', 'صحراء', 'woestijn', 'poušť', 'sivatag', 'quad', 'buggy', 'camel', 'kamel', 'púšť', 'dykuma', 'ørken', 'пустиня', 'ťava', 'kupra'],
+  snorkel: ['snorkel', 'snorkeling', 'schnorcheln', 'esnorquel', 'снорклинг', 'سنوركل', 'snorkelen', 'šnorchlování', 'sznorkelezés', 'snorklare', 'šnorchlovanie', 'nardymas su vamzdeliu', 'snorkling', 'шнорхелинг', 'снорклінг', 'シュノーケリング', '浮潜', '스노클링', 'स्नॉर्कलिंग', 'σνόρκελινγκ', 'şnorkel'],
+  diving: ['diving', 'dive', 'tauchen', 'buceo', 'plongee', 'дайвинг', 'غوص', 'duiken', 'potápění', 'nurkování', 'potápanie', 'nardymas', 'dykking', 'гмуркане', 'дайвінг', 'ダイビング', '潜水', '다이빙', 'गोताखोरी', 'κατάδυση', 'сүңгу'],
+  safari: ['safari', 'desert', 'wuste', 'desierto', 'desert', 'пустыня', 'صحراء', 'woestijn', 'poušť', 'sivatag', 'quad', 'buggy', 'camel', 'kamel', 'púšť', 'dykuma', 'ørken', 'пустиня', 'ťava', 'kupra', 'сафарі', 'サファリ', '사파리', 'सफ़ारी', 'σαφάρι', '沙漠'],
   culture: ['culture', 'history', 'historical', 'pyramid', 'pyramiden', 'piramides', 'museum', 'temple', 'tempel', 'история', 'пирамиды', 'أهرامات', 'تاريخ', 'geschiedenis', 'historia', 'storia', 'história', 'pyramídy', 'istorija', 'piramides', 'historie', 'pyramider', 'история', 'пирамиди', 'храм'],
   cruise: ['cruise', 'nile', 'nil', 'crucero', 'croisiere', 'круиз', 'нил', 'رحلة نيلية', 'crociera', 'rejs'],
   island: ['island', 'insel', 'isla', 'ile', 'остров', 'جزيرة', 'eiland', 'ostrov', 'sziget', 'boat', 'boot', 'barco', 'bateau', 'yacht', 'sala', 'øy', 'остров', 'loď', 'valtis', 'båt', 'лодка'],
@@ -119,8 +155,8 @@ type Msg = {
 };
 
 const parseGuests = (q: string) => {
-  const m = q.match(/(\d{1,2})\s*(guests?|people|persons?|adults?|pax|gäste|gaste|huéspedes|huespedes|invités|invites|ospiti|hóspedes|hospedes|gasten|гостей|гости|ضيوف|أشخاص|gości|gosci|misafir|hostů|hostu|hostí|hosti|hostia|svečių|sveciu|svečiai|sveciai|vendég|vendeg|oaspeți|oaspeti|гости|gosti|επισκέπτες|gæster|gaester|gäster|gaster|gjester|vierasta|svečių|sveciu|אורחים|मेहमान|tamu|ゲスト|қонақ|명|khách|人)/i)
-    || q.match(/(?:for|für|fur|para|pour|per|voor|для|لـ|dla|için|icin|pro|számára|pentru|за|για|til|för|for|varten|dėl|del|עבור|के लिए|untuk|名|үшін|cho|位)\s*(\d{1,2})\b/i);
+  const m = q.match(/(\d{1,2})\s*(guests?|people|persons?|adults?|pax|gäste|gaste|huéspedes|huespedes|invités|invites|ospiti|hóspedes|hospedes|gasten|гостей|гости|ضيوف|أشخاص|gości|gosci|misafir|hostů|hostu|hostí|hosti|hostia|svečių|sveciu|svečiai|sveciai|vendég|vendeg|oaspeți|oaspeti|гости|gosti|επισκέπτες|gæster|gaester|gäster|gaster|gjester|vierasta|svečių|sveciu|मेहमान|tamu|ゲスト|қонақ|명|khách|人)/i)
+    || q.match(/(?:for|für|fur|para|pour|per|voor|для|لـ|dla|için|icin|pro|számára|pentru|за|για|til|för|for|varten|dėl|del|के लिए|untuk|名|үшін|cho|位)\s*(\d{1,2})\b/i);
   return m ? Number(m[1]) : undefined;
 };
 const parseDate = (q: string) => {
@@ -139,17 +175,17 @@ const parseDate = (q: string) => {
       return `${day ? day + ' ' : ''}${mo}`;
     }
   }
-  const tomorrow = q.match(/tomorrow|morgen|mañana|manana|demain|domani|amanhã|amanha|завтра|غدًا|غدا|jutro|yarın|yarin|zítra|zitra|zajtra|holnap|mâine|maine|утре|сутра|αύριο|i morgen|imorgon|huomenna|rytoj|מחר|कल|besok|明日|ертең|내일|ngày mai|明天/i);
+  const tomorrow = q.match(/tomorrow|morgen|mañana|manana|demain|domani|amanhã|amanha|завтра|غدًا|غدا|jutro|yarın|yarin|zítra|zitra|zajtra|holnap|mâine|maine|утре|сутра|αύριο|i morgen|imorgon|huomenna|rytoj|कल|besok|明日|ертең|내일|ngày mai|明天/i);
   if (tomorrow) return tomorrow[0];
   return undefined;
 };
 const parseHotel = (q: string) => {
-  const m = q.match(/(?:hotel|hôtel|отель|فندق|hotelul|хотел|ξενοδοχείο|hotell|hotelli|viešbutis|מלון|होटल|ホテル|қонақүй|호텔|khách sạn|酒店)\s*[:\-]?\s+(.{2,60})$/i)
-    || q.match(/(?:staying at|stay at|wohne im|alojado en|logé à|alloggio al|hospedado no|verblijf in|жив[уё]м? в|نقيم في|mieszkam w|kalıyorum|bydlím v|bývam v|byvam v|lakom|stau la|отседнали в|настанени в|apsistoję|apsistojau|boravim u|μένω στο|bor på|bor på|asun|apsistoję|מתאכסנים ב|रह रहे हैं|menginap di|滞在|тұрамын|숙박|ở tại|住在)\s+(.{2,60})$/i);
+  const m = q.match(/(?:hotel|hôtel|отель|فندق|hotelul|хотел|ξενοδοχείο|hotell|hotelli|viešbutis|होटल|ホテル|қонақүй|호텔|khách sạn|酒店)\s*[:\-]?\s+(.{2,60})$/i)
+    || q.match(/(?:staying at|stay at|wohne im|alojado en|logé à|alloggio al|hospedado no|verblijf in|жив[уё]м? в|نقيم في|mieszkam w|kalıyorum|bydlím v|bývam v|byvam v|lakom|stau la|отседнали в|настанени в|apsistoję|apsistojau|boravim u|μένω στο|bor på|bor på|asun|apsistoję|रह रहे हैं|menginap di|滞在|тұрамын|숙박|ở tại|住在)\s+(.{2,60})$/i);
   return m ? m[1].replace(/[.!?]+$/, '').trim() : undefined;
 };
 const parseBudget = (q: string) => {
-  const m = q.match(/(?:under|below|max|maximum|budget|up to|najviac|daugiausiai|maks|най-много|bis|unter|hasta|jusqu|fino a|até|ate|tot|до|حتى|do|en fazla|do|alatt|până la|pana la|до|μέχρι|op til|upp till|inntil|alle|iki|עד|तक|hingga|まで|дейін|까지|dưới|以下)\s*€?\s*(\d{2,4})/i)
+  const m = q.match(/(?:under|below|max|maximum|budget|up to|najviac|daugiausiai|maks|най-много|bis|unter|hasta|jusqu|fino a|até|ate|tot|до|حتى|do|en fazla|do|alatt|până la|pana la|до|μέχρι|op til|upp till|inntil|alle|iki|तक|hingga|まで|дейін|까지|dưới|以下)\s*€?\s*(\d{2,4})/i)
     || q.match(/€\s*(\d{2,4})/) || q.match(/(\d{2,4})\s*(€|eur|euro)/i);
   return m ? Number(m[1]) : undefined;
 };
@@ -176,7 +212,7 @@ export default function AIChat() {
   const app: any = useApp();
   const language: string = app?.language || 'en'; const isOpen: boolean = !!app?.isChatOpen; const onClose = () => app?.setIsChatOpen?.(false);
   const t = stringsFor(language);
-  const rtl = language === 'ar' || language === 'he';
+  const rtl = language === 'ar';
   // Exact EUR price from the website data — never converted or rounded in RAM.
   const fmt = (eur: number) => `€${eur}`;
   const [messages, setMessages] = useState<Msg[]>([]);
@@ -195,10 +231,15 @@ export default function AIChat() {
   const speakingRef = useRef<number | null>(null);
   const speakTokenRef = useRef(0);
   const leadRef = useRef<Lead>({});
+  const leadLangRef = useRef<string | null>(null);
   const awaitingRef = useRef<typeof awaiting>(null);
   leadRef.current = lead;
   awaitingRef.current = awaiting;
 
+  const ttsSupported = useMemo(
+    () => typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined',
+    [],
+  );
   const speechSupported = useMemo(
     () => typeof window !== 'undefined' && !!((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition),
     [],
@@ -269,23 +310,40 @@ export default function AIChat() {
   const speak = (msg: Msg) => {
     try {
       const synth = window.speechSynthesis;
-      if (!synth) return;
+      if (!synth || typeof SpeechSynthesisUtterance === 'undefined') return;
       if (speakingRef.current === msg.id) { speakTokenRef.current++; synth.cancel(); setSpeaking(null); return; }
       const token = ++speakTokenRef.current;
       synth.cancel();
       const clean = msg.text.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, '').replace(/https?:\/\/\S+/g, '');
-      const utter = new SpeechSynthesisUtterance(clean);
-      utter.lang = LOCALES[msg.lang] || 'en-US';
-      utter.rate = 0.98;
-      utter.onend = () => { if (token === speakTokenRef.current) setSpeaking(null); };
-      utter.onerror = () => { if (token === speakTokenRef.current) setSpeaking(null); };
+      const locale = LOCALES[msg.lang] || 'en-US';
+      // Chunk long answers: Chrome cuts a single utterance after ~15s.
+      const chunks: string[] = [];
+      for (const part of clean.split(/(?<=[.!?。！？])\s+|\n+/)) {
+        let rest = part.trim();
+        while (rest.length > 180) {
+          const cut = rest.lastIndexOf(' ', 180);
+          chunks.push(rest.slice(0, cut > 60 ? cut : 180));
+          rest = rest.slice(cut > 60 ? cut + 1 : 180).trim();
+        }
+        if (rest) chunks.push(rest);
+      }
+      if (!chunks.length) return;
       const start = () => {
         if (token !== speakTokenRef.current) return;
         const voices = voicesRef.current.length ? voicesRef.current : synth.getVoices();
-        const voice = pickVoice(voices, msg.lang, utter.lang);
-        if (voice) utter.voice = voice as SpeechSynthesisVoice;
+        const voice = pickVoice(voices, msg.lang, locale);
         setSpeaking(msg.id);
-        synth.speak(utter);
+        chunks.forEach((chunk, i) => {
+          const utter = new SpeechSynthesisUtterance(chunk);
+          utter.lang = locale;
+          utter.rate = 0.98;
+          if (voice) utter.voice = voice as SpeechSynthesisVoice;
+          if (i === chunks.length - 1) {
+            utter.onend = () => { if (token === speakTokenRef.current) setSpeaking(null); };
+          }
+          utter.onerror = () => { if (token === speakTokenRef.current) setSpeaking(null); };
+          synth.speak(utter);
+        });
       };
       const loaded = synth.getVoices();
       if (loaded.length) { voicesRef.current = loaded; start(); return; }
@@ -317,6 +375,7 @@ export default function AIChat() {
       .filter(Boolean).join('\n');
 
   const askNextLead = (l: Lead, s: string[], lang: string, prefix = '') => {
+    leadLangRef.current = lang;
     if (!l.date) { setAwaiting('date'); pushBot(`${prefix}${s[24]}`, lang); return; }
     if (!l.guests) { setAwaiting('guests'); pushBot(`${prefix}${s[25]}`, lang); return; }
     if (!l.hotel) { setAwaiting('hotel'); pushBot(`${prefix}${s[26]}`, lang); return; }
@@ -330,7 +389,9 @@ export default function AIChat() {
   const answer = (raw: string) => {
     const q = raw.trim();
     if (!q) return;
-    const lang = detectLanguage(q, language);
+    // Mid lead-flow, keep RAM's questions in the conversation language even
+    // if a hotel name scores as another language.
+    const lang = awaitingRef.current && leadLangRef.current ? leadLangRef.current : detectLanguage(q, language);
     const s = stringsFor(lang);
     const words = expand(q);
     const n = ' ' + norm(q) + ' ';
@@ -356,17 +417,22 @@ export default function AIChat() {
       return;
     }
 
-    const wantsTransport = /transport|transfer|airport|flughafen|aeropuerto|aeroport|трансфер|аэропорт|مطار|نقل|luchthaven|lotnisko|letiste|letisko|reptér|aeroport|летище|oro uostas|flyplass|aerodrom|prevoz|pervezimas|αεροδρόμιο|μεταφορά|lufthavn|flygplats|flyplass|lentokenttä|oro uostas|שדה תעופה|एयरपोर्ट|bandara|空港|әуежай|공항|sân bay|机场|taxi|bus|car hire|private car/i.test(q);
-    const wantsPackage = /package|paket|paquete|forfait|pacchetto|pacote|pakket|пакет|باقة|pakiet|paket|balíček|balicek|csomag|pachet|пакет|πακέτο|pakke|paket|paketti|paketas|feriepakke|atostogu paketas|חבילה|पैकेज|paket|パッケージ|пакет|패키지|gói|套餐|holiday|urlaub|vacaciones|vacances|vacanza|ferias|vakantie|отпуск|عطلة|wakacje|tatil|dovolená|nyaralás|vacanță|почивка|odmor|διακοπές|ferie|semester|ferie|loma|atostogos|חופשה|छुट्टी|liburan|休暇|демалыс|휴가|kỳ nghỉ|假期/i.test(q);
-    const wantsBook = /book|reserve|reserv|buchen|reservar|réserver|reserver|prenot|reservar|boeken|забронир|бронь|احجز|حجز|rezerw|rezervasyon|rezervovat|rezervovať|rezervuoti|bestill|foglal|rezerv|резервир|rezerviš|želim|zelim|κράτηση|booke|boka|bestill|varaa|rezervuoti|הזמין|बुक|pesan|予約|брондау|예약|đặt|预订/i.test(q);
-    const wantsPrice = /price|cost|how much|preis|kosten|wie viel|precio|cuanto|cuánto|prix|combien|prezzo|quanto|custa|quanto custa|prijs|hoeveel|цена|сколько|стоит|سعر|كم|cena|ile|fiyat|ne kadar|cena|kolik|koľko|kolko|ár|mennyibe|preț|pret|cât|cat|цена|цени|колко|cena|cene|koliko|kaina|kainos|kiek|hvor mye|τιμή|πόσο|pris|hvor meget|pris|hur mycket|pris|hvor mye|hinta|paljonko|kaina|kiek|מחיר|כמה|कीमत|कितना|harga|berapa|料金|いくら|баға|қанша|가격|얼마|giá|bao nhiêu|价格|多少钱/i.test(q);
+    const wantsTransport = intentTest(/transport|transfer|airport|flughafen|aeropuerto|aeroport|трансфер|аэропорт|مطار|نقل|luchthaven|lotnisko|letiste|letisko|reptér|aeroport|летище|oro uostas|flyplass|aerodrom|prevoz|pervezimas|αεροδρόμιο|αεροδρομ|μεταφορά|lufthavn|flygplats|flyplass|lentokenttä|oro uostas|oro uost|pervež|pervez|aéroport|letišt|letist|letisk|аеропорт|lotnisk|एयरपोर्ट|bandara|空港|әуежай|공항|sân bay|机场|taxi|bus|car hire|private car/i, q);
+    const wantsPackage = intentTest(/package|paket|paquete|forfait|pacchetto|pacote|pakket|пакет|باقة|pakiet|paket|balíček|balicek|csomag|pachet|пакет|πακέτο|pakke|paket|paketti|paketas|feriepakke|atostogu paketas|पैकेज|paket|パッケージ|пакет|패키지|gói|套餐|holiday|urlaub|vacaciones|vacances|vacanza|ferias|vakantie|отпуск|عطلة|wakacje|tatil|dovolená|nyaralás|vacanță|почивка|odmor|διακοπές|ferie|semester|ferie|loma|atostogos|छुट्टी|liburan|休暇|демалыс|휴가|kỳ nghỉ|假期/i, q);
+    const wantsBook = intentTest(/book|reserve|reserv|buchen|reservar|réserver|reserver|prenot|reservar|boeken|забронир|бронь|احجز|حجز|rezerw|rezervasyon|rezervovat|rezervovať|rezervuoti|bestill|foglal|rezerv|резервир|rezerviš|želim|zelim|κράτηση|booke|boka|bestill|varaa|varata|varaan|rezervuoti|заброню|κλείσ|κρατήσ|बुक|pesan|memesan|予約|брондау|бронда|예약|đặt|预订/i, q);
+    const wantsPrice = intentTest(/price|cost|how much|preis|kosten|wie viel|precio|cuanto|cuánto|prix|combien|prezzo|prezzi|quanto|custa|quanto custa|prijs|hoeveel|цена|цены|цену|сколько|стоит|سعر|كم|cena|ile|fiyat|ne kadar|cena|kolik|koľko|kolko|ár|mennyibe|preț|pret|cât|cat|цена|цени|колко|cena|cene|koliko|kaina|kainos|kiek|hvor mye|τιμή|πόσο|pris|hvor meget|pris|hur mycket|pris|hvor mye|hinta|paljonko|kaina|kiek|कीमत|कितना|harga|berapa|料金|いくら|баға|қанша|가격|얼마|giá|bao nhiêu|价格|多少钱|preços|preco|prijzen|ceny|cenę|ціни|ціна|скільки|τιμ|أسعار|السعر/i, q);
     const budget = parseBudget(q);
 
     if (wantsTransport) {
       const ranked = transportList
         .map((item) => ({ item, score: scoreItem(item, words) }))
         .sort((a, b) => b.score - a.score);
-      const best = (ranked[0]?.score > 0 ? ranked.filter((r) => r.score > 0) : ranked).slice(0, 4);
+      // Generic "airport transfer" matches no place: show airport routes,
+      // not whatever routes happen to be first in the data.
+      const airportRoutes = ranked.filter((r) => /airport/i.test(`${r.item.from} ${r.item.to}`));
+      const best = (ranked[0]?.score > 0
+        ? ranked.filter((r) => r.score > 0)
+        : airportRoutes.length ? airportRoutes : ranked).slice(0, 4);
       const lines = best.map(({ item }) => transportLine(item));
       const first = best[0]?.item;
       if (first) { current.item = `${first.from} → ${first.to}`; setLead(current); }
@@ -406,12 +472,12 @@ export default function AIChat() {
       if (within.length) ranked = within;
     }
     const matched = ranked.filter((r) => r.score > 1.5);
-    const isCheapAsk = words.includes('cheap') || /best price|cheapest|lowest|günstig|gunstig|barato|pas cher|дешев|أرخص|goedkoop|najtań|nejlevn|najlacn|legolcsó|cel mai ieftin|най-евтин|najjeftin|pigiausi|billigste|φθην|billig|billigast|billigst|halvin|pigiausi|הזול|सस्ता|termurah|最安|ең арзан|가장 저렴|rẻ nhất|最便宜/i.test(q);
+    const isCheapAsk = words.includes('cheap') || intentTest(/best price|cheapest|lowest|günstig|gunstig|barato|pas cher|дешев|أرخص|goedkoop|najtań|nejlevn|najlacn|legolcsó|cel mai ieftin|най-евтин|najjeftin|pigiausi|billigste|φθην|billig|billigast|billigst|halvin|pigiausi|सस्ता|termurah|最安|ең арзан|가장 저렴|rẻ nhất|最便宜/i, q);
     let chosen = matched.slice(0, 3).map((r) => r.item);
     if (!chosen.length && (wantsPrice || isCheapAsk)) {
       chosen = [...(trips as any[])].sort((a, b) => a.price - b.price).slice(0, 3);
     }
-    if (!chosen.length && /best|recommend|top|popular|beliebt|empfehl|recom|conseil|consigl|aanbevel|рекоменд|أفضل|رشح|polec|öner|doporuč|odporúč|odporuc|ajánl|recomand|препоръч|preporuč|προτείν|anbefal|rekommender|suosit|rekomendu|rekomenduokite|המלצ|सिफ़ारिश|rekomendasi|おすすめ|ұсын|추천|gợi ý|推荐/i.test(q)) {
+    if (!chosen.length && intentTest(/best|recommend|top|popular|beliebt|empfehl|recom|conseil|consigl|aanbevel|рекоменд|أفضل|رشح|polec|öner|doporuč|odporúč|odporuc|ajánl|recomand|препоръч|preporuč|προτείν|anbefal|rekommender|suosit|rekomendu|rekomenduokite|सिफ़ारिश|सुझा|rekomendasi|おすすめ|ұсын|추천|gợi ý|推荐|посоветуйте|лучш|poleć|najlepsz|порадьте|найкращ|beveel/i, q)) {
       chosen = [...(trips as any[])].sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.reviews || 0) - (a.reviews || 0)).slice(0, 3);
     }
 
@@ -434,7 +500,7 @@ export default function AIChat() {
 
     // Page / contact questions, answered from the site map knowledge.
     const pageHit = PAGES.find(([key]) => n.includes(' ' + key)) ||
-      (pages.some((p) => p.includes('contact')) && /contact|kontakt|contacto|контакт|تواصل|iletişim|kapcsolat|επικοινωνία|yhteys|kontaktai|kontaktai|kontakt|контакт|צור קשר|संपर्क|kontak|連絡|байланыс|연락|liên hệ|联系/i.test(q) ? PAGES[7] : undefined);
+      (pages.some((p) => p.includes('contact')) && intentTest(/contact|kontakt|contacto|контакт|تواصل|iletişim|kapcsolat|επικοινωνία|yhteys|kontaktai|kontaktai|kontakt|контакт|संपर्क|kontak|連絡|байланыс|연락|liên hệ|联系/i, q) ? PAGES[7] : undefined);
     if (pageHit) {
       pushBot(`${frameFor(lang)?.openPage || s[4]}: kemetvacation.com${pageHit[1]}`, lang, {
         links: [
@@ -451,9 +517,10 @@ export default function AIChat() {
     });
   };
 
-  const send = (text?: string) => {
+  const send = (text?: string, fromVoice = false) => {
     const value = (text ?? input).trim();
     if (!value) return;
+    if (!fromVoice) voiceModeRef.current = false; // typed = no auto-speak
     setInput('');
     setMessages((p) => [...p, { id: idRef.current++, role: 'user', text: value, lang: detectLanguage(value, language) }]);
     setTyping(true);
@@ -470,6 +537,7 @@ export default function AIChat() {
       recog.interimResults = true;
       recog.maxAlternatives = 1;
       voiceModeRef.current = true;
+      let sentFinal = false; // duplicate guard: repeated final events send once
       recog.onresult = (event: any) => {
         let transcript = '';
         let final = false;
@@ -478,11 +546,13 @@ export default function AIChat() {
           if (result.isFinal) final = true;
         }
         setInput(transcript);
-        if (final && transcript.trim()) { setListening(false); send(transcript); }
+        if (final && transcript.trim() && !sentFinal) { sentFinal = true; setListening(false); try { recog.stop(); } catch { /* already ended */ } send(transcript, true); }
       };
       recog.onerror = (event: { error?: string }) => {
         setListening(false);
-        if (event?.error !== 'no-speech' && event?.error !== 'aborted') pushBot(t[13], language);
+        if (event?.error === 'not-allowed' || event?.error === 'service-not-allowed') {
+          pushBot(MIC_DENIED[language] || MIC_DENIED.en, language);
+        } else if (event?.error !== 'no-speech' && event?.error !== 'aborted') pushBot(t[13], language);
       };
       recog.onend = () => setListening(false);
       setListening(true);
@@ -515,7 +585,7 @@ export default function AIChat() {
             {msg.role === 'bot' && (
               <img src="/logo.webp" alt="RAM" className="mt-1 h-8 w-8 shrink-0 rounded-full border border-amber-400/50 bg-black object-contain p-0.5" />
             )}
-            <div className={msg.role === 'user'
+            <div dir={msg.lang === 'ar' ? 'rtl' : 'ltr'} lang={LOCALES[msg.lang] || msg.lang} className={msg.role === 'user'
               ? 'max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-amber-400 px-3.5 py-2.5 text-sm font-medium text-black'
               : 'max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-bl-sm bg-white/10 px-3.5 py-2.5 text-sm leading-relaxed text-white'}>
               {msg.text}
@@ -546,7 +616,7 @@ export default function AIChat() {
                   ))}
                 </div>
               )}
-              {msg.role === 'bot' && (
+              {msg.role === 'bot' && ttsSupported && (
                 <button type="button" onClick={() => speak(msg)} aria-label={speakingId === msg.id ? stringsFor(msg.lang)[15] : stringsFor(msg.lang)[14]}
                   className="mt-2 flex items-center gap-1 text-xs text-amber-300/90 transition hover:text-amber-200">
                   {speakingId === msg.id ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}

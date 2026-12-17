@@ -4,16 +4,19 @@ import { AppProvider, useApp } from '@/context/AppContext';
 import SchemaMarkup from '@/components/SchemaMarkup';
 import CinematicIntro from '@/components/CinematicIntro';
 import ErrorBoundary from '@/components/ErrorBoundary';
-import CookieConsent from '@/components/CookieConsent';
-import PushPermission from '@/components/PushPermission';
-import SpotlightSearch from '@/components/SpotlightSearch';
-import BackgroundMusic from '@/components/BackgroundMusic';
+// Non-critical widgets are code-split so they never block first paint / LCP.
+const CookieConsent = lazy(() => import('@/components/CookieConsent'));
+const PushPermission = lazy(() => import('@/components/PushPermission'));
+const SpotlightSearch = lazy(() => import('@/components/SpotlightSearch'));
+const BackgroundMusic = lazy(() => import('@/components/BackgroundMusic'));
 
 function GlobalAppFeatures() {
   const { isSearchOpen, setIsSearchOpen } = useApp();
   return (
     <>
-      <SpotlightSearch isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      <Suspense fallback={null}>
+        <SpotlightSearch isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      </Suspense>
     </>
   );
 }
@@ -104,16 +107,22 @@ export default function App() {
         </Suspense>
 
         {/* Cookie Consent — GDPR compliant */}
-        <CookieConsent />
-        
+        <Suspense fallback={null}>
+          <CookieConsent />
+        </Suspense>
+
         {/* Push Notification Permission */}
-        <PushPermission />
+        <Suspense fallback={null}>
+          <PushPermission />
+        </Suspense>
 
         {/* Global Live Features: Spotlight Search & Live Booking Ticker */}
         <GlobalAppFeatures />
 
         {/* Ambient background music — auto-plays & loops */}
-        <BackgroundMusic />
+        <Suspense fallback={null}>
+          <BackgroundMusic />
+        </Suspense>
       </AppProvider>
     </ErrorBoundary>
   );

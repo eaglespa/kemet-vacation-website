@@ -146,6 +146,8 @@ export default function Navigation() {
               <img 
                 src="/logo.webp" 
                 alt="KEMET VACATION" 
+                width={1200}
+                height={388}
                 className="relative h-12 w-auto shadow-[0_0_25px_rgba(6,182,212,0.25)] group-hover:scale-105 transition-transform duration-500 object-contain"
               />
             </div>
@@ -346,6 +348,10 @@ export default function Navigation() {
               <img 
                 src="/logo.webp" 
                 alt="KEMET VACATION" 
+                width={1200}
+                height={388}
+                loading="lazy"
+                decoding="async"
                 className="h-11 w-auto shadow-[0_0_15px_rgba(6,182,212,0.3)] object-contain"
               />
             </div>

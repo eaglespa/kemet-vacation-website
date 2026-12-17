@@ -23,7 +23,7 @@
     <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://kemetvacation.com/llms.txt" />
     <link rel="sitemap" type="application/xml" href="https://kemetvacation.com/sitemap.xml" />
     <!-- Performance Optimizations -->
-    <link rel="preload" as="image" href="/images/hero-redsea.jpg" fetchpriority="high" />
+    <link rel="preload" as="image" href="/intro.webp" type="image/webp" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://api.open-meteo.com">
@@ -117,6 +117,6 @@
       </main>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
-    <script>navigator.serviceWorker?.register('/sw.js')</script>
+    <script>window.addEventListener('load',function(){navigator.serviceWorker?.register('/sw.js')})</script>
   </body>
 </html>

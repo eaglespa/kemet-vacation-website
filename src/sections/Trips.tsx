@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { useApp } from '@/context/AppContext';
 import { trips, categories, cities } from '@/data/trips';
+import { localizeTrip, tripUiText } from '@/data/localizedContent';
 import { 
   Clock, 
   MapPin, 
@@ -106,7 +107,7 @@ const categoryIconMap: Record<string, typeof Waves> = {
 };
 
 export default function Trips() {
-  const { t, formatPrice, wishlist, toggleWishlist, setIsWhatsAppOpen, setSelectedTrip } = useApp();
+  const { t, language, formatPrice, wishlist, toggleWishlist, setIsWhatsAppOpen, setSelectedTrip } = useApp();
   const [activeCategory, setActiveCategory] = useState('All');
   const [activeCity, setActiveCity] = useState('All');
   const [filterMode, setFilterMode] = useState<'category' | 'city'>('category');
@@ -151,7 +152,7 @@ export default function Trips() {
             {t('trips.title')}
           </h2>
           <p className="text-base md:text-lg text-ink/70 max-w-2xl mx-auto leading-relaxed">
-            Discover hand-crafted luxury journeys, private Nile cruises, desert quad adventures, and ancient Pharaonic wonders.
+            {tripUiText(language, 'tripsIntro')}
           </p>
         </div>
 
@@ -254,6 +255,7 @@ export default function Trips() {
         <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-7">
           <AnimatePresence>
           {filteredTrips.map((trip) => {
+            const lt = localizeTrip(trip, language);
             const theme = categoryThemeMap[trip.category] || defaultTheme;
             const CategoryIcon = theme.icon;
             const isWishlisted = Array.isArray(wishlist) && wishlist.includes(trip.id);
@@ -284,7 +286,7 @@ export default function Trips() {
                     <Link to={`/trip/${trip.id}`} className="block w-full h-full cursor-pointer">
                       <img
                         src={trip.image}
-                        alt={t('alt.trip', { title: trip.title })}
+                        alt={t('alt.trip', { title: lt.title })}
                         loading="lazy"
                         width={400}
                         height={240}
@@ -303,7 +305,7 @@ export default function Trips() {
                       {/* Category Badge */}
                       <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold text-white shadow-md backdrop-blur-md bg-gradient-to-r ${theme.badgeGradient} transition-transform duration-300 group-hover:scale-105`}>
                         <CategoryIcon className="w-3 h-3 text-white" />
-                        {trip.category}
+                        {t(`trips.filter.${trip.category.toLowerCase()}`) || trip.category}
                       </span>
 
                       {/* Hot Badge */}
@@ -330,7 +332,7 @@ export default function Trips() {
                         e.stopPropagation();
                         toggleWishlist(trip.id);
                       }}
-                      title={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+                      title={isWishlisted ? t('wishlist.saved') : t('wishlist.save')}
                       aria-label="Toggle Wishlist"
                       className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/80 hover:bg-white backdrop-blur-md flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-115 active:scale-90 z-20 group/heart"
                     >
@@ -373,31 +375,31 @@ export default function Trips() {
                     <div className="flex items-center gap-2 mb-3">
                       <span className="inline-flex items-center gap-1 bg-blue-50/90 text-blue-700 border border-blue-200/70 rounded-lg px-2.5 py-1 text-[11px] font-bold group-hover:bg-blue-100 transition-colors">
                         <Clock className="w-3 h-3 text-blue-500 group-hover:rotate-45 transition-transform duration-300" />
-                        <span>{trip.duration}</span>
+                        <span>{lt.duration}</span>
                       </span>
 
                       <span className="inline-flex items-center gap-1 bg-emerald-50/90 text-emerald-700 border border-emerald-200/70 rounded-lg px-2.5 py-1 text-[11px] font-bold group-hover:bg-emerald-100 transition-colors">
                         <MapPin className="w-3 h-3 text-emerald-500 group-hover:animate-bounce" />
-                        <span className="truncate max-w-[110px]">{trip.location}</span>
+                        <span className="truncate max-w-[110px]">{lt.location}</span>
                       </span>
                     </div>
 
                     {/* Title */}
                     <Link to={`/trip/${trip.id}`} className="block mb-2 group/title">
                       <h3 className={`text-slate-900 font-bold text-base md:text-lg leading-snug line-clamp-1 transition-colors duration-300 ${theme.titleHover}`}>
-                        {trip.title}
+                        {lt.title}
                       </h3>
                     </Link>
 
                     {/* Description */}
                     <p className="text-slate-600 text-xs leading-relaxed line-clamp-2 mb-4">
-                      {trip.description}
+                      {lt.description}
                     </p>
 
                     {/* Highlights Preview */}
-                    {trip.highlights && trip.highlights.length > 0 && (
+                    {lt.highlights && lt.highlights.length > 0 && (
                       <div className="space-y-1.5 mb-4 bg-slate-50/80 p-2.5 rounded-xl border border-slate-100/80">
-                        {trip.highlights.slice(0, 2).map((hl, idx) => (
+                        {lt.highlights.slice(0, 2).map((hl, idx) => (
                           <div key={idx} className="flex items-center gap-1.5 text-[11px] text-slate-700 font-medium">
                             <CheckCircle2 className="w-3.5 h-3.5 text-teal-500 shrink-0" />
                             <span className="truncate">{hl}</span>

@@ -90,6 +90,10 @@ export default function BlogPage() {
               <img
                 src={activePost.image}
                 alt={activePost.title}
+                width={1200}
+                height={800}
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-72 md:h-96 object-cover rounded-2xl"
               />
 
@@ -157,7 +161,7 @@ export default function BlogPage() {
                   to={`/blog/${postSlug}`}
                   className="glass-strong rounded-2xl border border-ink/10 overflow-hidden hover:border-gold/50 transition-all flex flex-col"
                 >
-                  <img src={post.image} alt={post.title} loading="lazy" className="w-full h-48 object-cover" />
+                  <img src={post.image} alt={post.title} loading="lazy" decoding="async" width={800} height={450} className="w-full h-48 object-cover" />
                   <div className="p-6 flex-1 flex flex-col justify-between space-y-3">
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-gold">{post.category}</span>

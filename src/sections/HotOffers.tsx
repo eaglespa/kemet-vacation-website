@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useApp } from '@/context/AppContext';
 import { hotOffers, trips } from '@/data/trips';
+import { localizeTrip } from '@/data/localizedContent';
 import { Clock, Flame, ChevronRight, Tag, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -48,7 +49,7 @@ function CountdownTimer({ endDate }: { endDate: string }) {
 }
 
 export default function HotOffers() {
-  const { t, formatPrice, setSelectedTrip, setIsWhatsAppOpen } = useApp();
+  const { t, language, formatPrice, setSelectedTrip, setIsWhatsAppOpen } = useApp();
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -118,7 +119,7 @@ export default function HotOffers() {
                   <div className="relative md:w-2/5 h-52 md:h-auto overflow-hidden bg-slate-900">
                     <img
                       src={trip.image}
-                      alt={trip.title}
+                      alt={localizeTrip(trip, language).title}
                       loading="lazy"
                       width={400}
                       height={300}
@@ -133,12 +134,12 @@ export default function HotOffers() {
                   <div className="flex-1 p-6 md:p-7 flex flex-col justify-between">
                     <div>
                       <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-amber-600 transition-colors line-clamp-1">
-                        {offer.title}
+                        {localizeTrip(trip, language).title}
                       </h3>
 
                       <p className="text-red-500 text-xs font-bold mb-4 flex items-center gap-1.5">
                         <Tag className="w-3.5 h-3.5" />
-                        <span>{offer.urgency}</span>
+                        <span>{t('offers.badge')}</span>
                       </p>
 
                       <div className="flex items-baseline gap-2.5 mb-5">

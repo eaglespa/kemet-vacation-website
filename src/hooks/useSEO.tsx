@@ -2,6 +2,7 @@ import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { supportedLngs } from '../i18n';
 import type { Trip } from '../data/trips';
+import { localizeTrip } from '../data/localizedContent';
 
 export function useSEO(cityName?: string, trip?: Trip) {
   const { t, i18n } = useTranslation();
@@ -13,10 +14,12 @@ export function useSEO(cityName?: string, trip?: Trip) {
   let description = t('seo.description');
 
   if (trip) {
-    title = `${trip.title} | Luxury Egypt Tours | KEMET VACATION`;
-    description = trip.description;
+    const lt = localizeTrip(trip, languageCode);
+    title = `${lt.title} | Luxury Egypt Tours | KEMET VACATION`;
+    description = lt.description;
   } else if (cityName) {
-    const cityId = cityName.toLowerCase().replace(/\s+/g, '');
+    const cityIdRaw = cityName.toLowerCase().replace(/\s+/g, '');
+    const cityId = cityIdRaw === 'sharmelsheikh' ? 'sharm' : cityIdRaw;
     const cityTitleKey = `seo.city.${cityId}.title`;
     const cityDescKey = `seo.city.${cityId}.description`;
     const cityTitle = t(cityTitleKey);
@@ -125,15 +128,15 @@ export function useSEO(cityName?: string, trip?: Trip) {
     jsonLdData.push({
       "@context": "https://schema.org",
       "@type": "TouristTrip",
-      "name": trip.title,
-      "description": trip.description,
+      "name": localizeTrip(trip, languageCode).title,
+      "description": localizeTrip(trip, languageCode).description,
       "image": `https://kemetvacation.com${trip.image}`,
       "url": canonicalUrl,
       "provider": { "@id": "https://kemetvacation.com/#organization" },
       "touristType": ["Luxury Travelers", "Couples", "Families", "Adventure Seekers"],
       "itinerary": {
         "@type": "ItemList",
-        "itemListElement": trip.highlights.map((h, i) => ({
+        "itemListElement": localizeTrip(trip, languageCode).highlights.map((h, i) => ({
           "@type": "ListItem",
           "position": i + 1,
           "name": h
@@ -144,8 +147,8 @@ export function useSEO(cityName?: string, trip?: Trip) {
     jsonLdData.push({
       "@context": "https://schema.org",
       "@type": "Product",
-      "name": trip.title,
-      "description": trip.description,
+      "name": localizeTrip(trip, languageCode).title,
+      "description": localizeTrip(trip, languageCode).description,
       "image": `https://kemetvacation.com${trip.image}`,
       "brand": {
         "@type": "Brand",
@@ -185,7 +188,7 @@ export function useSEO(cityName?: string, trip?: Trip) {
         {
           "@type": "ListItem",
           "position": 3,
-          "name": trip.title,
+          "name": localizeTrip(trip, languageCode).title,
           "item": `https://kemetvacation.com/trip/${trip.id}`
         }
       ]

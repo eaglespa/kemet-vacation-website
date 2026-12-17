@@ -1,6 +1,7 @@
 import { useParams, Link, useNavigate } from 'react-router';
 import { useApp } from '@/context/AppContext';
 import { trips } from '@/data/trips';
+import { localizeTrip, tripUiText } from '@/data/localizedContent';
 import { 
   Clock, MapPin, ArrowLeft, Heart, CheckCircle2, Star, Users, Calendar, 
   ShieldCheck, Zap, Info, ChevronLeft, ChevronRight, Maximize2, X, 
@@ -17,11 +18,12 @@ import { useSEO } from '@/hooks/useSEO';
 export default function TripPage() {
   const { tripId } = useParams();
   const navigate = useNavigate();
-  const { t, formatPrice, wishlist, toggleWishlist, setIsWhatsAppOpen, setSelectedTrip } = useApp();
+  const { t, language, formatPrice, wishlist, toggleWishlist, setIsWhatsAppOpen, setSelectedTrip } = useApp();
   const [activeImg, setActiveImg] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
-  const trip = trips.find(t => t.id === tripId);
+  const rawTrip = trips.find(t => t.id === tripId);
+  const trip = rawTrip ? localizeTrip(rawTrip, language) : undefined;
   const similarTrips = useMemo(() => trips
     .filter(t => t.id !== tripId && (t.location === trip?.location || t.category === trip?.category))
     .slice(0, 4), [tripId, trip?.location, trip?.category]);
@@ -132,7 +134,7 @@ export default function TripPage() {
                 <div className="flex flex-wrap items-center gap-3 mb-4">
                   <span className="px-3.5 py-1 rounded-full bg-gold/15 text-gold text-xs font-bold uppercase tracking-wider border border-gold/30 flex items-center gap-1.5 shadow-[0_0_12px_rgba(212,175,55,0.2)]">
                     <Compass className="w-3.5 h-3.5" />
-                    {trip.category}
+                    {t(`trips.filter.${trip.category.toLowerCase()}`) || trip.category}
                   </span>
 
                   <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-bold text-amber-300">
@@ -202,7 +204,7 @@ export default function TripPage() {
                   {/* Photo Counter Badge */}
                   <div className="absolute bottom-4 left-4 flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/20 text-xs font-semibold text-white/90">
                     <Camera className="w-3.5 h-3.5 text-gold" />
-                    <span>Photo {activeImg + 1} of {images.length}</span>
+                    <span>{tripUiText(language, 'photoOf', { a: activeImg + 1, b: images.length })}</span>
                   </div>
 
                   {/* Fullscreen Expand CTA */}
@@ -212,7 +214,7 @@ export default function TripPage() {
                     className="absolute bottom-4 right-4 flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-black/60 hover:bg-white/20 backdrop-blur-md border border-white/20 text-xs font-semibold text-white transition-all hover:scale-105"
                   >
                     <Maximize2 className="w-3.5 h-3.5 text-gold" />
-                    <span className="hidden sm:inline">View Gallery ({images.length})</span>
+                    <span className="hidden sm:inline">{tripUiText(language, 'viewGallery', { n: images.length })}</span>
                   </button>
                 </div>
 
@@ -351,9 +353,9 @@ export default function TripPage() {
                 <div className="p-4 sm:p-5 rounded-2xl bg-cyan-950/30 border border-cyan-500/20 flex items-start gap-4">
                   <Info className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
                   <div>
-                    <h5 className="text-sm font-bold text-cyan-300 mb-1">VIP Private Guidance & Flexibility</h5>
+                    <h5 className="text-sm font-bold text-cyan-300 mb-1">{tripUiText(language, 'vipTitle')}</h5>
                     <p className="text-xs text-white/70 leading-relaxed">
-                      All our trips include dedicated private transportation and licensed Egyptologist guides. Itineraries can be tailored to your preferred start times and pacing.
+                      {tripUiText(language, 'vipBody')}
                     </p>
                   </div>
                 </div>
@@ -403,7 +405,7 @@ export default function TripPage() {
 
                     {trip.discount && (
                       <span className="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold border border-emerald-500/30">
-                        Save {trip.discount}%
+                        {tripUiText(language, 'savePct', { n: trip.discount })}
                       </span>
                     )}
                   </div>
@@ -411,11 +413,11 @@ export default function TripPage() {
                   <div className="space-y-2 pt-3 border-t border-white/10 text-xs text-white/70">
                     <div className="flex items-center gap-2">
                       <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                      <span>Best Price Guarantee — No hidden fees</span>
+                      <span>{tripUiText(language, 'noHidden')}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Clock className="w-4 h-4 text-cyan-400" />
-                      <span>Instant confirmation on WhatsApp</span>
+                      <span>{tripUiText(language, 'instantWA')}</span>
                     </div>
                   </div>
                 </div>
@@ -428,7 +430,7 @@ export default function TripPage() {
                 {/* Direct WhatsApp Concierge CTA */}
                 <div className="p-5 rounded-2xl bg-gradient-to-br from-white/[0.04] to-white/[0.01] border border-white/10 text-center space-y-3">
                   <p className="text-xs text-white/70">
-                    Have special requests or need custom arrangements?
+                    {tripUiText(language, 'specialReq')}
                   </p>
                   <button
                     onClick={() => {
@@ -438,7 +440,7 @@ export default function TripPage() {
                     className="w-full py-3 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/20 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all hover:border-gold/40"
                   >
                     <Phone className="w-3.5 h-3.5 text-gold" />
-                    Speak with Egypt Concierge
+                    {tripUiText(language, 'speakConcierge')}
                   </button>
                 </div>
 
@@ -451,7 +453,7 @@ export default function TripPage() {
             <div className="mt-24 pt-16 border-t border-white/10">
               <div className="flex items-center justify-between mb-8">
                 <div>
-                  <span className="text-xs uppercase tracking-widest text-gold font-bold block mb-1">Explore More</span>
+                  <span className="text-xs uppercase tracking-widest text-gold font-bold block mb-1">{tripUiText(language, 'exploreMore')}</span>
                   <h2 className="text-2xl sm:text-3xl font-black text-white">{t('trip.similar') || 'Similar Top Experiences'}</h2>
                 </div>
                 <Link to="/" className="text-xs uppercase tracking-wider text-gold hover:text-white font-bold transition-colors">
@@ -475,7 +477,7 @@ export default function TripPage() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                       <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-bold text-gold border border-white/15 uppercase">
-                        {sTrip.category}
+                        {t(`trips.filter.${sTrip.category.toLowerCase()}`) || sTrip.category}
                       </div>
                       <div className="absolute bottom-3 left-3 flex items-center gap-1 text-xs text-amber-300 font-bold">
                         <Star className="w-3.5 h-3.5 fill-current" />
@@ -486,15 +488,15 @@ export default function TripPage() {
                     <div className="p-4 flex-1 flex flex-col justify-between">
                       <div>
                         <h4 className="font-bold text-white text-sm line-clamp-1 group-hover:text-gold transition-colors mb-1">
-                          {sTrip.title}
+                          {localizeTrip(sTrip, language).title}
                         </h4>
                         <p className="text-xs text-white/50 line-clamp-2 mb-3">
-                          {sTrip.description}
+                          {localizeTrip(sTrip, language).description}
                         </p>
                       </div>
 
                       <div className="flex items-center justify-between pt-3 border-t border-white/5">
-                        <span className="text-[10px] text-white/40 uppercase tracking-wider">{sTrip.duration}</span>
+                        <span className="text-[10px] text-white/40 uppercase tracking-wider">{localizeTrip(sTrip, language).duration}</span>
                         <span className="text-gold font-bold text-sm">{formatPrice(sTrip.price)}</span>
                       </div>
                     </div>
@@ -588,7 +590,7 @@ export default function TripPage() {
         {/* Mobile Sticky Booking Bar */}
         <div className="lg:hidden fixed bottom-0 left-0 right-0 z-[50] p-4 bg-[#080d1a]/95 backdrop-blur-xl border-t border-white/15 flex items-center justify-between gap-4 safe-bottom shadow-2xl">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-gold/80 block">Starting from</span>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-gold/80 block">{t('trips.startingFrom')}</span>
             <div className="flex items-baseline gap-1">
               <span className="text-xl font-black text-white">{formatPrice(trip.price)}</span>
               <span className="text-[10px] text-white/50">/ person</span>
@@ -601,7 +603,7 @@ export default function TripPage() {
             }}
             className="flex-1 max-w-[200px] bg-gradient-to-r from-gold to-amber-400 py-3.5 rounded-xl text-slate-950 font-black text-xs uppercase tracking-wider shadow-[0_0_20px_rgba(212,175,55,0.4)]"
           >
-            Book Experience
+            {tripUiText(language, 'bookExp')}
           </button>
         </div>
       </div>

@@ -2,7 +2,7 @@
 // Run: node scripts/test-ram-language.mjs
 import { readFileSync } from 'node:fs';
 import {
-  detectLanguage, localizeCategory, localizeDuration, localizedPackageSummary,
+  detectLanguage, localizeCategory, localizeDuration, localizedPackageSummary, norm,
   localizedTripSummary, pickVoice, transportLine,
 } from '../src/components/ramLanguage.ts';
 
@@ -16,12 +16,40 @@ const eq = (got, want, label) => {
 const src = readFileSync(new URL('../src/components/AIChat.tsx', import.meta.url), 'utf8');
 const strBlock = src.slice(src.indexOf('const STR'), src.indexOf('\n};', src.indexOf('const STR')));
 let quickCount = 0;
+const intentRe = (name) => {
+  const m = src.match(new RegExp(`const ${name} = intentTest\\(/(.+?)/i, q\\);`));
+  if (!m) { console.log('FAIL missing intent regex', name); fails++; return /$^/; }
+  return new RegExp(m[1], 'i');
+};
+const recMatch = src.match(/intentTest\(\/(best\|recommend.+?)\/i, q\)/);
+const intents = {
+  20: intentRe('wantsPrice'),
+  21: recMatch ? new RegExp(recMatch[1], 'i') : /$^/,
+  22: intentRe('wantsTransport'),
+  23: intentRe('wantsBook'),
+};
+const intentTest = (re, q) => re.test(q) || re.test(norm(q));
+const langsSeen = [];
 for (const m of strBlock.matchAll(/^  ([a-z]{2}): (\[.*\]),$/gm)) {
   const lang = m[1];
-  if (lang === 'he') continue;
+  langsSeen.push(lang);
   const arr = JSON.parse(m[2]);
-  for (const i of [20, 21, 22, 23]) { eq(detectLanguage(arr[i], 'en'), lang, `quick ${lang}[${i}]`); quickCount++; }
+  eq(arr.length, 29, `STR ${lang} length`);
+  for (const i of [20, 21, 22, 23]) {
+    eq(detectLanguage(arr[i], 'en'), lang, `quick ${lang}[${i}] detect`);
+    eq(intentTest(intents[i], arr[i]), true, `quick ${lang}[${i}] intent: ${arr[i]}`);
+    quickCount++;
+  }
 }
+eq(langsSeen.length, 31, 'RAM language count');
+eq(langsSeen.includes('he'), false, 'RAM has no Hebrew strings');
+// CJK-only text keeps a ja/zh site language; Hebrew input falls back.
+eq(detectLanguage('東京', 'ja'), 'ja', 'kanji-only on ja site');
+eq(detectLanguage('東京', 'zh'), 'zh', 'kanji-only on zh site');
+eq(detectLanguage('東京', 'en'), 'zh', 'kanji-only on en site');
+eq(detectLanguage('שלום', 'en'), 'en', 'Hebrew input falls back to en');
+eq(detectLanguage('שלום', 'ar'), 'ar', 'Hebrew input falls back to site ar');
+eq(detectLanguage('שלום', 'he'), 'en', 'Hebrew input on he site falls back to en');
 
 // Neighbour disambiguation: sk/cs, lt, no/da/sv, bg vs ru.
 const cases = [

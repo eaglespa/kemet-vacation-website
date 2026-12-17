@@ -79,12 +79,16 @@ function detectCyrillic(text: string, fallback: string): string {
 
 export function detectLanguage(text: string, fallback: string): string {
   if (/[\u0600-\u06FF]/.test(text)) return 'ar';
-  if (/[\u0590-\u05FF]/.test(text)) return 'he';
+  // RAM carries no Hebrew (site pages are a separate decision): Hebrew
+  // input falls back to the site language, or English on a Hebrew site.
+  if (/[\u0590-\u05FF]/.test(text)) return fallback === 'he' ? 'en' : fallback;
   if (/[\u0370-\u03FF]/.test(text)) return 'el';
   if (/[\u0900-\u097F]/.test(text)) return 'hi';
   if (/[\u3040-\u30FF]/.test(text)) return 'ja';
   if (/[\uAC00-\uD7AF]/.test(text)) return 'ko';
-  if (/[\u4E00-\u9FFF]/.test(text)) return 'zh';
+  // Kanji/hanzi alone cannot tell Japanese from Chinese: keep the site
+  // language when it is ja/zh instead of always answering in Chinese.
+  if (/[\u4E00-\u9FFF]/.test(text)) return fallback === 'ja' || fallback === 'zh' ? fallback : 'zh';
   if (/[\u0400-\u04FF]/.test(text)) return detectCyrillic(text, fallback);
 
   const n = ' ' + norm(text) + ' ';

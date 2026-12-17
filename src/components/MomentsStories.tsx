@@ -191,6 +191,10 @@ export default function MomentsStories() {
                   <img
                     src={story.avatar}
                     alt={story.title}
+                    loading="lazy"
+                    decoding="async"
+                    width={128}
+                    height={128}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
                 </div>
