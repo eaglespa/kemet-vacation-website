@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 // Regenerates public/sitemap.xml at build time with hreflang alternates
 // for every supported language (no Hebrew additions) plus x-default.
 // Idempotent: base URLs are read from existing <loc> entries.
-const LANGS = ['en','ar','de','fr','es','it','pt','ru','zh','ja','ko','tr','nl','pl'];
+const LANGS = ['en','ar','de','fr','es','it','pt','ru','zh','ja','ko','tr','nl','pl','sv','cs','uk','hu','ro','sk','da','no','fi','sr','bg','hi','id','el','vi','kk','lt'];
 const SITE = 'https://kemetvacation.com';
 const path = 'public/sitemap.xml';
 const xml = readFileSync(path, 'utf8');
