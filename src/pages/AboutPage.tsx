@@ -89,10 +89,7 @@ export default function AboutPage() {
                 <h2 className="text-lg font-bold">Credentials &amp; Licensing</h2>
                 <p className="text-sm text-ink/70">
                   Egyptian Ministry of Tourism &amp; Chamber of Tourism Establishments registration
-                  details are available upon request via{' '}
-                  <a href="mailto:hello@kemetvacation.com" className="text-gold underline">
-                    hello@kemetvacation.com
-                  </a>.
+                  details are available upon request.
                 </p>
               </div>
             </div>
