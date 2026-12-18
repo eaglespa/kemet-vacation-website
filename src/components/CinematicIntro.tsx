@@ -76,11 +76,11 @@ export default function CinematicIntro({ onFinish }: Props) {
           100% { transform: translateY(-46px); opacity: 0; }
         }
         @keyframes ci-fadein { from { opacity: 0; } to { opacity: 1; } }
-        .ci-img { animation: ci-zoom 4.4s ease-out forwards, ci-fadein 0.9s ease-out both; }
+        .ci-img { animation: ci-zoom 4.0s ease-out forwards, ci-fadein 0.9s ease-out both; }
         .ci-bar { height: 50%; will-change: transform; animation: ci-bar 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         .ci-sweep { animation: ci-sweep 2.6s ease-in-out 0.7s both; }
         .ci-sweep-late { animation: ci-sweep 2.4s ease-in-out 1.9s both; }
-        .ci-flash { animation: ci-flash 4.4s ease-out both; }
+        .ci-flash { animation: ci-flash 4.0s ease-out both; }
         .ci-dust { animation: ci-dust 3.4s ease-in-out infinite; }
         @media (prefers-reduced-motion: reduce) {
           .ci-img, .ci-bar, .ci-sweep, .ci-sweep-late, .ci-flash, .ci-dust { animation: none; }

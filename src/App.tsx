@@ -106,15 +106,18 @@ export default function App() {
       // Ignore private browsing storage restrictions
     }
 
-    // High-impact intro sequence (1.2s reveal, 0.5s dissolve)
-    const fadeTimer = setTimeout(() => setPhase('fading'), 3900);
-    const doneTimer = setTimeout(() => setPhase('done'), 4400);
+    // Cinematic intro: 4 seconds total. Timers run once only — depending
+    // on `phase` here re-armed the done timer when fading started, which
+    // stretched the intro to ~8.9s. Fade at 3.3s, unmount at 4.0s.
+    const fadeTimer = setTimeout(() => setPhase('fading'), 3300);
+    const doneTimer = setTimeout(() => setPhase('done'), 4000);
 
     return () => {
       clearTimeout(fadeTimer);
       clearTimeout(doneTimer);
     };
-  }, [phase]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Global smooth scroll handler for all /#section links across pages
   const location = useLocation();
