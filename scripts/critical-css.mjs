@@ -20,8 +20,6 @@ const CRITICAL_CONTENT = [
   './src/pages/Home.tsx',
   './src/components/CinematicIntro.tsx',
   './src/components/Navigation.tsx',
-  './src/components/FloatingButtons.tsx',
-  './src/components/ScrollProgress.tsx',
   './src/components/DeferredSection.tsx',
   './src/components/ErrorBoundary.tsx',
   './src/sections/Hero.tsx',
@@ -50,11 +48,16 @@ const loader =
   `<script>window.__kemetLoadCss=function(){if(window.__kemetCssLoaded)return;` +
   `window.__kemetCssLoaded=1;var l=document.createElement('link');l.rel='stylesheet';` +
   `l.crossOrigin='anonymous';l.href='${href}';document.head.appendChild(l);};` +
-  `if(location.pathname!=='/'){window.__kemetLoadCss();}else{` +
+  // Home: full sheet waits until the intro is done (critical CSS covers
+  // intro/nav/hero) or the visitor scrolls/taps/keys or arrives with a
+  // hash; 7s safety fallback. It must not compete with LCP during intro.
+  `if(location.pathname!=='/'||location.hash){window.__kemetLoadCss();}else{` +
+  `addEventListener('kemet:intro-fading',window.__kemetLoadCss,{once:true});` +
+  `addEventListener('kemet:intro-done',window.__kemetLoadCss,{once:true});` +
   `addEventListener('scroll',window.__kemetLoadCss,{once:true,passive:true});` +
   `addEventListener('pointerdown',window.__kemetLoadCss,{once:true,passive:true});` +
-  `if('requestIdleCallback' in window){requestIdleCallback(window.__kemetLoadCss,{timeout:2500});}` +
-  `else{setTimeout(window.__kemetLoadCss,2500);}}</script>`;
+  `addEventListener('keydown',window.__kemetLoadCss,{once:true});` +
+  `setTimeout(window.__kemetLoadCss,7000);}</script>`;
 html = html.replace(
   sheetRe,
   `<style id="kemet-critical">${critical}</style>\n    ${loader}\n` +
@@ -70,7 +73,10 @@ if (homeFile) {
   const homeCode = readFileSync(`dist/assets/${homeFile}`, 'utf8');
   const deps = new Set([homeFile]);
   for (const m of homeCode.matchAll(/from"\.\/([^"]+\.js)"/g)) deps.add(m[1]);
+  // ScrollProgress/useSEO/images are not needed for first paint: let them
+  // load with the Home chunk instead of competing in the preload chain.
   const preloads = [...deps]
+    .filter((f) => !/^(ScrollProgress|useSEO|images)-/.test(f))
     .filter((f) => !html.includes(`/assets/${f}"`))
     .map((f) => `    <link rel="modulepreload" crossorigin data-home-preload href="/assets/${f}" />`)
     .join('\n');

@@ -106,12 +106,26 @@ export default function Hero() {
   }, []);
 
   const [introDone, setIntroDone] = useState(false);
+  // Slider card images (165KiB+) stay unloaded until the intro starts
+  // fading: they are opacity-0/below-fold until then and only stole
+  // bandwidth from LCP. Repeat visits / reduced motion load immediately.
+  const [introFading, setIntroFading] = useState(() => {
+    // NOTE: sessionStorage.hasSeenIntro is set at intro START, so it
+    // cannot distinguish repeat visits here; App sets this flag instead.
+    try {
+      return !!(window as unknown as { __kemetIntroFading?: boolean }).__kemetIntroFading ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch { return false; }
+  });
   useEffect(() => {
-    const done = () => setIntroDone(true);
+    const done = () => { setIntroDone(true); setIntroFading(true); };
+    const fading = () => setIntroFading(true);
     window.addEventListener('kemet:intro-done', done);
+    window.addEventListener('kemet:intro-fading', fading);
     const fallback = setTimeout(done, 6000);
     return () => {
       window.removeEventListener('kemet:intro-done', done);
+      window.removeEventListener('kemet:intro-fading', fading);
       clearTimeout(fallback);
     };
   }, []);
@@ -185,9 +199,9 @@ export default function Hero() {
       >
         <div className="absolute inset-0 z-0 overflow-hidden bg-gradient-to-b from-[#12335c] via-[#174270] to-[#0e2a4d]" aria-hidden="true">
           {/* Volumetric Glowing Light Shafts & Radiant Aura Orbs */}
-          <div className="absolute top-1/4 -left-20 w-[650px] h-[650px] bg-gradient-to-tr from-cyan-300/40 via-sky-200/20 to-transparent rounded-full blur-[130px] pointer-events-none animate-pulse-glow" />
-          <div className="absolute -top-10 right-0 w-[800px] h-[800px] bg-gradient-to-bl from-amber-200/35 via-yellow-100/20 to-transparent rounded-full blur-[150px] pointer-events-none animate-float-slow" />
-          <div className="absolute -bottom-20 left-1/3 w-[550px] h-[550px] bg-sky-300/30 rounded-full blur-[130px] pointer-events-none" />
+          <div className="absolute top-1/4 -left-20 w-[650px] h-[650px] bg-gradient-to-tr from-cyan-300/40 via-sky-200/20 to-transparent rounded-full hero-orb blur-[130px] pointer-events-none animate-pulse-glow" />
+          <div className="absolute -top-10 right-0 w-[800px] h-[800px] bg-gradient-to-bl from-amber-200/35 via-yellow-100/20 to-transparent rounded-full hero-orb blur-[150px] pointer-events-none animate-float-slow" />
+          <div className="absolute -bottom-20 left-1/3 w-[550px] h-[550px] bg-sky-300/30 rounded-full hero-orb blur-[130px] pointer-events-none" />
           
           <div className="absolute inset-0 animate-ken-burns">
             <img
@@ -425,6 +439,7 @@ export default function Hero() {
                             : 'border-amber-400/50 hover:border-amber-300 shadow-[0_20px_50px_rgba(245,158,11,0.25)] hover:shadow-[0_25px_70px_rgba(245,158,11,0.5)]'
                         } cursor-pointer transition-all duration-500 bg-slate-900/40`}
                       >
+                        {introFading && (
                         <img
                           src={trip.image}
                           srcSet={imageSrcSet(trip.image)}
@@ -437,6 +452,7 @@ export default function Hero() {
                           fetchPriority="low"
                           className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 brightness-105"
                         />
+                        )}
 
                         {/* Rich Gradient Vignette */}
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0e294b]/85 via-[#0e294b]/25 to-transparent transition-all duration-500" />

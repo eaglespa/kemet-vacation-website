@@ -338,3 +338,15 @@
 .animations-paused *::after {
   animation-play-state: paused !important;
 }
+/* Backdrop/blur compositing under the opaque intro is wasted GPU work;
+   it returns the moment the intro finishes (identical final look). */
+.animations-paused *,
+.animations-paused *::before,
+.animations-paused *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.animations-paused .hero-orb {
+  filter: none !important;
+  opacity: 0 !important;
+}

@@ -30,6 +30,28 @@ const CustomCursor = lazy(() => import('@/components/CustomCursor'));
 
 export default function Home() {
   const seo = useSEO();
+  // Fixed red-sea bg is occluded by the hero during the intro: load it only
+  // once the intro fades (immediately on repeat visits/reduced motion).
+  const [introFading, setIntroFading] = useState(() => {
+    // NOTE: sessionStorage.hasSeenIntro is set at intro START, so it
+    // cannot distinguish repeat visits here; App sets this flag instead.
+    try {
+      return !!(window as unknown as { __kemetIntroFading?: boolean }).__kemetIntroFading ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch { return false; }
+  });
+  useEffect(() => {
+    if (introFading) return;
+    const on = () => setIntroFading(true);
+    window.addEventListener('kemet:intro-fading', on);
+    window.addEventListener('kemet:intro-done', on);
+    const fallback = setTimeout(on, 6000);
+    return () => {
+      window.removeEventListener('kemet:intro-fading', on);
+      window.removeEventListener('kemet:intro-done', on);
+      clearTimeout(fallback);
+    };
+  }, [introFading]);
   const { isChatOpen, isWhatsAppOpen } = useApp();
   // RAM chat / WhatsApp widget render nothing while closed, so their JS
   // loads on first interaction (or immediately when opened), never vs LCP.
@@ -76,7 +98,7 @@ export default function Home() {
 
       {/* Global Fixed Video Background */}
       <div className="fixed inset-0 z-[-2] bg-gradient-to-b from-[#0a192f] via-[#0f2847] to-[#0a192f]">
-        <img src="/images/hero-redsea-800.webp" srcSet="/images/hero-redsea-400.webp 400w, /images/hero-redsea-800.webp 800w, /images/hero-redsea.webp 1200w" sizes="100vw" alt="" aria-hidden="true" width={1200} height={686} decoding="async" fetchPriority="low" className="w-full h-full object-cover brightness-105 contrast-105" />
+        {introFading && <img src="/images/hero-redsea-800.webp" srcSet="/images/hero-redsea-400.webp 400w, /images/hero-redsea-800.webp 800w, /images/hero-redsea.webp 1200w" sizes="100vw" alt="" aria-hidden="true" width={1200} height={686} decoding="async" fetchPriority="low" className="w-full h-full object-cover brightness-105 contrast-105" />}
         {/* Subtle luminous ambient gradient */}
         <div className="absolute inset-0 bg-gradient-to-b from-sky-950/20 via-transparent to-slate-950/30" />
       </div>

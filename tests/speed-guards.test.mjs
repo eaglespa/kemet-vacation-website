@@ -46,3 +46,15 @@ test('trips data split: core is card-level, detail is separate', () => {
   assert.ok(existsSync(new URL('../src/data/tripsDetail.ts', import.meta.url)));
   assert.ok(read('src/data/tripsCore.ts').length < 40000, 'core stays lean');
 });
+
+test('hero card/red-sea images and full CSS wait for intro fade', () => {
+  assert.match(read('src/App.tsx'), /kemet:intro-fading/);
+  assert.match(read('src/sections/Hero.tsx'), /introFading && \(/);
+  assert.match(read('src/pages/Home.tsx'), /introFading && <img src="\/images\/hero-redsea/);
+  const crit = read('scripts/critical-css.mjs');
+  assert.match(crit, /kemet:intro-fading/);
+  assert.doesNotMatch(crit, /FloatingButtons|ScrollProgress\.tsx/);
+  assert.match(crit, /ScrollProgress\|useSEO\|images/);
+  assert.match(read('src/components/DeferredSection.tsx'), /gateOpen/);
+  assert.match(read('public/_headers'), /static\.cloudflareinsights\.com/);
+});

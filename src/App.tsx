@@ -81,8 +81,18 @@ export default function App() {
 
   // Intro finished/skipped: drop the static shell and tell the hero it can
   // start its slider (it renders under the overlay from the first paint).
+  // Intro fade start: hero slider / fixed-bg images may load now (they are
+  // gated until this point so they never compete with intro/LCP bytes).
+  useEffect(() => {
+    if (phase === 'fading') {
+      (window as unknown as { __kemetIntroFading?: boolean }).__kemetIntroFading = true;
+      window.dispatchEvent(new Event('kemet:intro-fading'));
+    }
+  }, [phase]);
+
   useEffect(() => {
     if (phase !== 'done') return;
+    (window as unknown as { __kemetIntroFading?: boolean }).__kemetIntroFading = true;
     document.getElementById('kemet-intro-shell')?.remove();
     window.dispatchEvent(new Event('kemet:intro-done'));
   }, [phase]);
