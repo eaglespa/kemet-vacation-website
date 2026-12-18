@@ -33,7 +33,7 @@ const LATIN_HINTS: Record<string, [string[], string[]]> = {
   da: [['hvor mange', 'hvor meget', 'bedste priser', 'jeg vil gerne', 'gaester', 'lufthavn'], ['pris', 'priser', 'booke', 'anbefal']],
   sv: [['jag vill', 'hur manga', 'hur mycket', 'basta priser', 'gaster', 'flygplats'], ['pris', 'priser', 'boka', 'rekommendera']],
   no: [['jeg vil bestille', 'hvor mye', 'beste priser', 'gjester', 'anbefal meg', 'hva er deres', 'tusen takk', 'flyplass'], ['pris', 'priser', 'bestille', 'turer']],
-  fi: [['haluan', 'kuinka monta', 'parhaat hinnat', 'suosittele'], ['hinta', 'hinnat', 'varata', 'vierasta']],
+  fi: [['haluan', 'kuinka monta', 'kuinka paljon', 'paljonko', 'parhaat hinnat', 'suosittele'], ['hinta', 'hinnat', 'varata', 'vierasta', 'maksaa']],
   lt: [['noriu', 'kiek kainuoja', 'geriausios kainos', 'rekomenduokite', 'kokios', 'aciu', 'prasau'], ['kaina', 'kainos', 'rezervuoti', 'sveciu', 'kelione', 'ekskursija']],
   sr: [['zelim', 'koliko kosta', 'najbolje cene', 'preporucite', 'izlet'], ['cena', 'cene', 'rezervisite', 'gosti']],
 };
@@ -78,6 +78,7 @@ function detectCyrillic(text: string, fallback: string): string {
 }
 
 export function detectLanguage(text: string, fallback: string): string {
+  if (!RAM_LOCALES[fallback]) fallback = 'en'; // RAM carries 31 languages only
   if (/[\u0600-\u06FF]/.test(text)) return 'ar';
   // RAM carries no Hebrew (site pages are a separate decision): Hebrew
   // input falls back to the site language, or English on a Hebrew site.
@@ -95,7 +96,8 @@ export function detectLanguage(text: string, fallback: string): string {
   const scores: Record<string, number> = {};
   for (const [lang, [strong, weak]] of Object.entries(LATIN_HINTS)) {
     let score = 0;
-    for (const w of strong) if (n.includes(' ' + norm(w))) score += 3;
+    // Longer phrases outrank single words (pt "quanto custa" > it "quanto").
+    for (const w of strong) if (n.includes(' ' + norm(w))) score += 2 + norm(w).split(' ').length;
     for (const w of weak) if (n.includes(' ' + norm(w))) score += 1;
     if (score > 0) scores[lang] = score;
   }
@@ -276,7 +278,7 @@ export type VoiceLike = { lang: string; name?: string; default?: boolean; localS
 
 const VOICE_ALIASES: Record<string, string[]> = {
   no: ['no', 'nb', 'nn'],
-  zh: ['zh', 'cmn', 'yue'],
+  zh: ['zh', 'cmn'], // no 'yue': Mandarin text must not get a Cantonese voice
   sr: ['sr', 'sh'],
   pt: ['pt'],
   id: ['id', 'in'],
@@ -320,6 +322,8 @@ export function recognitionLocale(conversationLang?: string | null, siteLang?: s
 export function cleanSpeechText(text: string): string {
   return (text || '')
     .replace(/https?:\/\/\S+/g, ' ')
+    .replace(/\b[\w-]+\.(com|net|org|vip)(\/\S*)?/gi, ' ')
+    .replace(/[•→·|]/g, ' ')
     .replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, ' ')
     .replace(/[*_`#>]/g, ' ')
     .replace(/\s+/g, ' ')
@@ -329,7 +333,7 @@ export function cleanSpeechText(text: string): string {
 // Chunk long answers: Chrome cuts a single utterance after ~15 seconds.
 // Splits on sentence ends first, then on spaces; never mid-word unless a
 // single token is longer than the limit.
-export function chunkSpeechText(text: string, max = 180): string[] {
+export function chunkSpeechText(text: string, max = 140): string[] {
   const clean = cleanSpeechText(text);
   if (!clean) return [];
   const chunks: string[] = [];

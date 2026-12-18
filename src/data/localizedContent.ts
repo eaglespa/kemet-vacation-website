@@ -9,7 +9,7 @@
 // re-render via useLocalized (src/hooks/useLocalized.ts).
 import type { Trip } from './trips';
 import { longformText } from './longformContent.ts';
-import { getLangData, getTripMeta, isLangLoaded, langCode } from './langData.ts';
+import { getLangData, getPlaceI18n, getTripMeta, isLangLoaded, langCode } from './langData.ts';
 
 export { loadLocalized, LOCALIZED_LANGS } from './langData.ts';
 
@@ -97,7 +97,11 @@ export function localizeTrip(trip: Trip, lang?: string): Trip {
     ...meta.feats.map((f) => s(c, `f_${f}` as Key)),
     ...extraIncluded(c, trip),
   ])];
-  const description = `${s(c, `desc_${meta.act}` as Key)} ${s(c, 'w_places')}: ${meta.places.join(', ')}. ${featLabels.join(', ')}.`;
+  // Generic place descriptors are translated for de/ru/pl/cs/nl/fr/it/es/ar
+  // (exact match, lazy tripMeta chunk); proper nouns stay exact.
+  const placeIdx = ['de', 'ru', 'pl', 'cs', 'nl', 'fr', 'it', 'es', 'ar'].indexOf(c);
+  const places = meta.places.map((p) => (placeIdx >= 0 ? getPlaceI18n()?.[p]?.[placeIdx] || p : p));
+  const description = `${s(c, `desc_${meta.act}` as Key)} ${s(c, 'w_places')}: ${places.join(', ')}. ${featLabels.join(', ')}.`;
   const duration = words(c, trip.duration);
   const location = getLangData(c).loc[trip.location] || trip.location;
   const groupSize = words(c, trip.groupSize);
@@ -106,7 +110,7 @@ export function localizeTrip(trip: Trip, lang?: string): Trip {
   // facts (duration/location/group/availability/included from the data), then
   // how booking works. Prices are never written into the prose.
   const longDescription = [
-    longformText(c, `long_${meta.act}` as Parameters<typeof longformText>[1], { places: meta.places.join(', ') }),
+    longformText(c, `long_${meta.act}` as Parameters<typeof longformText>[1], { places: places.join(', ') }),
     longformText(c, 'practical', {
       duration, location, group: groupSize, availability,
       included: featLabels.join(', '),
@@ -122,7 +126,7 @@ export function localizeTrip(trip: Trip, lang?: string): Trip {
     location,
     groupSize,
     availability,
-    highlights: [...meta.places, ...featLabels],
+    highlights: [...places, ...featLabels],
     included: featLabels,
     // category intentionally unchanged: it is the filter/theme key;
     // components render its label via existing trips.filter.* locale keys.

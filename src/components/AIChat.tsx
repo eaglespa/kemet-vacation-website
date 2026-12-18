@@ -222,7 +222,10 @@ export default function AIChat() {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
-  const [listening, setListening] = useState(false);
+  const [listening, setListeningState] = useState(false);
+  const listeningRef = useRef(false);
+  const recogCancelledRef = useRef(false);
+  const setListening = (v: boolean) => { listeningRef.current = v; setListeningState(v); };
   const [speakingId, setSpeakingId] = useState<number | null>(null);
   const [lead, setLead] = useState<Lead>({});
   const [awaiting, setAwaiting] = useState<'date' | 'guests' | 'hotel' | null>(null);
@@ -286,7 +289,7 @@ export default function AIChat() {
   useEffect(() => {
     setMessages((prev) =>
       prev.length <= 1
-        ? [{ id: 0, role: 'bot', text: stringsFor(language)[1], lang: language }]
+        ? [{ id: 0, role: 'bot', text: stringsFor(language)[1], lang: STR[language] ? language : 'en' }]
         : prev,
     );
   }, [language]);
@@ -308,6 +311,8 @@ export default function AIChat() {
       synth.removeEventListener?.('voiceschanged', load);
       tokenRef.current++;
       synth.cancel();
+      recogCancelledRef.current = true;
+      try { recogRef.current?.stop(); } catch { /* already ended */ }
     };
   }, []);
 
@@ -330,7 +335,7 @@ export default function AIChat() {
         // A loaded voice list with no voice for this language would speak in
         // the wrong voice (gibberish): say so in text instead. An empty list
         // means voices are still loading, so utter.lang gets its chance.
-        if (voices.length && msg.lang !== 'en' && !hasVoiceFor(voices, msg.lang, locale)) {
+        if (voices.length && !hasVoiceFor(voices, msg.lang, locale)) {
           voiceModeRef.current = false;
           setSpeaking(null);
           setMessages((prev) => prev.some((m) => m.id === msg.id + 0.5)
@@ -505,7 +510,9 @@ export default function AIChat() {
         trips: chosen,
         links: [{ label: s[3], href: waLink(`RAM / KEMET\n${leadSummary(current, s)}`), primary: true }],
       });
-      if (wantsBook) setTimeout(() => askNextLead(current, s, lang), 500);
+      // In voice mode let the recommendation finish speaking before the
+      // date question cancels it mid-sentence.
+      if (wantsBook) setTimeout(() => askNextLead(current, s, lang), voiceModeRef.current ? 6000 : 500);
       return;
     }
 
@@ -534,22 +541,23 @@ export default function AIChat() {
     if (!fromVoice) voiceModeRef.current = false; // typed = no auto-speak
     setInput('');
     const detected = detectLanguage(value, language);
-    lastLangRef.current = detected;
+    if (!awaitingRef.current) lastLangRef.current = detected;
     setMessages((p) => [...p, { id: idRef.current++, role: 'user', text: value, lang: detected }]);
     setTyping(true);
     setTimeout(() => { setTyping(false); answer(value); }, 450);
   };
 
   const stopVoice = () => {
+    recogCancelledRef.current = true; // a late final transcript must not send
     if (recogTimerRef.current) { clearTimeout(recogTimerRef.current); recogTimerRef.current = null; }
     try { recogRef.current?.stop(); } catch { /* already ended */ }
     setListening(false);
   };
 
   const startVoice = () => {
-    if (listening) return; // double-tap guard: never run two recognizers
+    if (listeningRef.current) return; // double-tap guard: never run two recognizers
     const Ctor = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!Ctor) { voiceModeRef.current = false; pushBot(t[13], language); return; }
+    if (!Ctor) { voiceModeRef.current = false; const micLang = lastLangRef.current || language; pushBot(stringsFor(micLang)[13], STR[micLang] ? micLang : 'en'); return; }
     try {
       const recog = new Ctor();
       recogRef.current = recog;
@@ -560,6 +568,7 @@ export default function AIChat() {
       recog.continuous = false;
       recog.maxAlternatives = 1;
       voiceModeRef.current = true;
+      recogCancelledRef.current = false;
       let sentFinal = false; // duplicate guard: repeated final events send once
       // Stuck-mic guard: no result and no end event within 15s -> reset, so
       // the mic button never stays red forever.
@@ -567,6 +576,7 @@ export default function AIChat() {
         if (!sentFinal) { voiceModeRef.current = false; stopVoice(); }
       }, 15000);
       recog.onresult = (event: any) => {
+        if (recogCancelledRef.current) return;
         let transcript = '';
         let final = false;
         for (const result of event.results) {
@@ -591,7 +601,10 @@ export default function AIChat() {
           pushBot(MIC_DENIED[micLang] || MIC_DENIED.en, micLang);
         } else if (!isIgnorableSpeechError(event?.error)) {
           voiceModeRef.current = false;
-          pushBot(t[13], language);
+          const micLang = lastLangRef.current || language;
+          pushBot(stringsFor(micLang)[13], STR[micLang] ? micLang : 'en');
+        } else {
+          voiceModeRef.current = false;
         }
       };
       recog.onend = () => {
@@ -603,7 +616,8 @@ export default function AIChat() {
     } catch {
       voiceModeRef.current = false;
       setListening(false);
-      pushBot(t[13], language);
+      const micLang = lastLangRef.current || language;
+      pushBot(stringsFor(micLang)[13], STR[micLang] ? micLang : 'en');
     }
   };
 

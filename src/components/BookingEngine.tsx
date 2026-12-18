@@ -118,7 +118,7 @@ export default function BookingEngine({ trip }: { trip: Trip; onClose: () => voi
                 <span className="font-semibold text-white">{formatPrice(total)}</span>
               </div>
               <div className="flex justify-between text-xs text-white/80">
-                <span>{t('booking.egyptologistIncluded', 'Private Egyptologist & All Entrance Fees')}</span>
+                <span>{t('booking.egyptologistIncluded', 'Guide & entrance fees as listed on this trip')}</span>
                 <span className="text-green-400 font-semibold">{t('booking.included', 'Included')}</span>
               </div>
               <div className="w-full h-px bg-gold/20 my-2" />
