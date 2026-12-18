@@ -3,6 +3,7 @@ import { useApp } from '@/context/AppContext';
 import { trips } from '@/data/trips';
 import { X, ChevronLeft, ChevronRight, ZoomIn, Sparkles, Camera } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { imageSrcSet } from '@/lib/images';
 
 export default function Gallery() {
   const { t } = useApp();
@@ -83,6 +84,9 @@ export default function Gallery() {
             >
               <img
                 src={img}
+                srcSet={imageSrcSet(img)}
+                sizes="(max-width: 768px) 50vw, 400px"
+                decoding="async"
                 alt={t('alt.gallery', { index: index + 1 })}
                 loading="lazy"
                 width={400}

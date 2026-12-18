@@ -41,7 +41,7 @@ const FLEET: FleetVehicle[] = [
     category: 'Ultra-Luxury Executive',
     capacity: 'Up to 3 VIP Guests',
     luggage: '3 Large Suitcases',
-    image: '/images/1.jpg',
+    image: '/images/1.webp',
     tagline: 'The pinnacle of private executive transport with acoustic privacy glass and massage seats.',
     features: [
       'Active multicontour massage seats',
@@ -58,7 +58,7 @@ const FLEET: FleetVehicle[] = [
     category: 'VIP Luxury Mobile Suite',
     capacity: 'Up to 5 VIP Guests',
     luggage: '6 Large Suitcases',
-    image: '/images/2.jpg',
+    image: '/images/2.webp',
     tagline: 'Custom Maybach captain chairs with an ambient starlight ceiling and electric privacy partition.',
     features: [
       'Rolls-Royce style starlight fiber-optic ceiling',
@@ -75,7 +75,7 @@ const FLEET: FleetVehicle[] = [
     category: 'Presidential Luxury Van',
     capacity: 'Up to 9 VIP Guests',
     luggage: '12 Large Suitcases',
-    image: '/images/3.jpg',
+    image: '/images/3.webp',
     tagline: 'Spacious walk-in executive cabin designed for delegations and large families demanding ultimate space.',
     features: [
       'Generous headroom with individual leather recliners',
@@ -92,7 +92,7 @@ const FLEET: FleetVehicle[] = [
     category: 'Luxury Off-Road Expedition',
     capacity: 'Up to 4 VIP Guests',
     luggage: '4 Large Suitcases',
-    image: '/images/desert-safari.jpg',
+    image: '/images/desert-safari.webp',
     tagline: 'Uncompromising desert capability paired with plush leather interior for off-road archaeological exploration.',
     features: [
       'Heavy-duty desert suspension with smooth ride',
@@ -345,7 +345,7 @@ export default function VIPFleetFastTrack() {
               <div className="lg:col-span-5">
                 <div className="relative rounded-2xl overflow-hidden border border-amber-400/40 shadow-2xl bg-slate-950">
                   <img
-                    src="/images/pyramids.jpg"
+                    src="/images/pyramids.webp"
                     alt="Cairo VIP Airport"
                     className="w-full h-72 object-cover opacity-60"
                   />

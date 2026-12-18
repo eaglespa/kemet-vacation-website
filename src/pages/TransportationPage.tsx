@@ -206,16 +206,7 @@ Thank you! I look forward to your confirmation. 🙏`;
         
         {/* Global Fixed Video Background */}
         <div className="fixed inset-0 z-[-2] bg-black">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover"
-            poster="/images/hero-redsea.jpg"
-          >
-            <source src="/videos/Vacation.mp4" type="video/mp4" />
-          </video>
+          <img src="/images/hero-redsea-800.webp" srcSet="/images/hero-redsea-400.webp 400w, /images/hero-redsea-800.webp 800w, /images/hero-redsea.webp 1200w" sizes="100vw" alt="" aria-hidden="true" width={1200} height={686} decoding="async" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/40" />
         </div>
 

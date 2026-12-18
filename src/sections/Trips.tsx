@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import EgyptMap from '@/components/EgyptMap';
 import { motion, AnimatePresence } from 'framer-motion';
+import { imageSrcSet } from '@/lib/images';
 import { Link } from 'react-router';
 
 // Category specific styling configuration
@@ -285,6 +286,9 @@ export default function Trips() {
                     <Link to={`/trip/${trip.id}`} className="block w-full h-full cursor-pointer">
                       <img
                         src={trip.image}
+                        srcSet={imageSrcSet(trip.image)}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                        decoding="async"
                         alt={t('alt.trip', { title: lt.title })}
                         loading="lazy"
                         width={400}

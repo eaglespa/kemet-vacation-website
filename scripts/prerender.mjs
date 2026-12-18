@@ -25,7 +25,7 @@ const PHONE = '+20 113 131 2402';
 const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const escText = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const unescapeJs = (s) => s.replace(/\\"/g, '"').replace(/\\'/g, "'").replace(/\\n/g, ' ').replace(/\\\\/g, '\\');
-const truncate = (s, max = 300) => {
+const truncate = (s, max = 160) => {
   const clean = String(s).replace(/\s+/g, ' ').trim();
   if (clean.length <= max) return clean;
   const cut = clean.slice(0, max);
@@ -164,6 +164,12 @@ const STATIC_PAGES = {
   },
 };
 
+const WEBP_ONLY = /\/(HM|SP|VISA|Saqqara|hero|blob[^/]*)\.webp$/i;
+const ogPath = (img) =>
+  img && img.startsWith('/images/') && /\.webp$/i.test(img) && !WEBP_ONLY.test(img)
+    ? img.replace(/\.webp$/i, '.jpg')
+    : img;
+
 function routeMeta(path) {
   if (STATIC_PAGES[path]) return { ...STATIC_PAGES[path], type: 'website', image: '/logo.jpg', crumbs: path === '/' ? [['Home', '/']] : [['Home', '/'], [STATIC_PAGES[path].h1, path]] };
 
@@ -175,7 +181,7 @@ function routeMeta(path) {
     return {
       title: `${name} | Luxury Egypt Tours | KEMET VACATION`,
       description: truncate(trip?.description || `Book ${name} with KEMET VACATION: private luxury Egypt tour with licensed guide, hotel pickup and 24/7 concierge support.`),
-      h1: name, type: 'article', image: trip?.image || '/logo.jpg', trip,
+      h1: name, type: 'article', image: ogPath(trip?.image) || '/logo.jpg', trip,
       crumbs: [['Home', '/'], ...(citySlug && CITY_NAMES[citySlug] ? [[CITY_NAMES[citySlug], `/city/${citySlug}`]] : []), [name, path]],
     };
   }
@@ -200,7 +206,7 @@ function routeMeta(path) {
     return {
       title: `${name} | KEMET VACATION`,
       description: truncate(post?.excerpt || `Read the KEMET VACATION guide: ${name}. Egypt travel tips from our Hurghada concierge team.`),
-      h1: name, type: 'article', image: post?.image || '/logo.jpg', post,
+      h1: name, type: 'article', image: ogPath(post?.image) || '/logo.jpg', post,
       crumbs: [['Home', '/'], ['Blog', '/blog'], [name, path]],
     };
   }
@@ -249,9 +255,11 @@ function schemaGraph(path, meta, canonical) {
       '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: meta.title,
       description: meta.description, isPartOf: { '@id': `${SITE}/#website` },
       about: { '@id': `${SITE}/#organization` }, inLanguage: 'en',
+      primaryImageOfPage: { '@type': 'ImageObject', url: meta.image.startsWith('http') ? meta.image : SITE + meta.image },
+      breadcrumb: { '@id': `${canonical}#breadcrumb` },
     },
     {
-      '@type': 'BreadcrumbList',
+      '@type': 'BreadcrumbList', '@id': `${canonical}#breadcrumb`,
       itemListElement: meta.crumbs.map(([name, href], i) => ({
         '@type': 'ListItem', position: i + 1, name, item: href === '/' ? `${SITE}/` : SITE + href,
       })),
@@ -262,7 +270,7 @@ function schemaGraph(path, meta, canonical) {
     const t = meta.trip;
     graph.push({
       '@type': 'TouristTrip', name: t.title, description: t.description,
-      image: SITE + t.image, url: canonical,
+      image: SITE + ogPath(t.image), url: canonical,
       provider: { '@id': `${SITE}/#organization` },
       touristType: ['Luxury Travelers', 'Couples', 'Families', 'Adventure Seekers'],
       ...(t.highlights.length ? {
@@ -271,30 +279,40 @@ function schemaGraph(path, meta, canonical) {
     });
     if (t.price !== null) {
       graph.push({
-        '@type': 'Product', name: t.title, description: t.description, image: SITE + t.image,
+        '@type': 'Product', name: t.title, description: t.description, image: SITE + ogPath(t.image),
         brand: { '@type': 'Brand', name: 'KEMET VACATION' },
         offers: {
           '@type': 'Offer', url: canonical, priceCurrency: t.currency, price: t.price,
           availability: 'https://schema.org/InStock',
+          priceValidUntil: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10),
+          seller: { '@id': `${SITE}/#organization` },
         },
       });
     }
   }
   if (meta.city) {
+    const CITY_GEO = {
+      Hurghada: [27.2579, 33.8116], Cairo: [29.9792, 31.1342], Luxor: [25.6872, 32.6396],
+      Aswan: [24.0889, 32.8998], 'Sharm El Sheikh': [27.9158, 34.3299], Alexandria: [31.2001, 29.9187],
+    };
+    const [latitude, longitude] = CITY_GEO[meta.city] || [27.2579, 33.8116];
     graph.push({
       '@type': 'TouristDestination', name: `${meta.city}, Egypt`, description: meta.description,
-      url: canonical, geo: { '@type': 'GeoCoordinates', latitude: 27.2579, longitude: 33.8116 },
+      url: canonical, geo: { '@type': 'GeoCoordinates', latitude, longitude },
+      containedInPlace: { '@type': 'Country', name: 'Egypt' },
+      touristType: ['Luxury Travelers', 'Couples', 'Families', 'Adventure Seekers'],
     });
   }
   if (meta.post) {
     graph.push({
       '@type': 'Article', headline: meta.post.title, description: meta.description,
-      image: SITE + meta.post.image, datePublished: meta.post.date,
-      author: { '@type': 'Organization', name: 'KEMET VACATION' },
+      image: SITE + ogPath(meta.post.image), datePublished: meta.post.date,
+      dateModified: new Date().toISOString().slice(0, 10), inLanguage: 'en',
+      author: { '@id': `${SITE}/#organization` },
       publisher: { '@id': `${SITE}/#organization` }, mainEntityOfPage: canonical,
     });
   }
-  if (path === '/faq') {
+  if (path === '/faq' || path === '/') {
     const faqs = [];
     for (let i = 1; i <= 6; i += 1) {
       const q = locale[`faq.q${i}`]; const a = locale[`faq.a${i}`];
@@ -350,7 +368,7 @@ function renderRoute(template, path) {
   // Correct LCP preload on every route: the cinematic intro WebP is the
   // first full-screen paint; the old hero-redsea.jpg poster preload competed with it.
   html = html.replace(/<link rel="preload" as="image"[^>]*>/,
-    '<link rel="preload" as="image" href="/intro.webp" type="image/webp" fetchpriority="high" />');
+    '<link rel="preload" as="image" href="/intro.webp" imagesrcset="/intro-640.webp 640w, /intro-960.webp 960w, /intro.webp 1600w" imagesizes="100vw" type="image/webp" fetchpriority="high" />');
 
   // Reciprocal hreflang for this route: 31 languages + x-default, no Hebrew.
   html = html.replace(/\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>/g, '');
@@ -374,7 +392,13 @@ function renderRoute(template, path) {
   }
   const links = [...related.slice(0, 12), ...KEY_LINKS]
     .map(([href, label]) => `          <a href="${href}">${escText(label)}</a>`).join('\n');
-  const noscript = `<noscript>\n      <main>\n        <h1>${escText(meta.h1)}</h1>\n        <p>${escText(meta.description)} Contact: ${PHONE}.</p>\n        <nav aria-label="Key pages">\n${links}\n        </nav>\n      </main>\n    </noscript>`;
+  const tripFacts = meta.trip
+    ? `<p>${escText(meta.trip.title)}${meta.trip.location ? ` in ${escText(meta.trip.location)}, Egypt` : ''}${meta.trip.duration ? ` · Duration: ${escText(meta.trip.duration)}` : ''}${meta.trip.price !== null ? ` · Price: ${meta.trip.price} ${escText(meta.trip.currency)} per person` : ''}.</p>` +
+      (meta.trip.highlights.length
+        ? `<h2>Highlights</h2><ul>${meta.trip.highlights.map((h) => `<li>${escText(h)}</li>`).join('')}</ul>`
+        : '')
+    : '';
+  const noscript = `<noscript>\n      <main>\n        <h1>${escText(meta.h1)}</h1>\n        <p>${escText(meta.description)} Contact: ${PHONE}.</p>${tripFacts}\n        <nav aria-label="Key pages">\n${links}\n        </nav>\n      </main>\n    </noscript>`;
   html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, noscript);
 
   return { html, meta, canonical };

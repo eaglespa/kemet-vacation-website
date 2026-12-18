@@ -12,13 +12,33 @@ const BackgroundMusic = lazy(() => import('@/components/BackgroundMusic'));
 
 function GlobalAppFeatures() {
   const { isSearchOpen, setIsSearchOpen } = useApp();
+  if (!isSearchOpen) return null;
   return (
-    <>
-      <Suspense fallback={null}>
-        <SpotlightSearch isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
-      </Suspense>
-    </>
+    <Suspense fallback={null}>
+      <SpotlightSearch isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+    </Suspense>
   );
+}
+
+// Mount overlay widgets only when the browser is idle, so their JS never
+// competes with first paint / the cinematic intro / LCP.
+function useIdleMount(delayMs = 2500) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let idleId: number | undefined;
+    const timer = setTimeout(() => {
+      if ('requestIdleCallback' in window) {
+        idleId = window.requestIdleCallback(() => setReady(true), { timeout: 2000 });
+      } else {
+        setReady(true);
+      }
+    }, delayMs);
+    return () => {
+      clearTimeout(timer);
+      if (idleId !== undefined && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
+    };
+  }, [delayMs]);
+  return ready;
 }
 
 // Lazy load pages for performance scaling
@@ -35,6 +55,7 @@ const FAQPage = lazy(() => import('@/pages/FAQPage'));
 const BlogPage = lazy(() => import('@/pages/BlogPage'));
 
 export default function App() {
+  const overlaysReady = useIdleMount();
   const [phase, setPhase] = useState<'loading' | 'fading' | 'done'>(() => { try { return sessionStorage.getItem('hasSeenIntro') ? 'done' : 'loading'; } catch { return 'loading'; } });
 
   useEffect(() => {
@@ -106,23 +127,27 @@ export default function App() {
           </Routes>
         </Suspense>
 
-        {/* Cookie Consent — GDPR compliant */}
-        <Suspense fallback={null}>
-          <CookieConsent />
-        </Suspense>
+        {overlaysReady && (
+          <>
+            {/* Cookie Consent — GDPR compliant */}
+            <Suspense fallback={null}>
+              <CookieConsent />
+            </Suspense>
 
-        {/* Push Notification Permission */}
-        <Suspense fallback={null}>
-          <PushPermission />
-        </Suspense>
+            {/* Push Notification Permission */}
+            <Suspense fallback={null}>
+              <PushPermission />
+            </Suspense>
 
-        {/* Global search */}
+            {/* Ambient background music — starts on first gesture */}
+            <Suspense fallback={null}>
+              <BackgroundMusic />
+            </Suspense>
+          </>
+        )}
+
+        {/* Spotlight Search mounts on demand when opened */}
         <GlobalAppFeatures />
-
-        {/* Ambient background music — auto-plays & loops */}
-        <Suspense fallback={null}>
-          <BackgroundMusic />
-        </Suspense>
       </AppProvider>
     </ErrorBoundary>
   );

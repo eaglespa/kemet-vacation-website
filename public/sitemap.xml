@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://kemetvacation.com</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://kemetvacation.com"/>
@@ -35,8 +35,6 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://kemetvacation.com/transportation</loc>
@@ -73,8 +71,6 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/transportation?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/transportation"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kemetvacation.com/city/hurghada</loc>
@@ -111,8 +107,6 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/city/hurghada?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/city/hurghada"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kemetvacation.com/city/cairo</loc>
@@ -149,8 +143,6 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/city/cairo?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/city/cairo"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kemetvacation.com/city/luxor</loc>
@@ -187,8 +179,6 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/city/luxor?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/city/luxor"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kemetvacation.com/city/aswan</loc>
@@ -225,8 +215,6 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/city/aswan?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/city/aswan"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kemetvacation.com/city/sharm-el-sheikh</loc>
@@ -263,8 +251,6 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/city/sharm-el-sheikh?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/city/sharm-el-sheikh"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kemetvacation.com/city/alexandria</loc>
@@ -301,8 +287,6 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/city/alexandria?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/city/alexandria"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kemetvacation.com/about</loc>
@@ -339,8 +323,6 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/about?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/about"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kemetvacation.com/contact</loc>
@@ -377,8 +359,6 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/contact?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/contact"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kemetvacation.com/faq</loc>
@@ -415,8 +395,6 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/faq?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/faq"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kemetvacation.com/blog</loc>
@@ -453,8 +431,6 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/blog?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/blog"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kemetvacation.com/blog/best-time-to-visit-hurghada-a-complete-weather-travel-guide</loc>
@@ -491,8 +467,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/blog/best-time-to-visit-hurghada-a-complete-weather-travel-guide?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/blog/best-time-to-visit-hurghada-a-complete-weather-travel-guide"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/beach-resort.jpg</image:loc><image:title>Best Time to Visit Hurghada: A Complete Weather &amp; Travel Guide</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/blog/top-10-luxury-resorts-and-private-beaches-in-the-red-sea</loc>
@@ -529,8 +504,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/blog/top-10-luxury-resorts-and-private-beaches-in-the-red-sea?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/blog/top-10-luxury-resorts-and-private-beaches-in-the-red-sea"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/yacht-charter.jpg</image:loc><image:title>Top 10 Luxury Resorts and Private Beaches in the Red Sea</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/blog/the-ultimate-guide-to-scuba-diving-in-the-red-sea</loc>
@@ -567,8 +541,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/blog/the-ultimate-guide-to-scuba-diving-in-the-red-sea?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/blog/the-ultimate-guide-to-scuba-diving-in-the-red-sea"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/scuba-diving.jpg</image:loc><image:title>The Ultimate Guide to Scuba Diving in the Red Sea</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/blog/cairo-in-48-hours-a-vip-guide-to-the-pyramids-and-beyond</loc>
@@ -605,8 +578,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/blog/cairo-in-48-hours-a-vip-guide-to-the-pyramids-and-beyond?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/blog/cairo-in-48-hours-a-vip-guide-to-the-pyramids-and-beyond"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/pyramids.jpg</image:loc><image:title>Cairo in 48 Hours: A VIP Guide to the Pyramids and Beyond</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/blog/luxor-aswan-nile-river-cruises-what-to-expect</loc>
@@ -643,8 +615,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/blog/luxor-aswan-nile-river-cruises-what-to-expect?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/blog/luxor-aswan-nile-river-cruises-what-to-expect"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/nile-cruise.jpg</image:loc><image:title>Luxor &amp; Aswan Nile River Cruises: What to Expect</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/blog/bedouin-desert-safaris-sunset-dinners-and-dune-bashing</loc>
@@ -681,8 +652,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/blog/bedouin-desert-safaris-sunset-dinners-and-dune-bashing?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/blog/bedouin-desert-safaris-sunset-dinners-and-dune-bashing"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/desert-safari.jpg</image:loc><image:title>Bedouin Desert Safaris: Sunset Dinners and Dune Bashing</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/blog/swimming-with-dolphins-in-hurghada-ethical-safe-encounters</loc>
@@ -719,8 +689,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/blog/swimming-with-dolphins-in-hurghada-ethical-safe-encounters?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/blog/swimming-with-dolphins-in-hurghada-ethical-safe-encounters"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/dolphin-tour.jpg</image:loc><image:title>Swimming with Dolphins in Hurghada: Ethical &amp; Safe Encounters</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/blog/how-to-plan-a-honeymoon-in-egypt-romantic-destinations</loc>
@@ -757,8 +726,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/blog/how-to-plan-a-honeymoon-in-egypt-romantic-destinations?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/blog/how-to-plan-a-honeymoon-in-egypt-romantic-destinations"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/HM.webp</image:loc><image:title>How to Plan a Honeymoon in Egypt: Romantic Destinations</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/blog/egypt-visa-requirements-2026-a-seamless-entry-guide</loc>
@@ -795,8 +763,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/blog/egypt-visa-requirements-2026-a-seamless-entry-guide?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/blog/egypt-visa-requirements-2026-a-seamless-entry-guide"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/VISA.webp</image:loc><image:title>Egypt Visa Requirements 2026: A Seamless Entry Guide</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/blog/what-to-pack-for-an-egyptian-luxury-vacation</loc>
@@ -833,8 +800,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/blog/what-to-pack-for-an-egyptian-luxury-vacation?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/blog/what-to-pack-for-an-egyptian-luxury-vacation"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/luxor-temple.jpg</image:loc><image:title>What to Pack for an Egyptian Luxury Vacation</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/luxor-east-west-bank-2-day-tour-hurghada</loc>
@@ -871,8 +837,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/luxor-east-west-bank-2-day-tour-hurghada?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/luxor-east-west-bank-2-day-tour-hurghada"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/luxor-east-west-bank-2-day-tour-hurghada-1.jpg</image:loc><image:title>Luxor East &amp; West Bank: 2-Day Tour from Hurghada</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/abu-simbel-day-trip-plane-cairo</loc>
@@ -909,8 +874,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/abu-simbel-day-trip-plane-cairo?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/abu-simbel-day-trip-plane-cairo"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/abu-simbel-day-trip-plane-cairo-1.jpg</image:loc><image:title>Abu Simbel Day Trip by Plane from Cairo</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/pharaohs-village-al-azhar-park-cairo</loc>
@@ -947,8 +911,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/pharaohs-village-al-azhar-park-cairo?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/pharaohs-village-al-azhar-park-cairo"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/pharaohs-village-al-azhar-park-cairo-1.jpg</image:loc><image:title>Pharaohs Village &amp; Al Azhar Park: Cairo Family Day Tour</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/alexandria-day-trip-from-cairo</loc>
@@ -985,8 +948,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/alexandria-day-trip-from-cairo?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/alexandria-day-trip-from-cairo"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/alexandria-day-trip-from-cairo-1.jpg</image:loc><image:title>Alexandria Day Trip from Cairo: Pearl of the Mediterranean</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/cairo-museum-citadel-khan-el-khalili</loc>
@@ -1023,8 +985,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/cairo-museum-citadel-khan-el-khalili?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/cairo-museum-citadel-khan-el-khalili"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/cairo-museum-citadel-khan-el-khalili-1.jpg</image:loc><image:title>Cairo Day Tour: Egyptian Museum, Citadel of Saladin &amp; Khan el-Khalili</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/cairo-pyramids-grand-egyptian-museum-gem</loc>
@@ -1061,8 +1022,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/cairo-pyramids-grand-egyptian-museum-gem?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/cairo-pyramids-grand-egyptian-museum-gem"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/cairo-pyramids-grand-egyptian-museum-gem-1.jpg</image:loc><image:title>Cairo Pyramids &amp; Grand Egyptian Museum Tour</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/coptic-quarter-old-cairo-heritage</loc>
@@ -1099,8 +1059,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/coptic-quarter-old-cairo-heritage?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/coptic-quarter-old-cairo-heritage"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/coptic-quarter-old-cairo-heritage-1.jpg</image:loc><image:title>Coptic Quarter &amp; Old Cairo: Christian Heritage Day Tour</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/nile-dinner-cruise-cairo-oriental-show</loc>
@@ -1137,8 +1096,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/nile-dinner-cruise-cairo-oriental-show?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/nile-dinner-cruise-cairo-oriental-show"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/nile-dinner-cruise-cairo-oriental-show-1.jpg</image:loc><image:title>Nile Dinner Cruise in Cairo with Oriental Show</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/fayum-oasis-waterfalls-lakes-day-trip</loc>
@@ -1175,8 +1133,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/fayum-oasis-waterfalls-lakes-day-trip?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/fayum-oasis-waterfalls-lakes-day-trip"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/fayum-oasis-waterfalls-lakes-day-trip-1.jpg</image:loc><image:title>Fayum Oasis Day Trip from Cairo: Waterfalls, Lakes &amp; Ancient Ruins</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/pyramids-memphis-saqqara-full-story</loc>
@@ -1213,8 +1170,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/pyramids-memphis-saqqara-full-story?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/pyramids-memphis-saqqara-full-story"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/pyramids-memphis-saqqara-full-story-1.jpg</image:loc><image:title>Pyramids, Memphis &amp; Saqqara Tour: Cairo's Full Pyramid Story</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/pyramids-sound-and-light-show-cairo</loc>
@@ -1251,8 +1207,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/pyramids-sound-and-light-show-cairo?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/pyramids-sound-and-light-show-cairo"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/pyramids-sound-and-light-show-cairo-1.jpg</image:loc><image:title>Sound and Light Show at the Pyramids: Cairo Evening Tour</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/cairo-private-day-trip-from-hurghada</loc>
@@ -1289,8 +1244,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/cairo-private-day-trip-from-hurghada?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/cairo-private-day-trip-from-hurghada"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/cairo-private-day-trip-from-hurghada-1.jpg</image:loc><image:title>Cairo Day Trip from Hurghada: Museum, Citadel &amp; Old Cairo (Private Tour)</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/cairo-day-trip-hurghada-bus-pyramids-gem</loc>
@@ -1327,8 +1281,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/cairo-day-trip-hurghada-bus-pyramids-gem?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/cairo-day-trip-hurghada-bus-pyramids-gem"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/cairo-day-trip-hurghada-bus-pyramids-gem-1.jpg</image:loc><image:title>Cairo Day Trip from Hurghada by Bus: Pyramids &amp; Grand Egyptian Museum</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/hurghada-morning-quad-tour-atv-safari</loc>
@@ -1365,8 +1318,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/hurghada-morning-quad-tour-atv-safari?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/hurghada-morning-quad-tour-atv-safari"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/hurghada-morning-quad-tour-atv-safari-1.jpg</image:loc><image:title>Hurghada Morning Quad Tour: 3-Hour Desert ATV Safari</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/dolphin-house-snorkeling-trip-hurghada</loc>
@@ -1403,8 +1355,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/dolphin-house-snorkeling-trip-hurghada?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/dolphin-house-snorkeling-trip-hurghada"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/dolphin-house-snorkeling-trip-hurghada-1.jpg</image:loc><image:title>Dolphin House Snorkeling Trip from Hurghada</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/cairo-day-trip-hurghada-by-flight-pyramids</loc>
@@ -1441,8 +1392,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/cairo-day-trip-hurghada-by-flight-pyramids?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/cairo-day-trip-hurghada-by-flight-pyramids"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/cairo-day-trip-hurghada-by-flight-pyramids-1.jpg</image:loc><image:title>Cairo Day Trip from Hurghada by Flight: Pyramids, Sphinx &amp; Grand Museum</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/dendera-abydos-day-trip-hurghada</loc>
@@ -1479,8 +1429,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/dendera-abydos-day-trip-hurghada?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/dendera-abydos-day-trip-hurghada"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/dendera-abydos-day-trip-hurghada-1.jpg</image:loc><image:title>Dendera &amp; Abydos Day Trip from Hurghada</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/orange-bay-snorkeling-trip-hurghada</loc>
@@ -1517,8 +1466,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/orange-bay-snorkeling-trip-hurghada?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/orange-bay-snorkeling-trip-hurghada"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/orange-bay-snorkeling-trip-hurghada-1.jpg</image:loc><image:title>Orange Bay Snorkeling Trip from Hurghada</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/st-anthony-st-paul-monasteries-hurghada</loc>
@@ -1555,8 +1503,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/st-anthony-st-paul-monasteries-hurghada?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/st-anthony-st-paul-monasteries-hurghada"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/st-anthony-st-paul-monasteries-hurghada-1.jpg</image:loc><image:title>St. Anthony &amp; St. Paul Monasteries Day Trip from Hurghada</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/hurghada-super-safari-quad-buggy-jeep-bbq</loc>
@@ -1593,8 +1540,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/hurghada-super-safari-quad-buggy-jeep-bbq?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/hurghada-super-safari-quad-buggy-jeep-bbq"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/hurghada-super-safari-quad-buggy-jeep-bbq-1.jpg</image:loc><image:title>Hurghada Super Safari: Quad, Buggy, Jeep &amp; BBQ Dinner</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/paradise-island-snorkeling-trip-hurghada</loc>
@@ -1631,8 +1577,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/paradise-island-snorkeling-trip-hurghada?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/paradise-island-snorkeling-trip-hurghada"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/paradise-island-snorkeling-trip-hurghada-1.jpg</image:loc><image:title>Paradise Island Snorkeling Trip from Hurghada</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/luxor-private-day-trip-hurghada-karnak-habu</loc>
@@ -1669,8 +1614,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/luxor-private-day-trip-hurghada-karnak-habu?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/luxor-private-day-trip-hurghada-karnak-habu"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/luxor-private-day-trip-hurghada-karnak-habu-1.jpg</image:loc><image:title>Luxor Private Day Trip from Hurghada: Karnak, Luxor Temple &amp; Habu Temple</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/luxor-sightseeing-day-trip-hurghada-bus</loc>
@@ -1707,8 +1651,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/luxor-sightseeing-day-trip-hurghada-bus?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/luxor-sightseeing-day-trip-hurghada-bus"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/luxor-sightseeing-day-trip-hurghada-bus-1.jpg</image:loc><image:title>Luxor Sightseeing Day Trip from Hurghada by Bus</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/abydos-dendera-luxor-private-2-day-tour-hurghada</loc>
@@ -1745,8 +1688,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/abydos-dendera-luxor-private-2-day-tour-hurghada?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/abydos-dendera-luxor-private-2-day-tour-hurghada"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/abydos-dendera-luxor-private-2-day-tour-hurghada-1.jpg</image:loc><image:title>Abydos, Dendera &amp; Luxor: Private 2-Day Culture Tour from Hurghada</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/luxor-to-cairo-day-trip-by-flight</loc>
@@ -1783,8 +1725,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/luxor-to-cairo-day-trip-by-flight?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/luxor-to-cairo-day-trip-by-flight"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/luxor-to-cairo-day-trip-by-flight-1.jpg</image:loc><image:title>Day Trip from Luxor to Cairo by Flight: Pyramids, Grand Museum &amp; Khan el-Khalili</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/dendera-abydos-temples-luxor-day-trip</loc>
@@ -1821,8 +1762,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/dendera-abydos-temples-luxor-day-trip?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/dendera-abydos-temples-luxor-day-trip"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/dendera-abydos-temples-luxor-day-trip-1.jpg</image:loc><image:title>Dendera &amp; Abydos Temples: Luxor Day Trip</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/edfu-kom-ombo-temples-luxor-excursion</loc>
@@ -1859,8 +1799,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/edfu-kom-ombo-temples-luxor-excursion?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/edfu-kom-ombo-temples-luxor-excursion"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/edfu-kom-ombo-temples-luxor-excursion-1.jpg</image:loc><image:title>Edfu &amp; Kom Ombo Temples Excursion from Luxor</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/hot-air-balloon-ride-luxor-sunrise</loc>
@@ -1897,8 +1836,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/hot-air-balloon-ride-luxor-sunrise?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/hot-air-balloon-ride-luxor-sunrise"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/hot-air-balloon-ride-luxor-sunrise-1.jpg</image:loc><image:title>Hot Air Balloon Ride over Luxor at Sunrise</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/karnak-temple-sound-and-light-show</loc>
@@ -1935,8 +1873,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/karnak-temple-sound-and-light-show?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/karnak-temple-sound-and-light-show"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/karnak-temple-sound-and-light-show-1.jpg</image:loc><image:title>Karnak Temple Sound and Light Show</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/luxor-east-bank-karnak-luxor-temple-tour</loc>
@@ -1973,8 +1910,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/luxor-east-bank-karnak-luxor-temple-tour?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/luxor-east-bank-karnak-luxor-temple-tour"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/luxor-east-bank-karnak-luxor-temple-tour-1.jpg</image:loc><image:title>Luxor East Bank Tour: Karnak Temple &amp; Luxor Temple</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/luxor-west-bank-habu-valley-of-kings</loc>
@@ -2011,8 +1947,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/luxor-west-bank-habu-valley-of-kings?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/luxor-west-bank-habu-valley-of-kings"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/luxor-west-bank-habu-valley-of-kings-1.jpg</image:loc><image:title>Luxor West Bank Tour: Habu Temple &amp; Valley of the Kings</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/luxor-east-west-bank-single-day</loc>
@@ -2049,8 +1984,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/luxor-east-west-bank-single-day?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/luxor-east-west-bank-single-day"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/luxor-east-west-bank-single-day-1.jpg</image:loc><image:title>Luxor East &amp; West Bank in a Single Day</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/pirates-yacht-orange-bay-hurghada</loc>
@@ -2087,8 +2021,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/pirates-yacht-orange-bay-hurghada?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/pirates-yacht-orange-bay-hurghada"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/pirates-yacht-orange-bay-hurghada-1.jpg</image:loc><image:title>Pirates Yacht Trip to Orange Bay: Afternoon Sailing &amp; Sunset Return</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/aswan-day-trip-from-luxor</loc>
@@ -2125,8 +2058,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/aswan-day-trip-from-luxor?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/aswan-day-trip-from-luxor"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/aswan-day-trip-from-luxor-1.jpg</image:loc><image:title>Aswan Day Trip from Luxor: High Dam, Philae Temple &amp; Nubian Village</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/ras-mohammed-white-island-sharm</loc>
@@ -2163,8 +2095,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/ras-mohammed-white-island-sharm?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/ras-mohammed-white-island-sharm"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/ras-mohammed-white-island-sharm-1.jpg</image:loc><image:title>Ras Mohammed &amp; White Island Boat Trip from Sharm El Sheikh</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/bahariya-white-desert-safari-cairo</loc>
@@ -2201,8 +2132,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/bahariya-white-desert-safari-cairo?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/bahariya-white-desert-safari-cairo"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/bahariya-white-desert-safari-cairo-1.jpg</image:loc><image:title>Bahariya Oasis &amp; White Desert: 2-Day Safari from Cairo</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/siwa-oasis-3day-tour-cairo</loc>
@@ -2239,8 +2169,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/siwa-oasis-3day-tour-cairo?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/siwa-oasis-3day-tour-cairo"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/siwa-oasis-3day-tour-cairo-1.jpg</image:loc><image:title>Siwa Oasis: 3-Day Tour from Cairo</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/el-alamein-day-trip-alexandria</loc>
@@ -2277,8 +2206,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/el-alamein-day-trip-alexandria?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/el-alamein-day-trip-alexandria"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/el-alamein-day-trip-alexandria-1.jpg</image:loc><image:title>El Alamein Day Trip from Alexandria</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/wadi-el-natrun-monasteries-alexandria</loc>
@@ -2315,8 +2243,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/wadi-el-natrun-monasteries-alexandria?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/wadi-el-natrun-monasteries-alexandria"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/wadi-el-natrun-monasteries-alexandria-1.jpg</image:loc><image:title>Wadi El Natrun Monasteries Day Trip from Alexandria</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/abu-simbel-day-trip-from-aswan</loc>
@@ -2353,8 +2280,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/abu-simbel-day-trip-from-aswan?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/abu-simbel-day-trip-from-aswan"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/abu-simbel-day-trip-from-aswan-1.jpg</image:loc><image:title>Abu Simbel Day Trip from Aswan</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/aswan-city-tour-philae-obelisk</loc>
@@ -2391,8 +2317,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/aswan-city-tour-philae-obelisk?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/aswan-city-tour-philae-obelisk"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/aswan-city-tour-philae-obelisk-1.jpg</image:loc><image:title>Aswan City Tour: High Dam, Philae Temple &amp; Unfinished Obelisk</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/nubian-village-felucca-sailing-aswan</loc>
@@ -2429,8 +2354,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/nubian-village-felucca-sailing-aswan?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/nubian-village-felucca-sailing-aswan"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/nubian-village-felucca-sailing-aswan-1.jpg</image:loc><image:title>Nubian Village &amp; Felucca Sailing Trip from Aswan</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/blue-hole-dahab-day-trip-sharm</loc>
@@ -2467,8 +2391,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/blue-hole-dahab-day-trip-sharm?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/blue-hole-dahab-day-trip-sharm"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/blue-hole-dahab-day-trip-sharm-1.jpg</image:loc><image:title>Blue Hole &amp; Dahab Day Trip from Sharm El Sheikh</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/fayoum-oasis-day-trip-cairo</loc>
@@ -2505,8 +2428,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/fayoum-oasis-day-trip-cairo?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/fayoum-oasis-day-trip-cairo"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/fayoum-oasis-day-trip-cairo-1.jpg</image:loc><image:title>Fayoum Oasis Day Trip from Cairo: Wadi El Rayan &amp; Magic Lake</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/luxor-aswan-nile-cruise-4days</loc>
@@ -2543,8 +2465,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/luxor-aswan-nile-cruise-4days?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/luxor-aswan-nile-cruise-4days"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/luxor-aswan-nile-cruise-4days-1.jpg</image:loc><image:title>Luxor to Aswan Nile Cruise: 4 Days / 3 Nights Five Stars</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/daily-diving-trip-hurghada</loc>
@@ -2581,8 +2502,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/daily-diving-trip-hurghada?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/daily-diving-trip-hurghada"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/daily-diving-trip-hurghada-1.jpg</image:loc><image:title>Daily Diving Trip in Hurghada: Two Guided Boat Dives</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/daily-diving-trip-sharm-el-sheikh</loc>
@@ -2619,8 +2539,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/daily-diving-trip-sharm-el-sheikh?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/daily-diving-trip-sharm-el-sheikh"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/daily-diving-trip-sharm-el-sheikh-1.jpg</image:loc><image:title>Daily Diving Trip in Sharm El Sheikh: Tiran &amp; Ras Mohammed</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/padi-diving-courses-egypt</loc>
@@ -2657,8 +2576,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/padi-diving-courses-egypt?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/padi-diving-courses-egypt"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/padi-diving-courses-egypt-1.jpg</image:loc><image:title>PADI Diving Courses in Hurghada &amp; Sharm El Sheikh</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/nile-cruise-luxor-to-aswan-4-days</loc>
@@ -2695,8 +2613,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/nile-cruise-luxor-to-aswan-4-days?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/nile-cruise-luxor-to-aswan-4-days"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/nile-cruise-luxor-to-aswan-4-days-1.jpg</image:loc><image:title>Nile Cruise Luxor to Aswan: 4 Days / 3 Nights</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/nile-cruise-aswan-to-luxor-4-days</loc>
@@ -2733,8 +2650,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/nile-cruise-aswan-to-luxor-4-days?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/nile-cruise-aswan-to-luxor-4-days"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/nile-cruise-aswan-to-luxor-4-days-1.jpg</image:loc><image:title>Nile Cruise Aswan to Luxor: 4 Days / 3 Nights</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/alexandria-citadel-catacombs-library-tour</loc>
@@ -2771,8 +2687,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/alexandria-citadel-catacombs-library-tour?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/alexandria-citadel-catacombs-library-tour"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/alexandria-citadel-catacombs-library-tour-1.jpg</image:loc><image:title>Alexandria VIP Day Tour: Citadel, Catacombs &amp; Ancient Library</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/trip/alexandria-mediterranean-coastal-heritage-escape</loc>
@@ -2809,8 +2724,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/trip/alexandria-mediterranean-coastal-heritage-escape?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/trip/alexandria-mediterranean-coastal-heritage-escape"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://kemetvacation.com/images/trips/alexandria-mediterranean-coastal-heritage-escape-1.jpg</image:loc><image:title>Alexandria Coastal Heritage &amp; Stanley Bridge Scenic Escape</image:title></image:image>
   </url>
   <url>
     <loc>https://kemetvacation.com/privacy</loc>
@@ -2847,8 +2761,6 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/privacy?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/privacy"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://kemetvacation.com/terms</loc>
@@ -2885,7 +2797,5 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://kemetvacation.com/terms?lang=lt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/terms"/>
     <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
   </url>
 </urlset>

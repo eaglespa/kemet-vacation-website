@@ -5,13 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/build-ram-knowledge.mjs && node scripts/generate-seo.mjs && tsc -b && vite build && node scripts/prerender.mjs",
-    "postbuild": "node scripts/prerender.mjs",
+    "build": "node scripts/build-ram-knowledge.mjs && node scripts/generate-seo.mjs && tsc -b && vite build && node scripts/optimize-images.mjs && node scripts/prerender.mjs",
     "prerender": "node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "ram:knowledge": "node scripts/build-ram-knowledge.mjs",
-    "test": "node --test \"tests/*.test.mjs\""
+    "test": "node --test \"tests/*.test.mjs\"",
+    "images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -39,6 +39,7 @@
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
     "postcss": "^8.5.6",
+    "sharp": "^0.34.5",
     "tailwindcss": "^3.4.19",
     "tailwindcss-animate": "^1.0.7",
     "typescript": "~5.9.3",

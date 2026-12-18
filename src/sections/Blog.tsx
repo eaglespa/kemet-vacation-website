@@ -1,3 +1,4 @@
+import { imageSrcSet } from '@/lib/images';
 import { useState, useEffect, useRef } from 'react';
 import { useApp } from '@/context/AppContext';
 import { blogPosts } from '@/data/trips';
@@ -60,6 +61,9 @@ export default function Blog() {
                       <div className="relative h-60 overflow-hidden bg-slate-950">
                         <img
                           src={post.image}
+                          srcSet={imageSrcSet(post.image)}
+                          sizes="420px"
+                          decoding="async"
                           alt={post.title}
                           loading="lazy"
                           width={400}

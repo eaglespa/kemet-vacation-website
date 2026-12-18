@@ -1,18 +1,25 @@
-const CLOUD_NAME = 'vacationinegypt';
-const BASE_URL = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload`;
-
-export function cloudinaryUrl(
-  path: string,
-  options?: { width?: number; height?: number; quality?: number; format?: 'auto' | 'webp' | 'avif' }
-): string {
-  const { width, height, quality = 80, format = 'auto' } = options || {};
-  const transforms: string[] = [`q_${quality}`, `f_${format}`];
-  if (width) transforms.push(`w_${width}`);
-  if (height) transforms.push(`h_${height}`, 'c_fill');
-  const cleanPath = path.replace(/^\//, '');
-  return `${BASE_URL}/${transforms.join(',')}/v1/${cleanPath}`;
+/**
+ * Responsive WebP variants generated at build time by
+ * scripts/optimize-images.mjs: for every /images/... photo the build emits
+ * `<name>.webp` (max 1200w), `<name>-800.webp` and `<name>-400.webp`.
+ * The original JPG stays in place for og:image / schema use.
+ */
+export function webpVariant(path: string, width: 400 | 800): string {
+  return path.replace(/\.webp$/i, `-${width}.webp`);
 }
 
-export function srcSet(path: string, widths: number[] = [400, 800, 1200]): string {
-  return widths.map(w => `${cloudinaryUrl(path, { width: w })} ${w}w`).join(', ');
+export function imageSrcSet(path: string): string | undefined {
+  if (!path.startsWith('/images/') || !/\.webp$/i.test(path)) return undefined;
+  return `${webpVariant(path, 400)} 400w, ${webpVariant(path, 800)} 800w, ${path} 1200w`;
+}
+
+// Assets that only ever existed as WebP (no JPG original to point og at).
+const WEBP_ONLY = /\/(HM|SP|VISA|Saqqara|hero|blob[^/]*)\.webp$/i;
+
+/** og:image / schema path: social crawlers handle the original JPG best. */
+export function ogImagePath(path: string): string {
+  if (path.startsWith('/images/') && /\.webp$/i.test(path) && !WEBP_ONLY.test(path)) {
+    return path.replace(/\.webp$/i, '.jpg');
+  }
+  return path;
 }

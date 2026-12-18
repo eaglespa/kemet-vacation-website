@@ -21,10 +21,10 @@ export default function BackgroundMusic() {
 
   /* ── initialise audio element ── */
   useEffect(() => {
-    const audio = new Audio('/videos/song.mp3');
+    const audio = new Audio();
     audio.loop = true;
     audio.volume = 0.25;
-    audio.preload = 'auto';
+    audio.preload = 'none';
     audioRef.current = audio;
 
     const onPlay = () => setPlaying(true);
@@ -42,19 +42,16 @@ export default function BackgroundMusic() {
     const onGesture = () => {
       removeGestureListeners();
       if (userPausedRef.current) return;
+      if (!audio.src) audio.src = '/videos/song.mp3';
       audio.play().catch(() => {/* silently ignore */});
     };
 
-    /* Attempt autoplay immediately */
-    audio
-      .play()
-      .catch(() => {
-        /* Autoplay blocked — wait for first user gesture */
-        window.addEventListener('pointerdown', onGesture, { once: true });
-        window.addEventListener('click', onGesture, { once: true });
-        window.addEventListener('touchstart', onGesture, { once: true });
-        window.addEventListener('keydown', onGesture, { once: true });
-      });
+    /* Browsers block audio autoplay: start on the first user gesture,
+       and only then fetch the file (preload="none" above). */
+    window.addEventListener('pointerdown', onGesture, { once: true });
+    window.addEventListener('click', onGesture, { once: true });
+    window.addEventListener('touchstart', onGesture, { once: true });
+    window.addEventListener('keydown', onGesture, { once: true });
 
     /* Fade-in the toggle button after 1.5 s */
     const revealTimer = setTimeout(() => setVisible(true), 1500);
@@ -78,6 +75,7 @@ export default function BackgroundMusic() {
       audio.pause();
     } else {
       userPausedRef.current = false;
+      if (!audio.src) audio.src = '/videos/song.mp3';
       audio.play().catch(() => {});
     }
   };

@@ -1,3 +1,4 @@
+import { imageSrcSet } from '@/lib/images';
 import { useState, useEffect, useRef } from 'react';
 import { useApp } from '@/context/AppContext';
 import { hotOffers, trips } from '@/data/trips';
@@ -123,6 +124,9 @@ export default function HotOffers() {
                   <div className="relative md:w-2/5 h-52 md:h-auto overflow-hidden bg-slate-900">
                     <img
                       src={trip.image}
+                      srcSet={imageSrcSet(trip.image)}
+                      sizes="(max-width: 768px) 100vw, 400px"
+                      decoding="async"
                       alt={localizeTrip(trip, language).title}
                       loading="lazy"
                       width={400}

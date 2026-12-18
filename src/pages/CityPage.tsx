@@ -1,3 +1,4 @@
+import { imageSrcSet } from '@/lib/images';
 import { useParams, Link } from 'react-router';
 import { useApp } from '@/context/AppContext';
 import { trips } from '@/data/trips';
@@ -125,16 +126,7 @@ export default function CityPage() {
 
         {/* ── Global Unified Video Background (Identical to Home page) ── */}
         <div className="fixed inset-0 z-[-2] bg-black" aria-hidden="true">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover opacity-70"
-            poster="/images/hero-redsea.jpg"
-          >
-            <source src="/videos/Vacation.mp4" type="video/mp4" />
-          </video>
+          <img src="/images/hero-redsea-800.webp" srcSet="/images/hero-redsea-400.webp 400w, /images/hero-redsea-800.webp 800w, /images/hero-redsea.webp 1200w" sizes="100vw" alt="" aria-hidden="true" width={1200} height={686} decoding="async" className="w-full h-full object-cover opacity-70" />
           {/* Brighter overlay — video stays very prominent */}
           <div className="absolute inset-0 bg-gradient-to-b from-[#04060C]/75 via-[#04060C]/45 to-[#04060C]/80 backdrop-blur-[0.5px]" />
         </div>
@@ -259,6 +251,9 @@ export default function CityPage() {
                             <Link to={`/trip/${trip.id}`} className="block w-full h-full">
                               <img
                                 src={trip.image}
+                                srcSet={imageSrcSet(trip.image)}
+                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                                decoding="async"
                                 alt={t('alt.trip', { title: lt.title })}
                                 loading="lazy"
                                 width={400}

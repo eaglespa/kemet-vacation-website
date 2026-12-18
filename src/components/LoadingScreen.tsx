@@ -248,7 +248,7 @@ export default function LoadingScreen() {
             className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-3xl p-1.5 bg-gradient-to-br from-gold/50 via-slate-900/90 to-cyan-950/80 backdrop-blur-2xl border-2 border-gold/60 shadow-[0_0_60px_rgba(212,175,55,0.5)] flex items-center justify-center group"
           >
             <img
-              src="/logo.jpg"
+              src="/logo.webp"
               alt="KEMET VACATION"
               className="w-full h-full object-contain rounded-2xl drop-shadow-[0_0_20px_rgba(212,175,55,0.8)]"
             />

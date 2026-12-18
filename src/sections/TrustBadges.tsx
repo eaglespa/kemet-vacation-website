@@ -45,15 +45,7 @@ const TrustBadges = memo(function TrustBadges() {
     <section className="relative py-16 z-10 overflow-hidden">
       {/* Background Video */}
       <div className="absolute inset-0 w-full h-full z-0">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover opacity-40 brightness-110"
-        >
-          <source src="/videos/sitebg.mp4" type="video/mp4" />
-        </video>
+        <div aria-hidden="true" className="w-full h-full object-cover opacity-40 brightness-110 bg-gradient-to-b from-[#0a192f] via-[#0f2847] to-[#0a192f]" />
         <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-md" />
         <div className="absolute inset-0 bg-gradient-to-b from-slate-900/60 via-transparent to-slate-900/60" />
       </div>

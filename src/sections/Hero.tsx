@@ -4,6 +4,7 @@ import { useApp } from '@/context/AppContext';
 import { trips } from '@/data/trips';
 import { ChevronLeft, ChevronRight, MapPin, Waves, Sun, Moon, CloudRain, Cloud, Wind, DollarSign, Euro, Sparkles, Compass, Star } from 'lucide-react';
 import { motion, useScroll, useTransform, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { imageSrcSet, webpVariant } from '@/lib/images';
 
 export default function Hero() {
   const { t, weather, formatPrice } = useApp();
@@ -67,21 +68,35 @@ export default function Hero() {
     setSlideIndex((prev) => (prev - 1 + tripPairs.length) % tripPairs.length);
   }, [tripPairs.length]);
 
+  const [isHeroOnScreen, setIsHeroOnScreen] = useState(true);
   useEffect(() => {
-    if (!isVisible || isSliderPaused || shouldReduceMotion || tripPairs.length <= 1) return;
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsHeroOnScreen(entry.isIntersecting),
+      { threshold: 0.05 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible || isSliderPaused || shouldReduceMotion || !isHeroOnScreen || document.hidden || tripPairs.length <= 1) return;
     const timer = setInterval(nextSlide, 2000);
     return () => clearInterval(timer);
-  }, [isVisible, isSliderPaused, shouldReduceMotion, tripPairs.length, nextSlide]);
+  }, [isVisible, isSliderPaused, shouldReduceMotion, isHeroOnScreen, tripPairs.length, nextSlide]);
 
   // Preload next slide images for smooth transitions
   useEffect(() => {
-    if (tripPairs.length <= 1) return;
+    if (tripPairs.length <= 1 || !isHeroOnScreen) return;
     const nextPair = tripPairs[(slideIndex + 1) % tripPairs.length];
     nextPair.forEach((trip) => {
       const img = new Image();
-      img.src = trip.image;
+      img.fetchPriority = 'low';
+      img.decoding = 'async';
+      img.src = webpVariant(trip.image, 800);
     });
-  }, [slideIndex, tripPairs]);
+  }, [slideIndex, tripPairs, isHeroOnScreen]);
 
   const slogans = useMemo(() => [
     t('hero.title'),
@@ -137,8 +152,16 @@ export default function Hero() {
           <div className="absolute -bottom-20 left-1/3 w-[550px] h-[550px] bg-sky-300/30 rounded-full blur-[130px] pointer-events-none" />
           
           <div className="absolute inset-0 animate-ken-burns">
-            <div 
-              className="absolute inset-0 bg-cover bg-center -z-10 transition-opacity duration-1000 bg-[url('/images/hero.webp')] opacity-95 brightness-115 contrast-105"
+            <img
+              src="/images/hero.webp"
+              srcSet="/images/hero-800.webp 800w, /images/hero-1280.webp 1280w, /images/hero.webp 1920w"
+              sizes="100vw"
+              alt=""
+              aria-hidden="true"
+              width={1920}
+              height={1188}
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover object-center -z-10 transition-opacity duration-1000 opacity-95 brightness-115 contrast-105"
             />
           </div>
 
@@ -368,7 +391,12 @@ export default function Hero() {
                       >
                         <img
                           src={trip.image}
+                          srcSet={imageSrcSet(trip.image)}
+                          sizes="(max-width: 640px) 100vw, 400px"
                           alt={trip.title}
+                          width={400}
+                          height={500}
+                          decoding="async"
                           loading="eager"
                           className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 brightness-105"
                         />
@@ -403,13 +431,13 @@ export default function Hero() {
                           >
                             {trip.category} · {trip.duration}
                           </span>
-                          <h4
+                          <h2
                             className={`text-base sm:text-lg font-black text-white mb-2 leading-snug line-clamp-2 transition-colors drop-shadow-md ${
                               isCyan ? 'group-hover:text-cyan-200' : 'group-hover:text-amber-200'
                             }`}
                           >
                             {trip.title}
-                          </h4>
+                          </h2>
                           <div className="flex items-center justify-between pt-2 border-t border-white/15">
                             <span className="text-xs text-white/85">
                               {t('trips.price')}{' '}

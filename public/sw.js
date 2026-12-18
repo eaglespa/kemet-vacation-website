@@ -1,11 +1,9 @@
-const CACHE_NAME = 'vacation-egypt-v4';
+const CACHE_NAME = 'vacation-egypt-v5';
 const STATIC_ASSETS = [
   '/',
-  '/index.html',
   '/favicon.svg',
-  '/logo.jpg',
-  '/manifest.json',
-  '/images/hero-redsea.jpg'
+  '/logo.webp',
+  '/manifest.json'
 ];
 
 // Install: cache critical assets
@@ -44,8 +42,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       caches.match(request).then((cached) => {
         return cached || fetch(request).then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
           return response;
         });
       })
@@ -57,8 +57,10 @@ self.addEventListener('fetch', (event) => {
   if (request.mode === 'navigate' || url.pathname.match(/\.(html)$/)) {
     event.respondWith(
       fetch(request).then((response) => {
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+        if (response.ok) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+        }
         return response;
       }).catch(() => {
         return caches.match(request).then((cached) => {
@@ -73,7 +75,9 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(request).then((cached) => {
       const fetchPromise = fetch(request).then((response) => {
-        caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));
+        if (response.ok) {
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));
+        }
         return response;
       }).catch(() => cached);
       return cached || fetchPromise;
@@ -90,7 +94,7 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(data.title || 'KEMET VACATION', {
       body: data.body,
-      icon: '/logo.jpg',
+      icon: '/images/icons/icon-192x192.png',
       badge: '/favicon.svg',
       vibrate: [100, 50, 100],
       data: { dateOfArrival: Date.now() },

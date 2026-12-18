@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import Navigation from '@/components/Navigation';
 import Hero from '@/sections/Hero';
 import Trips from '@/sections/Trips';
@@ -27,6 +27,22 @@ const WhatsAppWidget = lazy(() => import('@/components/WhatsAppWidget'));
 
 export default function Home() {
   const seo = useSEO();
+  // RAM chat / WhatsApp widget JS loads on idle, never against LCP.
+  const [chatReady, setChatReady] = useState(false);
+  useEffect(() => {
+    let idleId: number | undefined;
+    const timer = setTimeout(() => {
+      if ('requestIdleCallback' in window) {
+        idleId = window.requestIdleCallback(() => setChatReady(true), { timeout: 2000 });
+      } else {
+        setChatReady(true);
+      }
+    }, 2000);
+    return () => {
+      clearTimeout(timer);
+      if (idleId !== undefined && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
+    };
+  }, []);
 
   return (
     <>
@@ -37,16 +53,7 @@ export default function Home() {
       
       {/* Global Fixed Video Background */}
       <div className="fixed inset-0 z-[-2] bg-gradient-to-b from-[#0a192f] via-[#0f2847] to-[#0a192f]">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover brightness-105 contrast-105"
-          poster="/images/hero-redsea.jpg"
-        >
-          <source src="/videos/Vacation.mp4" type="video/mp4" />
-        </video>
+        <img src="/images/hero-redsea-800.webp" srcSet="/images/hero-redsea-400.webp 400w, /images/hero-redsea-800.webp 800w, /images/hero-redsea.webp 1200w" sizes="100vw" alt="" aria-hidden="true" width={1200} height={686} decoding="async" className="w-full h-full object-cover brightness-105 contrast-105" />
         {/* Subtle luminous ambient gradient */}
         <div className="absolute inset-0 bg-gradient-to-b from-sky-950/20 via-transparent to-slate-950/30" />
       </div>
@@ -79,10 +86,12 @@ export default function Home() {
       
       <FloatingButtons />
       
-      <Suspense fallback={null}>
-        <AIChat />
-        <WhatsAppWidget />
-      </Suspense>
+      {chatReady && (
+        <Suspense fallback={null}>
+          <AIChat />
+          <WhatsAppWidget />
+        </Suspense>
+      )}
       </div>
     </>
   );

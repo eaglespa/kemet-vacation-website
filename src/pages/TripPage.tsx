@@ -14,6 +14,7 @@ import BookingEngine from '@/components/BookingEngine';
 import NotFound from '@/pages/NotFound';
 import { useEffect, useState, useMemo, useCallback } from 'react';
 import { useSEO } from '@/hooks/useSEO';
+import { imageSrcSet, webpVariant } from '@/lib/images';
 
 export default function TripPage() {
   const { tripId } = useParams();
@@ -72,16 +73,7 @@ export default function TripPage() {
       <div className="min-h-screen text-white selection:bg-gold selection:text-black relative">
         {/* ── Global Video Background ── */}
         <div className="fixed inset-0 z-[-2] bg-black" aria-hidden="true">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover opacity-70"
-            poster="/images/hero-redsea.jpg"
-          >
-            <source src="/videos/Vacation.mp4" type="video/mp4" />
-          </video>
+          <img src="/images/hero-redsea-800.webp" srcSet="/images/hero-redsea-400.webp 400w, /images/hero-redsea-800.webp 800w, /images/hero-redsea.webp 1200w" sizes="100vw" alt="" aria-hidden="true" width={1200} height={686} decoding="async" className="w-full h-full object-cover opacity-70" />
           {/* Brighter overlay — video stays very prominent */}
           <div className="absolute inset-0 bg-gradient-to-b from-[#04060C]/75 via-[#04060C]/45 to-[#04060C]/80 backdrop-blur-[0.5px]" />
         </div>
@@ -171,6 +163,12 @@ export default function TripPage() {
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.4 }}
                       src={images[activeImg]}
+                      srcSet={imageSrcSet(images[activeImg])}
+                      sizes="(max-width: 1024px) 100vw, 800px"
+                      width={1200}
+                      height={750}
+                      fetchPriority={activeImg === 0 ? 'high' : 'auto'}
+                      decoding="async"
                       alt={`${trip.title} - photo ${activeImg + 1}`}
                       className="w-full h-full object-cover cursor-pointer"
                       onClick={() => setIsLightboxOpen(true)}
@@ -232,8 +230,11 @@ export default function TripPage() {
                         }`}
                       >
                         <img
-                          src={img}
+                          src={webpVariant(img, 400)}
                           alt={`Thumbnail ${idx + 1}`}
+                          width={96}
+                          height={72}
+                          decoding="async"
                           loading="lazy"
                           className="w-full h-full object-cover"
                         />
@@ -465,6 +466,9 @@ export default function TripPage() {
                     <div className="aspect-[4/3] relative overflow-hidden bg-black">
                       <img
                         src={sTrip.image}
+                        srcSet={imageSrcSet(sTrip.image)}
+                        sizes="(max-width: 640px) 100vw, 400px"
+                        decoding="async"
                         alt={sTrip.title}
                         loading="lazy"
                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
@@ -573,7 +577,7 @@ export default function TripPage() {
                         : 'border-white/20 opacity-40 hover:opacity-100'
                     }`}
                   >
-                    <img src={img} alt={`Thumb ${idx + 1}`} className="w-full h-full object-cover" />
+                    <img src={webpVariant(img, 400)} alt={`Thumb ${idx + 1}`} loading="lazy" decoding="async" width={64} height={48} className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>

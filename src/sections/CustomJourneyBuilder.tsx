@@ -44,12 +44,12 @@ interface StayChoice {
 }
 
 const DESTINATIONS: DestinationChoice[] = [
-  { id: 'cairo', name: 'Cairo & Giza', arabicName: 'القاهرة والجيزة', image: '/images/pyramids.jpg', tagline: 'Pyramids & Grand Egyptian Museum' },
-  { id: 'luxor', name: 'Luxor & Valley of Kings', arabicName: 'الأقصر والملوك', image: '/images/luxor-temple.jpg', tagline: 'Karnak & Royal Theban Tombs' },
-  { id: 'aswan', name: 'Aswan & Abu Simbel', arabicName: 'أسوان وأبو سمبل', image: '/images/nile-cruise.jpg', tagline: 'Philae Temple & Nubian Culture' },
-  { id: 'hurghada', name: 'Hurghada Red Sea', arabicName: 'الغردقة وبحرها', image: '/images/yacht-charter.jpg', tagline: 'Private Yachting & Orange Bay' },
-  { id: 'sharm', name: 'Sharm El Sheikh & Sinai', arabicName: 'شرم الشيخ وسيناء', image: '/images/scuba-diving.jpg', tagline: 'Ras Mohammed & Mount Sinai' },
-  { id: 'alexandria', name: 'Alexandria Coast', arabicName: 'الإسكندرية', image: '/images/bibliotheca-alexandrina.jpg', tagline: 'Qaitbay & Mediterranean Culture' }
+  { id: 'cairo', name: 'Cairo & Giza', arabicName: 'القاهرة والجيزة', image: '/images/pyramids.webp', tagline: 'Pyramids & Grand Egyptian Museum' },
+  { id: 'luxor', name: 'Luxor & Valley of Kings', arabicName: 'الأقصر والملوك', image: '/images/luxor-temple.webp', tagline: 'Karnak & Royal Theban Tombs' },
+  { id: 'aswan', name: 'Aswan & Abu Simbel', arabicName: 'أسوان وأبو سمبل', image: '/images/nile-cruise.webp', tagline: 'Philae Temple & Nubian Culture' },
+  { id: 'hurghada', name: 'Hurghada Red Sea', arabicName: 'الغردقة وبحرها', image: '/images/yacht-charter.webp', tagline: 'Private Yachting & Orange Bay' },
+  { id: 'sharm', name: 'Sharm El Sheikh & Sinai', arabicName: 'شرم الشيخ وسيناء', image: '/images/scuba-diving.webp', tagline: 'Ras Mohammed & Mount Sinai' },
+  { id: 'alexandria', name: 'Alexandria Coast', arabicName: 'الإسكندرية', image: '/images/bibliotheca-alexandrina.webp', tagline: 'Qaitbay & Mediterranean Culture' }
 ];
 
 const STYLES: StyleChoice[] = [
@@ -506,7 +506,7 @@ export default function CustomJourneyBuilder() {
               <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-slate-950 to-slate-900 border border-amber-400/40">
                 <div className="flex items-center justify-between pb-4 border-b border-slate-800">
                   <div className="flex items-center gap-3">
-                    <img src="/logo.jpg" alt="KEMET VACATION" className="h-8 w-auto object-contain rounded-lg shadow-md" />
+                    <img src="/logo.webp" alt="KEMET VACATION" className="h-8 w-auto object-contain rounded-lg shadow-md" />
                     <div className="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider">
                       <Crown className="w-4 h-4" />
                       <span>Your Personalized VIP Master Proposal</span>

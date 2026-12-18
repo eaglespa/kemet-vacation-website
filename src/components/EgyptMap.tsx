@@ -64,7 +64,7 @@ const mapCityHubs: MapCityHub[] = [
     x: 485,
     y: 215,
     type: 'heritage',
-    image: '/images/pyramids.jpg'
+    image: '/images/pyramids.webp'
   },
   {
     id: 'alexandria',
@@ -74,7 +74,7 @@ const mapCityHubs: MapCityHub[] = [
     x: 425,
     y: 110,
     type: 'coastal',
-    image: '/images/bibliotheca-alexandrina.jpg'
+    image: '/images/bibliotheca-alexandrina.webp'
   },
   {
     id: 'luxor',
@@ -84,7 +84,7 @@ const mapCityHubs: MapCityHub[] = [
     x: 580,
     y: 535,
     type: 'heritage',
-    image: '/images/luxor-temple.jpg'
+    image: '/images/luxor-temple.webp'
   },
   {
     id: 'aswan',
@@ -94,7 +94,7 @@ const mapCityHubs: MapCityHub[] = [
     x: 585,
     y: 695,
     type: 'heritage',
-    image: '/images/nile-cruise.jpg'
+    image: '/images/nile-cruise.webp'
   },
   {
     id: 'hurghada',
@@ -104,7 +104,7 @@ const mapCityHubs: MapCityHub[] = [
     x: 740,
     y: 405,
     type: 'hub',
-    image: '/images/hero-redsea.jpg'
+    image: '/images/hero-redsea.webp'
   },
   {
     id: 'sharm',
@@ -114,7 +114,7 @@ const mapCityHubs: MapCityHub[] = [
     x: 775,
     y: 350,
     type: 'coastal',
-    image: '/images/scuba-diving.jpg'
+    image: '/images/scuba-diving.webp'
   }
 ];
 
@@ -133,7 +133,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'Sole Remaining Ancient Wonder',
     description: 'The iconic 4,500-year-old plateau of Khufu, Khafre, Menkaure and the enigmatic limestone Sphinx.',
     travelTime: '25 min private transfer from Cairo center',
-    image: '/images/pyramids.jpg',
+    image: '/images/pyramids.webp',
     relatedTripId: 'cairo-pyramids-grand-egyptian-museum-gem'
   },
   {
@@ -148,7 +148,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'World’s Largest Archaeological Museum',
     description: 'State-of-the-art billion-dollar museum showcasing the complete Tutankhamun treasure collection.',
     travelTime: '15 min drive from Giza plateau',
-    image: '/images/trips/cairo-pyramids-grand-egyptian-museum-gem-1.jpg',
+    image: '/images/trips/cairo-pyramids-grand-egyptian-museum-gem-1.webp',
     relatedTripId: 'cairo-pyramids-grand-egyptian-museum-gem'
   },
   {
@@ -163,7 +163,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'Medieval Islamic Heritage',
     description: 'The monumental 12th-century fortress, Ottoman Alabaster Mosque, and centuries-old artisan gold bazaar.',
     travelTime: 'Heart of Historic Old Cairo',
-    image: '/images/citadel-saladin-cairo.jpg',
+    image: '/images/citadel-saladin-cairo.webp',
     relatedTripId: 'cairo-pyramids-grand-egyptian-museum-gem'
   },
   {
@@ -178,7 +178,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'World’s Oldest Stone Monument',
     description: 'Imhotep’s revolutionary stepped pyramid architecture dating back to Egypt’s Third Dynasty (2670 BC).',
     travelTime: '40 min scenic countryside drive',
-    image: '/images/3.jpg',
+    image: '/images/3.webp',
     relatedTripId: 'cairo-pyramids-grand-egyptian-museum-gem'
   },
 
@@ -195,7 +195,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'Site of Pharos Lighthouse',
     description: 'Formidable 15th-century maritime fortress erected directly atop the ruins of the ancient Lighthouse of Alexandria.',
     travelTime: 'Eastern Harbor waterfront',
-    image: '/images/trips/alexandria-citadel-catacombs-library-tour-1.jpg',
+    image: '/images/trips/alexandria-citadel-catacombs-library-tour-1.webp',
     relatedTripId: 'alexandria-citadel-catacombs-library-tour'
   },
   {
@@ -210,7 +210,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'Revived World Library',
     description: 'Architectural masterpiece overlooking the sea, holding millions of volumes, rare manuscripts, and planetarium.',
     travelTime: '10 min coastal drive from Citadel',
-    image: '/images/bibliotheca-alexandrina.jpg',
+    image: '/images/bibliotheca-alexandrina.webp',
     relatedTripId: 'alexandria-citadel-catacombs-library-tour'
   },
   {
@@ -225,7 +225,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'Seven Wonders of the Middle Ages',
     description: 'Subterranean Greco-Roman burial chambers fusing ancient Egyptian, Greek, and Roman artistic motifs.',
     travelTime: '15 min from Alexandria Corniche',
-    image: '/images/trips/alexandria-citadel-catacombs-library-tour-2.jpg',
+    image: '/images/trips/alexandria-citadel-catacombs-library-tour-2.webp',
     relatedTripId: 'alexandria-citadel-catacombs-library-tour'
   },
 
@@ -242,7 +242,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'Pharaonic Royal Necropolis',
     description: 'Hidden tombs carved into the Theban cliffs, featuring radiant golden hieroglyphic murals preserved for 3,300 years.',
     travelTime: 'West Bank of Luxor (25 min)',
-    image: '/images/luxor-temple.jpg',
+    image: '/images/luxor-temple.webp',
     relatedTripId: 'luxor-east-west-bank-single-day'
   },
   {
@@ -257,7 +257,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'Largest Religious Sanctuary',
     description: 'Forest of 134 towering papyrus columns in the Great Hypostyle Hall, connected to Luxor Temple by 3km of sphinxes.',
     travelTime: 'East Bank of Luxor (10 min)',
-    image: '/images/luxor-temple.jpg',
+    image: '/images/luxor-temple.webp',
     relatedTripId: 'luxor-east-west-bank-single-day'
   },
   {
@@ -272,7 +272,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'Bucket-List Dawn Flight',
     description: 'Drifting serenely at sunrise above Hatshepsut Temple, Colossi of Memnon, and the green Nile agricultural ribbon.',
     travelTime: 'Early morning private West Bank launch',
-    image: '/images/trips/hot-air-balloon-ride-luxor-sunrise-1.jpg',
+    image: '/images/trips/hot-air-balloon-ride-luxor-sunrise-1.webp',
     relatedTripId: 'hot-air-balloon-ride-luxor-sunrise'
   },
   {
@@ -287,7 +287,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'Female Pharaoh Cliff Masterpiece',
     description: 'Dramatically terraced colonnaded temple carved directly into the towering limestone cliffs of Deir El Bahari.',
     travelTime: 'West Bank (adjacent to Valley of Kings)',
-    image: '/images/4.jpg',
+    image: '/images/4.webp',
     relatedTripId: 'luxor-east-west-bank-single-day'
   },
 
@@ -304,7 +304,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'UNESCO Crown Jewel on Lake Nasser',
     description: 'Monumental rock-cut temples of Ramses II and Queen Nefertari, rescued by UNESCO from rising Nile waters.',
     travelTime: 'Scenic flight or VIP highway convoy',
-    image: '/images/abu-simbel.jpg',
+    image: '/images/abu-simbel.webp',
     relatedTripId: 'abu-simbel-day-trip-from-aswan'
   },
   {
@@ -319,7 +319,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'Island Sanctuary of the Goddess',
     description: 'Romantic Ptolemaic temple complex set on Agilkia Island, accessible only by private wooden boat.',
     travelTime: '15 min private boat transfer',
-    image: '/images/trips/abu-simbel-day-trip-from-aswan-1.jpg',
+    image: '/images/trips/abu-simbel-day-trip-from-aswan-1.webp',
     relatedTripId: 'abu-simbel-day-trip-from-aswan'
   },
   {
@@ -334,7 +334,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'Authentic River Culture',
     description: 'Vibrant indigo and saffron painted adobe houses, tame Nile crocodiles, fragrant spices, and sunset felucca sailing.',
     travelTime: 'Gentle river boat sail past Elephantine Island',
-    image: '/images/nile-cruise.jpg',
+    image: '/images/nile-cruise.webp',
     relatedTripId: 'abu-simbel-day-trip-from-aswan'
   },
 
@@ -351,7 +351,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'The Egyptian Maldives',
     description: 'Powder-white sandbars, transparent turquoise shallows, overwater wooden swings, and vibrant coral gardens.',
     travelTime: '45 min luxury catamaran cruise',
-    image: '/images/trips/orange-bay-snorkeling-trip-hurghada-1.jpg',
+    image: '/images/trips/orange-bay-snorkeling-trip-hurghada-1.webp',
     relatedTripId: 'orange-bay-snorkeling-trip-hurghada'
   },
   {
@@ -366,7 +366,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'Wild Spinner Dolphins',
     description: 'Natural horseshoe reef lagoon where free pods of wild spinner dolphins congregate and swim alongside guests.',
     travelTime: '1 hour offshore yacht voyage',
-    image: '/images/hero-redsea.jpg',
+    image: '/images/hero-redsea.webp',
     relatedTripId: 'orange-bay-snorkeling-trip-hurghada'
   },
   {
@@ -381,7 +381,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'Venice of the Red Sea',
     description: 'Bespoke lagoon network, world-class golf courses, gourmet waterfront dining, and VIP yacht charters.',
     travelTime: '25 min chauffeur transfer from Hurghada',
-    image: '/images/trips/orange-bay-snorkeling-trip-hurghada-2.jpg',
+    image: '/images/trips/orange-bay-snorkeling-trip-hurghada-2.webp',
     relatedTripId: 'orange-bay-snorkeling-trip-hurghada'
   },
   {
@@ -396,7 +396,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'Red Sea Mountain Dunes',
     description: 'Adrenaline quad & buggy expeditions across sweeping canyons, Bedouin hospitality, camel rides, and stargazing.',
     travelTime: '30 min into the Red Sea mountain ranges',
-    image: '/images/desert-safari.jpg',
+    image: '/images/desert-safari.webp',
     relatedTripId: 'orange-bay-snorkeling-trip-hurghada'
   },
 
@@ -413,7 +413,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'World’s Top 10 Coral Wall Dives',
     description: 'Protected apex of the Sinai Peninsula where Gulfs of Suez and Aqaba converge, home to Shark & Yolanda Reefs.',
     travelTime: '25 min by yacht or private 4x4',
-    image: '/images/scuba-diving.jpg',
+    image: '/images/scuba-diving.webp',
     relatedTripId: 'daily-diving-trip-hurghada'
   },
   {
@@ -428,7 +428,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'Sacred Summit of Moses (2,285m)',
     description: '6th-century fortress monastery of the Burning Bush, and the sacred peak where the Ten Commandments were received.',
     travelTime: 'Scenic mountain pass journey (2.5 hours)',
-    image: '/images/5.jpg',
+    image: '/images/5.webp',
     relatedTripId: 'daily-diving-trip-hurghada'
   },
   {
@@ -443,7 +443,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'Legendary Coral Drop-Offs',
     description: 'Jackson, Thomas, and Gordon Reefs boasting crystal visibility, sea turtles, manta rays, and shipwreck history.',
     travelTime: 'Direct yacht charter from Sharm marina',
-    image: '/images/trips/orange-bay-snorkeling-trip-hurghada-3.jpg',
+    image: '/images/trips/orange-bay-snorkeling-trip-hurghada-3.webp',
     relatedTripId: 'daily-diving-trip-hurghada'
   }
 ];

@@ -49,13 +49,13 @@ export const vipPackages: VIPPackage[] = [
     badge: 'Signature Flagship',
     rating: 4.98,
     reviewCount: 47,
-    heroImage: '/images/pyramids.jpg',
+    heroImage: '/images/pyramids.webp',
     gallery: [
-      '/images/pyramids.jpg',
-      '/images/nile-cruise.jpg',
-      '/images/luxor-temple.jpg',
-      '/images/yacht-charter.jpg',
-      '/images/abu-simbel.jpg'
+      '/images/pyramids.webp',
+      '/images/nile-cruise.webp',
+      '/images/luxor-temple.webp',
+      '/images/yacht-charter.webp',
+      '/images/abu-simbel.webp'
     ],
     destinations: ['Cairo & Giza', 'Luxor', 'Edfu & Kom Ombo', 'Aswan', 'Hurghada'],
     travelStyle: ['Ultra-Luxury', 'Historical', 'Nile Cruise', 'Private Yacht'],
@@ -190,13 +190,13 @@ export const vipPackages: VIPPackage[] = [
     badge: 'Most Popular',
     rating: 4.96,
     reviewCount: 38,
-    heroImage: '/images/luxor-temple.jpg',
+    heroImage: '/images/luxor-temple.webp',
     gallery: [
-      '/images/luxor-temple.jpg',
-      '/images/pyramids.jpg',
-      '/images/grand-egyptian-museum.jpg',
-      '/images/hot-air-balloon.jpg',
-      '/images/nile-cruise.jpg'
+      '/images/luxor-temple.webp',
+      '/images/pyramids.webp',
+      '/images/grand-egyptian-museum.webp',
+      '/images/hot-air-balloon.webp',
+      '/images/nile-cruise.webp'
     ],
     destinations: ['Cairo & Giza', 'Luxor', 'Edfu', 'Kom Ombo', 'Aswan'],
     travelStyle: ['Pharaonic Archeology', 'Nile Cruise', 'Ultra-Luxury'],
@@ -296,13 +296,13 @@ export const vipPackages: VIPPackage[] = [
     badge: 'VIP Coastal',
     rating: 4.97,
     reviewCount: 29,
-    heroImage: '/images/yacht-charter.jpg',
+    heroImage: '/images/yacht-charter.webp',
     gallery: [
-      '/images/yacht-charter.jpg',
-      '/images/dolphin-tour.jpg',
-      '/images/desert-safari.jpg',
-      '/images/beach-resort.jpg',
-      '/images/hero-redsea.jpg'
+      '/images/yacht-charter.webp',
+      '/images/dolphin-tour.webp',
+      '/images/desert-safari.webp',
+      '/images/beach-resort.webp',
+      '/images/hero-redsea.webp'
     ],
     destinations: ['Hurghada', 'El Gouna', 'Giftun Islands', 'Eastern Desert'],
     travelStyle: ['Private Yachting', 'Marine Wildlife', 'Desert Safari', 'Ultra-Luxury'],
@@ -393,12 +393,12 @@ export const vipPackages: VIPPackage[] = [
     badge: 'Spiritual & Diving',
     rating: 4.95,
     reviewCount: 22,
-    heroImage: '/images/scuba-diving.jpg',
+    heroImage: '/images/scuba-diving.webp',
     gallery: [
-      '/images/scuba-diving.jpg',
-      '/images/hero-redsea.jpg',
-      '/images/kitesurfing.jpg',
-      '/images/beach-resort.jpg'
+      '/images/scuba-diving.webp',
+      '/images/hero-redsea.webp',
+      '/images/kitesurfing.webp',
+      '/images/beach-resort.webp'
     ],
     destinations: ['Sharm El Sheikh', 'Ras Mohammed', 'Mount Sinai', 'St. Catherine'],
     travelStyle: ['Heritage & Spirit', 'Scuba & Snorkel', 'Nature Exploration'],

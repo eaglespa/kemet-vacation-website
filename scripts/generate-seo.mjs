@@ -1,7 +1,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 // Regenerates public/sitemap.xml at build time with hreflang alternates
-// for every supported language (no Hebrew additions) plus x-default.
+// for every supported language (no Hebrew additions) plus x-default and
+// image-sitemap entries for trip/blog pages (Google Images discovery).
+// changefreq/priority are omitted: search engines ignore them.
 // Idempotent and fail-safe: never break the production build.
 try {
   const LANGS = ['en','ar','de','fr','es','it','pt','ru','zh','ja','ko','tr','nl','pl','sv','cs','uk','hu','ro','sk','da','no','fi','sr','bg','hi','id','el','vi','kk','lt'];
@@ -13,19 +15,47 @@ try {
   const bases = [...new Set(locs.map((u) => u.split('?')[0].replace(/\/$/, '') || SITE))].filter((u) => u.startsWith(SITE));
   if (!bases.length) throw new Error('no URLs found in sitemap');
   const today = new Date().toISOString().slice(0, 10);
-  const esc = (s) => s.replace(/&/g, '&amp;');
-  const prio = (u) => u === SITE ? '1.0' : /\/(trip|blog)\//.test(u) ? '0.8' : '0.9';
-  const freq = (u) => u === SITE ? 'daily' : 'weekly';
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  // Trip/blog images + titles from the same data file the app renders.
+  const ogPath = (img) => img && img.startsWith('/images/') && /\.webp$/i.test(img)
+    && !/\/(HM|SP|VISA|Saqqara|hero|blob[^/]*)\.webp$/i.test(img)
+    ? img.replace(/\.webp$/i, '.jpg') : img;
+  const imagesByPath = new Map();
+  try {
+    const tripsSrc = readFileSync('src/data/trips.ts', 'utf8');
+    const tripsSection = (tripsSrc.split('export const trips')[1] || '').split('export const categories')[0];
+    for (const m of tripsSection.matchAll(/\n  \{\n    id: "([^"]+)",([\s\S]*?)\n  \},?/g)) {
+      const title = m[2].match(/title: "((?:[^"\\]|\\.)*)"/)?.[1] || '';
+      const image = m[2].match(/image: "([^"]+)"/)?.[1] || '';
+      if (image) imagesByPath.set(`/trip/${m[1]}`, { image: ogPath(image), title });
+    }
+    const slugify = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    const blogSection = tripsSrc.split('export const blogPosts')[1] || '';
+    for (const m of blogSection.matchAll(/title: "((?:[^"\\]|\\.)*)",\s*\n\s*excerpt: "(?:[^"\\]|\\.)*",\s*\n\s*image: "([^"]*)"/g)) {
+      if (m[2]) imagesByPath.set(`/blog/${slugify(m[1])}`, { image: ogPath(m[2]), title: m[1] });
+    }
+  } catch { /* image entries are best-effort */ }
+
+  let imageCount = 0;
   const entries = bases.map((base) => {
     const alts = LANGS.map((l) => {
       const href = l === 'en' ? base : base + '?lang=' + l;
       return '    <xhtml:link rel="alternate" hreflang="' + l + '" href="' + esc(href) + '"/>';
     }).join(NL);
-    return ['  <url>', '    <loc>' + esc(base) + '</loc>', alts, '    <xhtml:link rel="alternate" hreflang="x-default" href="' + esc(base) + '"/>', '    <lastmod>' + today + '</lastmod>', '    <changefreq>' + freq(base) + '</changefreq>', '    <priority>' + prio(base) + '</priority>', '  </url>'].join(NL);
+    const path = base.replace(SITE, '') || '/';
+    const img = imagesByPath.get(path);
+    const imageEntry = img
+      ? NL + '    <image:image><image:loc>' + esc(SITE + img.image) + '</image:loc>'
+        + (img.title ? '<image:title>' + esc(img.title) + '</image:title>' : '')
+        + '</image:image>'
+      : '';
+    if (img) imageCount += 1;
+    return ['  <url>', '    <loc>' + esc(base) + '</loc>', alts, '    <xhtml:link rel="alternate" hreflang="x-default" href="' + esc(base) + '"/>', '    <lastmod>' + today + '</lastmod>' + imageEntry, '  </url>'].join(NL);
   });
-  const out = '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' + NL + entries.join(NL) + NL + '</urlset>' + NL;
+  const out = '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' + NL + entries.join(NL) + NL + '</urlset>' + NL;
   writeFileSync(file, out);
-  console.log('generate-seo: sitemap.xml regenerated with ' + bases.length + ' URLs x ' + LANGS.length + ' languages + x-default, lastmod ' + today);
+  console.log('generate-seo: sitemap.xml regenerated with ' + bases.length + ' URLs x ' + LANGS.length + ' languages + x-default, ' + imageCount + ' image entries, lastmod ' + today);
 } catch (err) {
   console.error('generate-seo: skipped, sitemap unchanged:', err.message);
 }

@@ -185,11 +185,13 @@ export default function CinematicIntro({ onFinish }: Props) {
 
       <img
         src="/intro.webp"
+        srcSet="/intro-640.webp 640w, /intro-960.webp 960w, /intro.webp 1600w"
+        sizes="100vw"
         alt="KEMET Vacation"
         fetchPriority="high"
         width={1775}
         height={912}
-        decoding="async"
+        decoding="sync"
         className="ci-img absolute inset-0 h-full w-full bg-black object-cover portrait:object-contain"
       />
 

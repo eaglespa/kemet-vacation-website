@@ -127,8 +127,24 @@ test('referenced local images exist in public/', () => {
     for (const m of text.matchAll(/["'`](\/(?:images\/[^"'`$]+|[^"'`$/]+\.(?:webp|jpg|png|svg)))["'`]/g)) refs.add(m[1]);
   }
   assert.ok(refs.size > 100);
+  // srcSet attributes capture as one string: split into candidate URLs.
+  const expanded = new Set();
   for (const ref of refs) {
-    assert.ok(existsSync(join(root, 'public', decodeURIComponent(ref))), `missing asset ${ref}`);
+    for (const part of ref.split(',')) expanded.add(part.trim().split(/\s+/)[0]);
+  }
+  for (const ref of expanded) {
+    const decoded = decodeURIComponent(ref);
+    // WebP display files are generated at build time by
+    // scripts/optimize-images.mjs from the committed JPG original
+    // (responsive -400/-800 variants and intro/hero/logo derivatives
+    // likewise). The guard still fails if neither the file nor its
+    // source original exists.
+    const generated = decoded === '/apple-touch-icon.png'
+      || (/\.webp$/i.test(decoded)
+        && (existsSync(join(root, 'public', decoded.replace(/\.webp$/i, '.jpg')))
+          || existsSync(join(root, 'public', decoded.replace(/-\d+\.webp$/i, '.jpg')))
+          || existsSync(join(root, 'public', decoded.replace(/-\d+\.webp$/i, '.webp')))));
+    assert.ok(existsSync(join(root, 'public', decoded)) || generated, `missing asset ${ref}`);
   }
 });
 
