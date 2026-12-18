@@ -102,8 +102,12 @@ if (existsSync(intro)) {
 const logoWebp = join(DIST, 'logo.webp');
 if (existsSync(logoWebp)) {
   beforeBytes += statSync(logoWebp).size;
-  jobs.push(() => recompressInPlace(logoWebp, 480, 82));
-  jobs.push(() => writeWebp(logoWebp, join(DIST, 'logo-320.webp'), 320, 82));
+  // One sequential job: recompressInPlace rewrites logo.webp, so the
+  // 320w variant must not read it concurrently (CI race -> sharp error).
+  jobs.push(async () => {
+    await writeWebp(logoWebp, join(DIST, 'logo-320.webp'), 320, 82);
+    await recompressInPlace(logoWebp, 480, 82);
+  });
 }
 
 // Real PWA + apple-touch icons from the committed logo (square, navy bg).
