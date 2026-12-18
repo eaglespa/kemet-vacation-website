@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { useApp } from '@/context/AppContext';
-import { trips } from '@/data/trips';
+import { trips } from '@/data/tripsCore';
 import { Sparkles, Wallet, Heart, Calendar, Users, ChevronRight, Loader2, MapPin, Clock, Zap, Brain, Wand2 } from 'lucide-react';
-import { Link } from 'react-router';
+import { Link } from '@/lib/router';
 
 export default function AIPlanner() {
   const { t, formatPrice, setIsWhatsAppOpen } = useApp();
@@ -98,13 +98,13 @@ export default function AIPlanner() {
       <div className="absolute inset-0 bg-gradient-to-b from-navy via-[#0a0e1a] to-navy" />
 
       {/* Ambient glowing orbs */}
-      <motion.div
+      <m.div
         animate={{ scale: [1, 1.3, 1], opacity: [0.08, 0.18, 0.08] }}
         transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute top-1/4 left-0 w-[600px] h-[600px] rounded-full pointer-events-none"
         style={{ background: 'radial-gradient(circle, rgba(212,175,55,0.15) 0%, transparent 70%)' }}
       />
-      <motion.div
+      <m.div
         animate={{ scale: [1, 1.2, 1], opacity: [0.06, 0.15, 0.06] }}
         transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut', delay: 3 }}
         className="absolute bottom-1/4 right-0 w-[500px] h-[500px] rounded-full pointer-events-none"
@@ -113,7 +113,7 @@ export default function AIPlanner() {
 
       {/* Floating particles */}
       {[...Array(12)].map((_, i) => (
-        <motion.div
+        <m.div
           key={i}
           className="absolute w-1 h-1 rounded-full pointer-events-none"
           style={{
@@ -136,23 +136,23 @@ export default function AIPlanner() {
 
       <div className="relative section-padding">
         {/* Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 30 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <motion.div
+          <m.div
             animate={{ boxShadow: ['0 0 15px rgba(212,175,55,0.2)', '0 0 30px rgba(212,175,55,0.5)', '0 0 15px rgba(212,175,55,0.2)'] }}
             transition={{ duration: 2.5, repeat: Infinity }}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full mb-6 border border-gold/30"
             style={{ background: 'rgba(212,175,55,0.08)' }}
           >
-            <motion.div animate={{ rotate: [0, 360] }} transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}>
+            <m.div animate={{ rotate: [0, 360] }} transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}>
               <Sparkles className="w-4 h-4 text-gold" />
-            </motion.div>
+            </m.div>
             <span className="text-sm text-gold font-semibold tracking-widest uppercase">{t('planner.poweredBy')}</span>
-          </motion.div>
+          </m.div>
 
           <h2
             className="text-4xl md:text-6xl font-black mb-5"
@@ -168,18 +168,18 @@ export default function AIPlanner() {
           <p className="text-lg text-white/50 max-w-2xl mx-auto leading-relaxed">{t('planner.subtitle')}</p>
 
           {/* Decorative line */}
-          <motion.div
+          <m.div
             initial={{ scaleX: 0 }}
             animate={isVisible ? { scaleX: 1 } : {}}
             transition={{ duration: 1, delay: 0.4 }}
             className="h-px w-32 mx-auto mt-6"
             style={{ background: 'linear-gradient(90deg, transparent, #D4AF37, transparent)' }}
           />
-        </motion.div>
+        </m.div>
 
         <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8">
           {/* Form — Futuristic Command Center */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -40 }}
             animate={isVisible ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -208,7 +208,7 @@ export default function AIPlanner() {
                 >
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-white/40 text-xs">$100</span>
-                    <motion.span
+                    <m.span
                       key={formData.budget}
                       initial={{ scale: 0.8, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
@@ -222,7 +222,7 @@ export default function AIPlanner() {
                       }}
                     >
                       ${formData.budget}
-                    </motion.span>
+                    </m.span>
                     <span className="text-white/40 text-xs">$2000+</span>
                   </div>
                   <input
@@ -253,7 +253,7 @@ export default function AIPlanner() {
                   {interestOptions.map((option, i) => {
                     const active = formData.interests.includes(option.id);
                     return (
-                      <motion.button
+                      <m.button
                         key={option.id}
                         onClick={() => toggleInterest(option.id)}
                         whileHover={{ scale: 1.03, y: -2 }}
@@ -270,7 +270,7 @@ export default function AIPlanner() {
                         }}
                       >
                         {active && (
-                          <motion.div
+                          <m.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             className="absolute inset-0 rounded-xl pointer-events-none"
@@ -279,7 +279,7 @@ export default function AIPlanner() {
                         )}
                         <span className="mr-2 text-base">{option.icon}</span>
                         {t(`planner.interest.${option.id}`) || option.label}
-                      </motion.button>
+                      </m.button>
                     );
                   })}
                 </div>
@@ -320,34 +320,34 @@ export default function AIPlanner() {
                     className="flex items-center justify-between p-3 rounded-xl"
                     style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }}
                   >
-                    <motion.button
+                    <m.button
                       whileTap={{ scale: 0.9 }}
                       onClick={() => setFormData(prev => ({ ...prev, travelers: Math.max(1, prev.travelers - 1) }))}
                       className="w-8 h-8 rounded-lg text-white flex items-center justify-center text-lg font-bold transition-all hover:bg-white/10"
                     >
                       −
-                    </motion.button>
-                    <motion.span
+                    </m.button>
+                    <m.span
                       key={formData.travelers}
                       initial={{ scale: 0.7, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       className="text-gold font-black text-xl"
                     >
                       {formData.travelers}
-                    </motion.span>
-                    <motion.button
+                    </m.span>
+                    <m.button
                       whileTap={{ scale: 0.9 }}
                       onClick={() => setFormData(prev => ({ ...prev, travelers: Math.min(20, prev.travelers + 1) }))}
                       className="w-8 h-8 rounded-lg text-white flex items-center justify-center text-lg font-bold transition-all hover:bg-white/10"
                     >
                       +
-                    </motion.button>
+                    </m.button>
                   </div>
                 </div>
               </div>
 
               {/* Generate Button */}
-              <motion.button
+              <m.button
                 onClick={generateItinerary}
                 disabled={isPlanning}
                 whileHover={!isPlanning ? { scale: 1.02, y: -2 } : {}}
@@ -361,7 +361,7 @@ export default function AIPlanner() {
               >
                 {/* Shimmer sweep */}
                 {!isPlanning && (
-                  <motion.div
+                  <m.div
                     animate={{ x: ['-100%', '200%'] }}
                     transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut', repeatDelay: 1 }}
                     className="absolute inset-0 pointer-events-none"
@@ -373,14 +373,14 @@ export default function AIPlanner() {
                     <>
                       <Loader2 className="w-5 h-5 animate-spin" />
                       <AnimatePresence mode="wait">
-                        <motion.span
+                        <m.span
                           key={planningStep}
                           initial={{ opacity: 0, y: 5 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -5 }}
                         >
                           {planningSteps[planningStep]?.label ?? t('planner.creating')}
-                        </motion.span>
+                        </m.span>
                       </AnimatePresence>
                     </>
                   ) : (
@@ -390,15 +390,15 @@ export default function AIPlanner() {
                     </>
                   )}
                 </span>
-              </motion.button>
+              </m.button>
             </div>
 
             {/* Bottom glow bar */}
             <div className="h-px w-full" style={{ background: 'linear-gradient(90deg, transparent, #63B3ED, #D4AF37, transparent)' }} />
-          </motion.div>
+          </m.div>
 
           {/* Recommendations Panel */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 40 }}
             animate={isVisible ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.3 }}
@@ -406,7 +406,7 @@ export default function AIPlanner() {
           >
             <AnimatePresence mode="wait">
               {recommendations.length > 0 ? (
-                <motion.div
+                <m.div
                   key="results"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -414,17 +414,17 @@ export default function AIPlanner() {
                   className="space-y-4"
                 >
                   <div className="flex items-center gap-2 mb-5">
-                    <motion.div
+                    <m.div
                       animate={{ rotate: [0, 360] }}
                       transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
                     >
                       <Sparkles className="w-5 h-5 text-gold" />
-                    </motion.div>
+                    </m.div>
                     <h3 className="text-xl font-black text-white">{t('planner.itineraryTitle')}</h3>
                   </div>
 
                   {recommendations.map((trip, i) => (
-                    <motion.div
+                    <m.div
                       key={trip.id}
                       initial={{ opacity: 0, x: 30 }}
                       animate={{ opacity: 1, x: 0 }}
@@ -477,10 +477,10 @@ export default function AIPlanner() {
                         </div>
                         <ChevronRight className="w-5 h-5 text-white/20 self-center group-hover:text-gold group-hover:translate-x-1 transition-all duration-300 flex-shrink-0" />
                       </Link>
-                    </motion.div>
+                    </m.div>
                   ))}
 
-                  <motion.button
+                  <m.button
                     onClick={() => setIsWhatsAppOpen(true)}
                     whileHover={{ scale: 1.02, y: -2 }}
                     whileTap={{ scale: 0.98 }}
@@ -499,10 +499,10 @@ export default function AIPlanner() {
                     }}
                   >
                     {t('planner.talkToTeam')}
-                  </motion.button>
-                </motion.div>
+                  </m.button>
+                </m.div>
               ) : (
-                <motion.div
+                <m.div
                   key="empty"
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -512,13 +512,13 @@ export default function AIPlanner() {
                   <div className="text-center">
                     {/* Futuristic glowing orb */}
                     <div className="relative w-28 h-28 mx-auto mb-6">
-                      <motion.div
+                      <m.div
                         animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.7, 0.3] }}
                         transition={{ duration: 2.5, repeat: Infinity }}
                         className="absolute inset-0 rounded-full"
                         style={{ background: 'radial-gradient(circle, rgba(212,175,55,0.4), transparent)' }}
                       />
-                      <motion.div
+                      <m.div
                         animate={{ rotate: 360 }}
                         transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
                         className="absolute inset-2 rounded-full"
@@ -528,7 +528,7 @@ export default function AIPlanner() {
                         className="absolute inset-4 rounded-full flex items-center justify-center"
                         style={{ background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.3)' }}
                       >
-                        <motion.div
+                        <m.div
                           animate={isPlanning ? { rotate: 360 } : { scale: [1, 1.2, 1] }}
                           transition={isPlanning
                             ? { duration: 1, repeat: Infinity, ease: 'linear' }
@@ -536,17 +536,17 @@ export default function AIPlanner() {
                           }
                         >
                           <Sparkles className="w-10 h-10 text-gold" />
-                        </motion.div>
+                        </m.div>
                       </div>
                     </div>
 
                     <AnimatePresence mode="wait">
                       {isPlanning ? (
-                        <motion.div key="planning" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
+                        <m.div key="planning" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
                           {/* Step progress */}
                           <div className="flex justify-center gap-2 mb-4">
                             {planningSteps.map((_step, i) => (
-                              <motion.div
+                              <m.div
                                 key={i}
                                 animate={i <= planningStep ? { scale: [1, 1.3, 1] } : {}}
                                 transition={{ duration: 0.4 }}
@@ -557,19 +557,19 @@ export default function AIPlanner() {
                           </div>
                           <p className="text-gold font-semibold text-lg">{planningSteps[planningStep]?.label}</p>
                           <p className="text-white/30 text-sm mt-1">{t('planner.planning')}</p>
-                        </motion.div>
+                        </m.div>
                       ) : (
-                        <motion.div key="idle" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
+                        <m.div key="idle" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
                           <p className="text-white/50 text-lg font-medium">{t('planner.empty')}</p>
                           <p className="text-white/25 text-sm mt-2">Configure your preferences and generate</p>
-                        </motion.div>
+                        </m.div>
                       )}
                     </AnimatePresence>
                   </div>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

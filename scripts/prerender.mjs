@@ -338,6 +338,11 @@ function renderRoute(template, path) {
   const imageUrl = meta.image.startsWith('http') ? meta.image : SITE + meta.image;
   const size = meta.image.startsWith('/') ? imageSize(meta.image) : null;
   let html = template;
+  // The static hero shell is home-only; other routes keep the intro shell.
+  if (path !== '/') {
+    html = html.replace(/<!--hero-shell-->[\s\S]*?<!--\/hero-shell-->/, '');
+    html = html.replace(/\s*<link rel="modulepreload" crossorigin data-home-preload[^>]*>/g, '');
+  }
 
   const setMeta = (attr, key, value) => {
     const re = new RegExp(`(<meta ${attr}="${key}" content=")[^"]*(")`);

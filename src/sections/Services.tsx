@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate } from '@/lib/router';
 import { useApp } from '@/context/AppContext';
-import { services } from '@/data/trips';
+import { services } from '@/data/tripsMeta';
 import { Building, Ship, Anchor, Car, UserCheck, Zap, Check, ArrowRight, Sparkles } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 const iconMap: Record<string, React.ElementType> = {
   building: Building,
@@ -71,7 +71,7 @@ export default function Services() {
             const gradient = serviceGradients[index % serviceGradients.length];
 
             return (
-              <motion.div
+              <m.div
                 key={service.id}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -133,7 +133,7 @@ export default function Services() {
                     <ArrowRight className="w-4 h-4" />
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             );
           })}
         </div>

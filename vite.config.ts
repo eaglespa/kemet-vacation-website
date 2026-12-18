@@ -11,13 +11,24 @@ export default defineConfig({
     port: 3000,
   },
   build: {
+    target: 'es2022',
+    minify: 'terser',
+    terserOptions: { compress: { passes: 2 } },
+    cssMinify: 'lightningcss',
+    // Modern browsers only: no modulepreload polyfill in the entry chunk.
+    modulePreload: { polyfill: false },
     rollupOptions: {
       output: {
-        manualChunks: {
-          'vendor-react': ['react', 'react-dom', 'react-router'],
-          'vendor-motion': ['framer-motion'],
-          'vendor-i18n': ['i18next', 'react-i18next', 'i18next-browser-languagedetector', 'i18next-http-backend'],
-          'vendor-icons': ['lucide-react'],
+        // Only pin the always-needed vendors. Pinning framer-motion or
+        // lucide-react into manual chunks forced their full weight (incl.
+        // below-fold-only code) into the initial preload and defeated
+        // LazyMotion tree-shaking; Rollup now splits them per route/section.
+        manualChunks(id) {
+          if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) {
+            return 'vendor-react';
+          }
+          if (id.includes('node_modules/lucide-react/')) return 'vendor-icons';
+          return undefined;
         },
       },
     },

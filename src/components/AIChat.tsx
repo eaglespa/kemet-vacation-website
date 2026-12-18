@@ -9,10 +9,14 @@
 // Voice: Web Speech recognition in + speechSynthesis out, in the selected
 // language where the browser supports it, with graceful text fallback.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router';
+import { Link } from '@/lib/router';
 import { Mic, MicOff, Send, Volume2, VolumeX, X } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
-import { trips } from '@/data/trips';
+import { trips as tripsCore } from '@/data/tripsCore';
+import { withTripDetail } from '@/data/tripsDetail';
+import { withCardDetail } from '@/data/tripsCardDetail';
+
+const trips = tripsCore.map((t) => withTripDetail(withCardDetail(t)));
 import {
   chunkSpeechText, detectLanguage, frameFor, hasVoiceFor, isIgnorableSpeechError,
   isMicDeniedError, localizeDuration, localizedPackageSummary,

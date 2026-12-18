@@ -43,7 +43,7 @@ export default function FloatingButtons() {
           aria-label="RAM"
         >
           <div className="w-full h-full rounded-full bg-slate-950/90 backdrop-blur-md flex items-center justify-center group-hover:bg-slate-900 transition-colors">
-            <img src="/logo.webp" alt="RAM" className="h-11 w-11 rounded-full object-contain p-1 group-hover:scale-110 transition-transform" />
+            <img src="/logo-320.webp" srcSet="/logo-320.webp 320w, /logo.webp 480w" sizes="44px" alt="RAM" className="h-11 w-11 rounded-full object-contain p-1 group-hover:scale-110 transition-transform" />
           </div>
           {/* Pulsing Live Beacon */}
           <span className="absolute top-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-slate-950 flex items-center justify-center">

@@ -2,8 +2,8 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/sections/Footer';
 import { Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router';
+import { Helmet } from '@/lib/head';
+import { Link } from '@/lib/router';
 
 export default function ContactPage() {
   const [name, setName] = useState('');

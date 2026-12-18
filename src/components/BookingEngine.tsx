@@ -2,8 +2,8 @@ import { useState } from 'react';
 import type { Trip } from '@/data/trips';
 import { Calendar, Users, ChevronRight, Phone, CheckCircle2 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
-import { useTranslation } from 'react-i18next';
-import { whatsappNumbers } from '@/data/trips';
+import { useTranslation } from '@/i18n';
+import { whatsappNumbers } from '@/data/tripsMeta';
 
 export default function BookingEngine({ trip }: { trip: Trip; onClose: () => void }) {
   const [step, setStep] = useState(1);

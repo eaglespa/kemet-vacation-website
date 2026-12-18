@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion, useSpring } from 'framer-motion';
+import { m, useSpring } from 'framer-motion';
 
 export default function CustomCursor() {
   const [isHovering, setIsHovering] = useState(false);
@@ -34,7 +34,7 @@ export default function CustomCursor() {
 
   return (
     <>
-      <motion.div
+      <m.div
         className="fixed top-0 left-0 w-8 h-8 rounded-full border border-gold z-[100] pointer-events-none hidden lg:block"
         style={{
           x: cursorX,
@@ -43,7 +43,7 @@ export default function CustomCursor() {
           backgroundColor: isHovering ? 'rgba(46, 134, 222, 0.1)' : 'transparent',
         }}
       />
-      <motion.div
+      <m.div
         className="fixed top-0 left-0 w-2 h-2 bg-gold rounded-full z-[100] pointer-events-none hidden lg:block"
         style={{
           x: cursorX,

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   Play,
   Pause,
@@ -15,8 +15,8 @@ import {
   Flame,
   ArrowUpRight
 } from 'lucide-react';
-import { whatsappNumbers } from '@/data/trips';
-import { useNavigate } from 'react-router';
+import { whatsappNumbers } from '@/data/tripsMeta';
+import { useNavigate } from '@/lib/router';
 
 export interface MomentStory {
   id: string;
@@ -223,7 +223,7 @@ export default function MomentsStories() {
             />
 
             {/* Story Card Container */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.92 }}
@@ -372,7 +372,7 @@ export default function MomentsStories() {
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
-            </motion.div>
+            </m.div>
           </div>
         )}
       </AnimatePresence>

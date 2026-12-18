@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
-import { Helmet } from 'react-helmet-async';
-import { useTranslation } from 'react-i18next';
+import { Helmet } from '@/lib/head';
+import { useTranslation } from '@/i18n';
 import { supportedLngs } from '@/i18n';
 import Navigation from '@/components/Navigation';
 import Footer from '@/sections/Footer';
@@ -8,9 +8,9 @@ import FloatingButtons from '@/components/FloatingButtons';
 import CustomCursor from '@/components/CustomCursor';
 import ScrollProgress from '@/components/ScrollProgress';
 import { transportationRoutes } from '@/data/transportation';
-import { whatsappNumbers } from '@/data/trips';
+import { whatsappNumbers } from '@/data/tripsMeta';
 import { Car, MapPin, ShieldCheck, Clock, Phone, ArrowRight, RefreshCw, Calendar } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 export default function TransportationPage() {
   const { i18n } = useTranslation();
@@ -217,30 +217,30 @@ Thank you! I look forward to your confirmation. 🙏`;
           {/* HERO SECTION */}
           <section className="relative pt-40 pb-16 px-6">
             <div className="max-w-4xl mx-auto text-center">
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold/10 border border-gold/20 text-gold text-xs font-bold uppercase tracking-widest mb-6"
               >
                 <Car className="w-4 h-4" />
                 Premium Transfers
-              </motion.div>
-              <motion.h1
+              </m.div>
+              <m.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
                 className="text-4xl md:text-6xl font-black text-white mb-6 drop-shadow-xl"
               >
                 Instant Price <span className="text-gold">Calculator</span>
-              </motion.h1>
-              <motion.p
+              </m.h1>
+              <m.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
                 className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto font-medium drop-shadow-md"
               >
                 Book safe, reliable, and comfortable private transportation between airports, hotels, and cities across Egypt.
-              </motion.p>
+              </m.p>
             </div>
           </section>
 
@@ -250,7 +250,7 @@ Thank you! I look forward to your confirmation. 🙏`;
               <div className="grid lg:grid-cols-12 gap-8">
                 
                 {/* LEFT COL: Calculator Form */}
-                <motion.div 
+                <m.div 
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   className="lg:col-span-7 space-y-6"
@@ -380,10 +380,10 @@ Thank you! I look forward to your confirmation. 🙏`;
                       </div>
                     ))}
                   </div>
-                </motion.div>
+                </m.div>
 
                 {/* RIGHT COL: Booking Summary */}
-                <motion.div 
+                <m.div 
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   className="lg:col-span-5"
@@ -480,7 +480,7 @@ Thank you! I look forward to your confirmation. 🙏`;
                       </div>
                     )}
                   </div>
-                </motion.div>
+                </m.div>
 
               </div>
             </div>
@@ -493,7 +493,7 @@ Thank you! I look forward to your confirmation. 🙏`;
         {showDiscountPopup && (
           <div className="fixed inset-0 z-[9998] flex items-center justify-center p-4">
             <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowDiscountPopup(false)} />
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.8, y: 40 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.8, y: 40 }}
@@ -524,7 +524,7 @@ Thank you! I look forward to your confirmation. 🙏`;
               >
                 Got it! 🚀
               </button>
-            </motion.div>
+            </m.div>
           </div>
         )}
 

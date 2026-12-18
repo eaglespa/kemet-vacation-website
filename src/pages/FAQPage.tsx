@@ -1,9 +1,9 @@
 import Navigation from '@/components/Navigation';
 import Footer from '@/sections/Footer';
 import { HelpCircle } from 'lucide-react';
-import { Helmet } from 'react-helmet-async';
-import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Helmet } from '@/lib/head';
+import { useTranslation } from '@/i18n';
+import { Link } from '@/lib/router';
 
 export default function FAQPage() {
   const { t } = useTranslation();

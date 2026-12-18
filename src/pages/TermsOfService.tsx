@@ -1,13 +1,15 @@
 import Navigation from '@/components/Navigation';
 import Footer from '@/sections/Footer';
 import { Scale } from 'lucide-react';
-import { Helmet } from 'react-helmet-async';
-import { useTranslation } from 'react-i18next';
+import { Helmet } from '@/lib/head';
+import { useTranslation } from '@/i18n';
 import { supportedLngs } from '@/i18n';
 import { legalText } from '@/data/localizedContent';
+import { useLocalized } from '@/hooks/useLocalized';
 
 export default function TermsOfService() {
   const { i18n } = useTranslation();
+  useLocalized(i18n.language);
   const lang = i18n.language?.split('-')[0] || 'en';
   const L = legalText(lang);
   const title = L.termsTitle;

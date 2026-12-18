@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
-import { currencies } from '@/data/trips';
+import { useTranslation } from '@/i18n';
+import { currencies } from '@/data/tripsMeta';
 
 interface AppContextType {
   language: string;
@@ -132,11 +132,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }
     };
 
-    fetchWeather();
-    fetchSeaTemp();
+    // First fetch on idle so it never competes with intro/hero/LCP;
+    // hourly refresh (incl. real sea temperature) is unchanged.
+    const kickoff = setTimeout(() => { fetchWeather(); fetchSeaTemp(); }, 5200);
     const weatherInterval = setInterval(() => { fetchWeather(); fetchSeaTemp(); }, 3600000); // 1 hour in ms
 
-    return () => clearInterval(weatherInterval);
+    return () => { clearTimeout(kickoff); clearInterval(weatherInterval); };
   }, []);
 
   // Fetch Live Exchange Rates Every Hour (EUR Base)
@@ -154,12 +155,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }
     };
 
-    fetchRates();
+    const kickoff = setTimeout(fetchRates, 5600);
     const interval = setInterval(fetchRates, 3600000); // 1 hour in ms
-    return () => clearInterval(interval);
+    return () => { clearTimeout(kickoff); clearInterval(interval); };
   }, []);
 
-  // Note: Google Translate removed — i18next handles all 32 languages natively
+  // Note: Google Translate removed — the i18n runtime handles all languages natively
 
   useEffect(() => {
     const handleLangChange = (lng: string) => {

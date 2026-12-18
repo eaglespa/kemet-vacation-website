@@ -265,48 +265,14 @@
   50% { transform: translateY(-20px); }
 }
 
-@keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
 
 @keyframes pulseGlow {
   0%, 100% { box-shadow: 0 0 20px rgba(46, 134, 222, 0.2); }
   50% { box-shadow: 0 0 40px rgba(46, 134, 222, 0.4); }
 }
 
-@keyframes fadeUp {
-  from { 
-    opacity: 0; 
-    transform: translateY(40px); 
-  }
-  to { 
-    opacity: 1; 
-    transform: translateY(0); 
-  }
-}
 
-@keyframes scaleIn {
-  from { 
-    opacity: 0; 
-    transform: scale(0.9); 
-  }
-  to { 
-    opacity: 1; 
-    transform: scale(1); 
-  }
-}
 
-@keyframes slideInRight {
-  from { 
-    opacity: 0; 
-    transform: translateX(50px); 
-  }
-  to { 
-    opacity: 1; 
-    transform: translateX(0); 
-  }
-}
 
 @keyframes sweep {
   from { transform: translateX(-100%); }
@@ -317,11 +283,6 @@
   animation: sweep 1.5s ease-in-out infinite;
 }
 
-@keyframes gradientShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
 
 /* Custom scrollbar for luxury feel */
 ::-webkit-scrollbar {
@@ -357,39 +318,6 @@
   animation: ken-burns 30s ease-in-out infinite;
 }
 
-/* Hide Google Translate Intrusive UI */
-.goog-te-banner-frame.skiptranslate, 
-.goog-te-gadget-icon,
-.goog-te-gadget-simple span,
-.goog-te-menu-value span:nth-child(3),
-.goog-te-menu-value span:nth-child(5),
-#goog-gt-tt, 
-.goog-te-balloon-frame,
-.skiptranslate > iframe.goog-te-banner-frame {
-  display: none !important;
-}
-
-body {
-  top: 0 !important;
-}
-
-.goog-te-gadget-simple {
-  background-color: transparent !important;
-  border: none !important;
-  padding: 0 !important;
-}
-
-.goog-tooltip,
-.goog-tooltip:hover {
-  display: none !important;
-}
-
-.goog-text-highlight {
-  background-color: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-}
-
 @keyframes slide-marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
@@ -401,4 +329,12 @@ body {
 
 .pause-on-hover:hover .animate-slide-marquee {
   animation-play-state: paused;
+}
+
+/* Hero ambient animations pause while the cinematic intro covers them. */
+.animations-paused,
+.animations-paused *,
+.animations-paused *::before,
+.animations-paused *::after {
+  animation-play-state: paused !important;
 }

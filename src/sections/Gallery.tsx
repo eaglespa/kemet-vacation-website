@@ -1,8 +1,11 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { useApp } from '@/context/AppContext';
-import { trips } from '@/data/trips';
+import { trips as tripsCore } from '@/data/tripsCore';
+import { withTripDetail } from '@/data/tripsDetail';
+
+const trips = tripsCore.map(withTripDetail);
 import { X, ChevronLeft, ChevronRight, ZoomIn, Sparkles, Camera } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { imageSrcSet } from '@/lib/images';
 
 export default function Gallery() {
@@ -70,7 +73,7 @@ export default function Gallery() {
         {/* Gallery Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
           {allImages.map((img, index) => (
-            <motion.div
+            <m.div
               key={index}
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -111,7 +114,7 @@ export default function Gallery() {
                   </span>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>
@@ -119,7 +122,7 @@ export default function Gallery() {
       {/* Lightbox */}
       <AnimatePresence>
         {lightboxIndex !== null && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -145,7 +148,7 @@ export default function Gallery() {
               <ChevronLeft className="w-6 h-6" />
             </button>
 
-            <motion.img
+            <m.img
               key={lightboxIndex}
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -181,7 +184,7 @@ export default function Gallery() {
                 />
               ))}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </section>

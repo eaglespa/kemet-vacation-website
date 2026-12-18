@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { useApp } from '@/context/AppContext';
 import { vipPackages, type VIPPackage } from '@/data/packages';
-import { whatsappNumbers } from '@/data/trips';
+import { whatsappNumbers } from '@/data/tripsMeta';
 import {
   Crown,
   Calendar,
@@ -59,7 +59,7 @@ export default function VIPPackages() {
         {/* Packages Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
           {vipPackages.map((pkg, idx) => (
-            <motion.div
+            <m.div
               key={pkg.id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -187,7 +187,7 @@ export default function VIPPackages() {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>
@@ -197,7 +197,7 @@ export default function VIPPackages() {
         {selectedPackage && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-10 overflow-y-auto">
             {/* Backdrop */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -206,7 +206,7 @@ export default function VIPPackages() {
             />
 
             {/* Modal Dialog */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -387,7 +387,7 @@ export default function VIPPackages() {
                   </button>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         )}
       </AnimatePresence>

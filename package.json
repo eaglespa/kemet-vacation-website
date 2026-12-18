@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/build-ram-knowledge.mjs && node scripts/generate-seo.mjs && tsc -b && vite build && node scripts/optimize-images.mjs && node scripts/prerender.mjs",
+    "build": "node scripts/sync-en-locale.mjs && node scripts/split-trips.mjs && node scripts/build-ram-knowledge.mjs && node scripts/generate-seo.mjs && tsc -b && vite build && node scripts/critical-css.mjs && node scripts/optimize-images.mjs && node scripts/prerender.mjs",
     "prerender": "node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -16,15 +16,9 @@
   "dependencies": {
     "clsx": "^2.1.1",
     "framer-motion": "^12.38.0",
-    "i18next": "^26.0.8",
-    "i18next-browser-languagedetector": "^8.2.1",
-    "i18next-http-backend": "^3.0.6",
     "lucide-react": "^0.562.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-helmet-async": "^3.0.0",
-    "react-i18next": "^17.0.4",
-    "react-router": "^7.6.1",
     "tailwind-merge": "^3.4.0"
   },
   "devDependencies": {
@@ -34,14 +28,17 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",
     "autoprefixer": "^10.4.23",
+    "esbuild": "^0.28.2",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
+    "lightningcss": "^1.33.0",
     "postcss": "^8.5.6",
     "sharp": "^0.34.5",
     "tailwindcss": "^3.4.19",
     "tailwindcss-animate": "^1.0.7",
+    "terser": "^5.51.4",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
     "vite": "^7.2.4"

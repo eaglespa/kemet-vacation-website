@@ -1,5 +1,5 @@
 import React, { useState, useRef, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   Compass,
   MapPin,
@@ -17,9 +17,10 @@ import {
   Flame,
   ArrowUpRight
 } from 'lucide-react';
-import { useNavigate } from 'react-router';
+import { useNavigate } from '@/lib/router';
 import { useApp } from '@/context/AppContext';
-import { trips, type Trip } from '@/data/trips';
+import { trips } from '@/data/tripsCore';
+import { type Trip } from '@/data/tripsCore';
 
 /* ─────────────────────────────────────────────────────────────
    TYPES & DATA DEFINITIONS
@@ -748,7 +749,7 @@ export const EgyptMap: React.FC<EgyptMapProps> = ({ onSelectCity, selectedCity: 
               opacity="0.8"
             />
             {/* Nile Main Stem: Aswan -> Luxor (Qena Bend) -> Asyut -> Cairo -> Delta */}
-            <motion.path
+            <m.path
               initial={{ pathLength: 0 }}
               animate={{ pathLength: 1 }}
               transition={{ duration: 2.2, ease: 'easeInOut' }}
@@ -1012,7 +1013,7 @@ export const EgyptMap: React.FC<EgyptMapProps> = ({ onSelectCity, selectedCity: 
           {/* Active Landmark or Region Card */}
           <AnimatePresence mode="wait">
             {selectedLandmark ? (
-              <motion.div
+              <m.div
                 key={`landmark-${selectedLandmark.id}`}
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -1097,9 +1098,9 @@ export const EgyptMap: React.FC<EgyptMapProps> = ({ onSelectCity, selectedCity: 
                     </div>
                   </div>
                 )}
-              </motion.div>
+              </m.div>
             ) : (
-              <motion.div
+              <m.div
                 key={`city-${currentCity.id}`}
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -1172,7 +1173,7 @@ export const EgyptMap: React.FC<EgyptMapProps> = ({ onSelectCity, selectedCity: 
                     <span>Inquire VIP Tours for {currentCity.name}</span>
                   </button>
                 </div>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>

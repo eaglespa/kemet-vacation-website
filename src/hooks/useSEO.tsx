@@ -1,13 +1,16 @@
-import { Helmet } from 'react-helmet-async';
-import { useTranslation } from 'react-i18next';
+import { useEffect } from 'react';
+import { setAlternate, setCanonical, setJsonLd, setMeta, setTitle } from '../lib/head';
+import { useTranslation } from '@/i18n';
 import { supportedLngs } from '../i18n';
 import type { Trip } from '../data/trips';
 import { localizeTrip } from '../data/localizedContent';
+import { useLocalized } from './useLocalized';
 import { ogImagePath } from '../lib/images';
 
 export function useSEO(cityName?: string, trip?: Trip) {
   const { t, i18n } = useTranslation();
   const languageCode = i18n.language?.split('-')[0] || 'en';
+  useLocalized(languageCode);
   const rtlLanguages = ['ar'];
   const dir = rtlLanguages.includes(languageCode) ? 'rtl' : 'ltr';
 
@@ -188,38 +191,37 @@ export function useSEO(cityName?: string, trip?: Trip) {
     });
   }
 
-  return (
-    <Helmet>
-      <title>{title}</title>
-      <html lang={languageCode} dir={dir} />
-      <meta name="description" content={metaDescription} />
-      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={metaDescription} />
-      <meta property="og:locale" content={ogLocale} />
-      <meta property="og:type" content={trip ? 'article' : 'website'} />
-      <meta property="og:site_name" content="KEMET VACATION" />
-      <meta property="og:url" content={canonicalUrl} />
-      <meta property="og:image" content={ogImage} />
-      <meta property="og:image:type" content={ogImage.endsWith('.webp') ? 'image/webp' : 'image/jpeg'} />
-      <meta property="og:image:alt" content={title} />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={metaDescription} />
-      <meta name="twitter:image" content={ogImage} />
-      <meta name="twitter:image:alt" content={title} />
-      <link rel="canonical" href={canonicalUrl} />
-      {hreflangLngs.map(l => (
-        <link key={l} rel="alternate" hrefLang={l} href={l === 'en' ? canonicalBaseUrl : `${canonicalBaseUrl}?lang=${l}`} />
-      ))}
-      <link rel="alternate" hrefLang="x-default" href={canonicalBaseUrl} />
+  // Keep the head in sync on SPA navigation/language change. Static
+  // prerendered tags are upserted in place (see lib/head.ts).
+  const jsonLdKey = JSON.stringify(jsonLdData);
+  useEffect(() => {
+    setTitle(title);
+    document.documentElement.lang = languageCode;
+    document.documentElement.dir = dir;
+    setMeta('name', 'description', metaDescription);
+    setMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+    setMeta('property', 'og:title', title);
+    setMeta('property', 'og:description', metaDescription);
+    setMeta('property', 'og:locale', ogLocale);
+    setMeta('property', 'og:type', trip ? 'article' : 'website');
+    setMeta('property', 'og:site_name', 'KEMET VACATION');
+    setMeta('property', 'og:url', canonicalUrl);
+    setMeta('property', 'og:image', ogImage);
+    setMeta('property', 'og:image:type', ogImage.endsWith('.webp') ? 'image/webp' : 'image/jpeg');
+    setMeta('property', 'og:image:alt', title);
+    setMeta('name', 'twitter:card', 'summary_large_image');
+    setMeta('name', 'twitter:title', title);
+    setMeta('name', 'twitter:description', metaDescription);
+    setMeta('name', 'twitter:image', ogImage);
+    setMeta('name', 'twitter:image:alt', title);
+    setCanonical(canonicalUrl);
+    for (const l of hreflangLngs) {
+      setAlternate(l, l === 'en' ? canonicalBaseUrl : `${canonicalBaseUrl}?lang=${l}`);
+    }
+    setAlternate('x-default', canonicalBaseUrl);
+    jsonLdData.forEach((schemaObj, i) => setJsonLd(`seo-${i}`, schemaObj));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [title, metaDescription, canonicalUrl, canonicalBaseUrl, languageCode, dir, ogLocale, ogImage, jsonLdKey]);
 
-      {/* Structured Data Scripts */}
-      {jsonLdData.map((schemaObj, index) => (
-        <script key={index} type="application/ld+json">
-          {JSON.stringify(schemaObj)}
-        </script>
-      ))}
-    </Helmet>
-  );
+  return null;
 }

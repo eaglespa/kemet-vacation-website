@@ -1,8 +1,13 @@
 import { imageSrcSet } from '@/lib/images';
-import { useParams, Link } from 'react-router';
+import { useParams, Link } from '@/lib/router';
 import { useApp } from '@/context/AppContext';
-import { trips } from '@/data/trips';
+import { trips as tripsCore } from '@/data/tripsCore';
+import { withCardDetail } from '@/data/tripsCardDetail';
+
+// Card fields load with this section/route, not the home hero.
+const trips = tripsCore.map(withCardDetail);
 import { localizeTrip } from '@/data/localizedContent';
+import { useLocalized } from '@/hooks/useLocalized';
 import { longformText } from '@/data/longformContent';
 import {
   Clock,
@@ -20,7 +25,7 @@ import {
   Palmtree,
   Flame,
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import Navigation from '@/components/Navigation';
 import Footer from '@/sections/Footer';
 import { useEffect, useMemo } from 'react';
@@ -100,6 +105,7 @@ const toTitleCase = (str: string) =>
 export default function CityPage() {
   const { cityName } = useParams();
   const { t, language, formatPrice, wishlist, toggleWishlist, setIsWhatsAppOpen, setSelectedTrip } = useApp();
+  useLocalized(language);
 
   const cleanCity = cityName ? decodeURIComponent(cityName).replace(/-/g, ' ').trim() : '';
   const searchCity = cleanCity.toLowerCase();
@@ -145,7 +151,7 @@ export default function CityPage() {
           <div className="section-padding max-w-7xl mx-auto">
 
             {/* ── Breadcrumb / Back Link ── */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
@@ -157,10 +163,10 @@ export default function CityPage() {
                 <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform text-cyan-400" />
                 <span>{t('trip.backToTrips') || 'Back to All Trips'}</span>
               </Link>
-            </motion.div>
+            </m.div>
 
             {/* ── Hero Header ── */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
@@ -190,7 +196,7 @@ export default function CityPage() {
 
               {/* Stats row */}
               {cityTrips.length > 0 && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 }}
@@ -208,14 +214,13 @@ export default function CityPage() {
                     <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                     <span>{longformText(language, 'cityInstant')}</span>
                   </div>
-                </motion.div>
+                </m.div>
               )}
-            </motion.div>
+            </m.div>
 
             {/* ── Trips Grid ── */}
             {cityTrips.length > 0 ? (
-              <motion.div
-                layout
+              <m.div
                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-7"
               >
                 <AnimatePresence>
@@ -226,9 +231,8 @@ export default function CityPage() {
                     const isWishlisted = Array.isArray(wishlist) && wishlist.includes(trip.id);
 
                     return (
-                      <motion.div
+                      <m.div
                         key={trip.id}
-                        layout
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95 }}
@@ -391,14 +395,14 @@ export default function CityPage() {
 
                           </div>
                         </div>
-                      </motion.div>
+                      </m.div>
                     );
                   })}
                 </AnimatePresence>
-              </motion.div>
+              </m.div>
             ) : (
               /* ── Premium Frosted Empty State ── */
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
@@ -445,7 +449,7 @@ export default function CityPage() {
                     Back to Home
                   </Link>
                 </div>
-              </motion.div>
+              </m.div>
             )}
           </div>
         </main>

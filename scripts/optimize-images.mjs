@@ -103,6 +103,7 @@ const logoWebp = join(DIST, 'logo.webp');
 if (existsSync(logoWebp)) {
   beforeBytes += statSync(logoWebp).size;
   jobs.push(() => recompressInPlace(logoWebp, 480, 82));
+  jobs.push(() => writeWebp(logoWebp, join(DIST, 'logo-320.webp'), 320, 82));
 }
 
 // Real PWA + apple-touch icons from the committed logo (square, navy bg).

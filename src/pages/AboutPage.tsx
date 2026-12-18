@@ -1,8 +1,9 @@
 import Navigation from '@/components/Navigation';
 import Footer from '@/sections/Footer';
 import { Award, Compass, MapPin, ShieldCheck, Users } from 'lucide-react';
-import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router';
+import { useEffect } from 'react';
+import { setCanonical, setJsonLd, setMeta, setTitle } from '@/lib/head';
+import { Link } from '@/lib/router';
 
 export default function AboutPage() {
   const breadcrumbSchema = {
@@ -14,27 +15,24 @@ export default function AboutPage() {
     ],
   };
 
+  useEffect(() => {
+    setTitle('About KEMET VACATION | Luxury Egypt Tours & Red Sea Concierge');
+    setMeta('name', 'description', 'Learn about KEMET VACATION, our Hurghada Marina headquarters, licensed Egyptologist guides, and PADI-certified Red Sea diving teams.');
+    setMeta('name', 'robots', 'index, follow');
+    setCanonical('https://kemetvacation.com/about');
+    setMeta('property', 'og:title', 'About KEMET VACATION | Luxury Egypt Tours');
+    setMeta('property', 'og:description', 'Based at Hurghada Marina Boulevard, KEMET VACATION curates private Nile cruises, Pyramids access, and Red Sea yacht charters.');
+    setMeta('property', 'og:type', 'website');
+    setMeta('property', 'og:site_name', 'KEMET VACATION');
+    setMeta('property', 'og:url', 'https://kemetvacation.com/about');
+    setMeta('property', 'og:image', 'https://kemetvacation.com/logo.jpg');
+    setJsonLd('about-breadcrumb', breadcrumbSchema);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <div className="min-h-screen bg-navy text-ink">
-      <Helmet>
-        <title>About KEMET VACATION | Luxury Egypt Tours &amp; Red Sea Concierge</title>
-        <meta
-          name="description"
-          content="Learn about KEMET VACATION, our Hurghada Marina headquarters, licensed Egyptologist guides, and PADI-certified Red Sea diving teams."
-        />
-        <meta name="robots" content="index, follow" />
-        <link rel="canonical" href="https://kemetvacation.com/about" />
-        <meta property="og:title" content="About KEMET VACATION | Luxury Egypt Tours" />
-        <meta
-          property="og:description"
-          content="Based at Hurghada Marina Boulevard, KEMET VACATION curates private Nile cruises, Pyramids access, and Red Sea yacht charters."
-        />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="KEMET VACATION" />
-        <meta property="og:url" content="https://kemetvacation.com/about" />
-        <meta property="og:image" content="https://kemetvacation.com/logo.jpg" />
-        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
-      </Helmet>
+{null}
 
       <Navigation />
 

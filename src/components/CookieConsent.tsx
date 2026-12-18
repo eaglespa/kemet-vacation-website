@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { X, Cookie, Shield } from 'lucide-react';
-import { Link } from 'react-router';
+import { Link } from '@/lib/router';
 
 const COOKIE_KEY = 'vacation-egypt-cookie-consent';
 
@@ -30,7 +30,7 @@ export default function CookieConsent() {
   return (
     <AnimatePresence>
       {visible && (
-        <motion.div
+        <m.div
           initial={{ y: 120, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 120, opacity: 0 }}
@@ -79,7 +79,7 @@ export default function CookieConsent() {
               </button>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

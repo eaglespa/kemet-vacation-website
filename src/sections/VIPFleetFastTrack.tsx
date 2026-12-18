@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { useApp } from '@/context/AppContext';
-import { whatsappNumbers } from '@/data/trips';
+import { whatsappNumbers } from '@/data/tripsMeta';
 import {
   Car,
   Plane,
@@ -169,7 +169,7 @@ export default function VIPFleetFastTrack() {
 
         {/* ── TAB 1: FLEET SHOWCASE ── */}
         {activeTab === 'fleet' && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
@@ -287,12 +287,12 @@ export default function VIPFleetFastTrack() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
 
         {/* ── TAB 2: AIRPORT VIP FAST-TRACK SHOWCASE ── */}
         {activeTab === 'fasttrack' && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
@@ -369,7 +369,7 @@ export default function VIPFleetFastTrack() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </div>
     </section>

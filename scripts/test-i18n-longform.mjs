@@ -5,9 +5,11 @@
 // price/category/image invariance, and placeholder resolution.
 import { readFileSync } from 'node:fs';
 import { trips } from '../src/data/trips.ts';
-import { localizeTrip, legalText } from '../src/data/localizedContent.ts';
+import { localizeTrip, legalText, loadLocalized } from '../src/data/localizedContent.ts';
 import { longformText, LONGFORM_KEYS, LONGFORM_LANGS } from '../src/data/longformContent.ts';
 
+// Language strings are lazy chunks now: load every language before asserting.
+await Promise.all('en ar bg cs da de el es fi fr hi hu id it ja kk ko lt nl no pl pt ro ru sk sr sv tr uk vi zh'.split(' ').map(loadLocalized));
 const LANGS = 'en ar bg cs da de el es fi fr hi hu id it ja kk ko lt nl no pl pt ro ru sk sr sv tr uk vi zh'.split(' ');
 let fails = 0;
 const eq = (got, want, label) => { if (got !== want) { console.log('FAIL', label, 'want', want, 'got', got); fails++; } };

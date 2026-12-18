@@ -1,7 +1,13 @@
-import { useState, useEffect, useRef, useMemo } from 'react';
+import { useState, useEffect, useRef, useMemo, lazy, Suspense } from 'react';
 import { useApp } from '@/context/AppContext';
-import { trips, categories, cities } from '@/data/trips';
+import { trips as tripsCore } from '@/data/tripsCore';
+import { withCardDetail } from '@/data/tripsCardDetail';
+
+// Card fields load with this section/route, not the home hero.
+const trips = tripsCore.map(withCardDetail);
+import { categories, cities } from '@/data/tripsMeta';
 import { localizeTrip, tripUiText } from '@/data/localizedContent';
+import { useLocalized } from '@/hooks/useLocalized';
 import { 
   Clock, 
   MapPin, 
@@ -18,10 +24,12 @@ import {
   MessageCircle,
   SlidersHorizontal
 } from 'lucide-react';
-import EgyptMap from '@/components/EgyptMap';
-import { motion, AnimatePresence } from 'framer-motion';
+import DeferredSection from '@/components/DeferredSection';
+// Heavy interactive map: separate chunk, mounted as it nears the viewport.
+const EgyptMap = lazy(() => import('@/components/EgyptMap'));
+import { m, AnimatePresence } from 'framer-motion';
 import { imageSrcSet } from '@/lib/images';
-import { Link } from 'react-router';
+import { Link } from '@/lib/router';
 
 // Category specific styling configuration
 const categoryThemeMap: Record<string, {
@@ -108,6 +116,7 @@ const categoryIconMap: Record<string, typeof Waves> = {
 
 export default function Trips() {
   const { t, language, formatPrice, wishlist, toggleWishlist, setIsWhatsAppOpen, setSelectedTrip } = useApp();
+  useLocalized(language);
   const [activeCategory, setActiveCategory] = useState('All');
   const [activeCity, setActiveCity] = useState('All');
   const [filterMode, setFilterMode] = useState<'category' | 'city'>('category');
@@ -134,6 +143,40 @@ export default function Trips() {
     return categoryMatch && cityMatch;
   }), [activeCategory, activeCity]);
 
+  // Render the grid in batches as the visitor scrolls (same cards, same
+  // order, same look) instead of mounting all 52 cards + animations at
+  // once. A sentinel below the grid grows the batch ahead of the viewport.
+  const BATCH = 12;
+  const [visibleCount, setVisibleCount] = useState(BATCH);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { setVisibleCount(BATCH); }, [activeCategory, activeCity, filterMode]);
+  useEffect(() => {
+    const el = sentinelRef.current;
+    if (!el) return;
+    const grow = () =>
+      setVisibleCount((c) => Math.min(c + BATCH, filteredTrips.length));
+    // IntersectionObserver alone can miss a fast jump scroll that passes
+    // the sentinel between frames; a scroll check covers that case.
+    const check = () => {
+      if (el.getBoundingClientRect().top <= window.innerHeight + 1400) grow();
+    };
+    check();
+    let observer: IntersectionObserver | undefined;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        ([entry]) => { if (entry.isIntersecting) grow(); },
+        { rootMargin: '1400px 0px' },
+      );
+      observer.observe(el);
+    }
+    window.addEventListener('scroll', check, { passive: true });
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('scroll', check);
+    };
+  }, [filteredTrips.length, visibleCount]);
+  const visibleTrips = filteredTrips.slice(0, visibleCount);
+
   return (
     <section id="trips" ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden">
       {/* Dynamic Background Ambient Glow Orbs */}
@@ -158,14 +201,18 @@ export default function Trips() {
 
         {/* Map Explorer with dynamic city filter link */}
         <div className="mb-14">
-          <EgyptMap
-            selectedCity={activeCity !== 'All' ? activeCity : undefined}
-            onSelectCity={(city) => {
-              setFilterMode('city');
-              setActiveCity(city);
-              setActiveCategory('All');
-            }}
-          />
+          <DeferredSection placeholderClassName="min-h-[720px]" rootMargin="900px 0px">
+            <Suspense fallback={<div className="min-h-[720px]" />}>
+              <EgyptMap
+                selectedCity={activeCity !== 'All' ? activeCity : undefined}
+                onSelectCity={(city) => {
+                  setFilterMode('city');
+                  setActiveCity(city);
+                  setActiveCategory('All');
+                }}
+              />
+            </Suspense>
+          </DeferredSection>
         </div>
 
         {/* Filter Toggle */}
@@ -252,23 +299,22 @@ export default function Trips() {
         </div>
 
         {/* Trips Grid */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-7">
+        <m.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-7">
           <AnimatePresence>
-          {filteredTrips.map((trip) => {
+          {visibleTrips.map((trip) => {
             const lt = localizeTrip(trip, language);
             const theme = categoryThemeMap[trip.category] || defaultTheme;
             const CategoryIcon = theme.icon;
             const isWishlisted = Array.isArray(wishlist) && wishlist.includes(trip.id);
 
             return (
-              <motion.div
+              <m.div
                 key={trip.id}
-                layout
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.4 }}
-                className="group relative h-full"
+                className="group relative h-full [content-visibility:auto] [contain-intrinsic-size:auto_560px]"
               >
                 {/* Dynamic Glowing Ambient Aura on Card Hover */}
                 <div 
@@ -446,11 +492,14 @@ export default function Trips() {
 
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             );
           })}
           </AnimatePresence>
-        </motion.div>
+        </m.div>
+        {visibleCount < filteredTrips.length && (
+          <div ref={sentinelRef} aria-hidden="true" className="h-2" />
+        )}
       </div>
     </section>
   );

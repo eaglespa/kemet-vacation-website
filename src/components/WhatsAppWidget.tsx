@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useApp } from '@/context/AppContext';
-import { whatsappNumbers, trips } from '@/data/trips';
+import { trips } from '@/data/tripsCore';
+import { whatsappNumbers } from '@/data/tripsMeta';
 import { X, Send, Phone, MessageCircle, ChevronRight, Loader2, CheckCircle } from 'lucide-react';
 
 export default function WhatsAppWidget() {

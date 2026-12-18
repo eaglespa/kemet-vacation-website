@@ -1,11 +1,11 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useNavigate } from '@/lib/router';
 import { useApp } from '@/context/AppContext';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/i18n';
 import { supportedLngs } from '@/i18n';
 import { Menu, X, Phone, MessageCircle, Heart, ChevronDown, Globe, Search } from 'lucide-react';
-import { cities, languages } from '@/data/trips';
-import { motion, AnimatePresence } from 'framer-motion';
+import { cities, languages } from '@/data/tripsMeta';
+import { m, AnimatePresence } from 'framer-motion';
 
 const LANGUAGE_LABELS: Record<string, string> = {
   en: 'EN', ar: 'AR', de: 'DE', fr: 'FR', ru: 'RU', es: 'ES', it: 'IT',
@@ -144,7 +144,7 @@ export default function Navigation() {
             <div className="relative shrink-0">
               <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500 to-teal-400 rounded-2xl opacity-0 group-hover:opacity-75 blur-md transition-all duration-500" />
               <img 
-                src="/logo.webp" 
+                src="/logo-320.webp" srcSet="/logo-320.webp 320w, /logo.webp 480w" sizes="160px"
                 alt="KEMET VACATION" 
                 width={1200}
                 height={388}
@@ -171,7 +171,7 @@ export default function Navigation() {
 
               <AnimatePresence>
                 {isTripsHovered && (
-                  <motion.div
+                  <m.div
                     initial={{ opacity: 0, y: 10, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.95 }}
@@ -190,7 +190,7 @@ export default function Navigation() {
                         </Link>
                       ))}
                     </div>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>
@@ -230,7 +230,7 @@ export default function Navigation() {
               </button>
               <AnimatePresence>
                 {isLangOpen && (
-                  <motion.div
+                  <m.div
                     initial={{ opacity: 0, y: 8, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 8, scale: 0.95 }}
@@ -263,7 +263,7 @@ export default function Navigation() {
                         );
                       })}
                     </div>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>
@@ -272,7 +272,7 @@ export default function Navigation() {
           {/* Right Actions */}
           <div className="hidden lg:flex items-center gap-3">
             {/* Spotlight Search Trigger */}
-            <motion.button
+            <m.button
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => setIsSearchOpen(true)}
@@ -282,11 +282,11 @@ export default function Navigation() {
               <Search className="w-3.5 h-3.5 text-amber-400 group-hover:scale-110 transition-transform" />
               <span className="text-xs font-semibold text-slate-300 group-hover:text-white">Search</span>
               <kbd className="hidden xl:inline-block px-1.5 py-0.5 rounded bg-white/10 text-[10px] text-slate-400 font-mono">⌘K</kbd>
-            </motion.button>
+            </m.button>
 
             {/* Wishlist */}
             {wishlist.length > 0 && (
-              <motion.button 
+              <m.button 
                 whileHover={{ scale: 1.08 }}
                 whileTap={{ scale: 0.92 }}
                 onClick={() => scrollToSection('trips')}
@@ -297,12 +297,12 @@ export default function Navigation() {
                 <span className="absolute -top-1 -right-1 bg-gradient-to-r from-red-500 to-rose-600 text-white text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow-md">
                   {wishlist.length}
                 </span>
-              </motion.button>
+              </m.button>
             )}
 
 
             {/* WhatsApp Book CTA with glowing aura */}
-            <motion.button
+            <m.button
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => setIsWhatsAppOpen(true)}
@@ -311,7 +311,7 @@ export default function Navigation() {
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
               <Phone className="w-4 h-4 text-white" />
               <span>{t('hero.cta.book') || 'VIP Booking'}</span>
-            </motion.button>
+            </m.button>
           </div>
 
           {/* Mobile Right Controls (Search + Menu) */}
@@ -346,7 +346,7 @@ export default function Navigation() {
           <div className="section-padding py-6 space-y-4">
             <div className="flex items-center gap-3 pb-4 border-b border-white/10">
               <img 
-                src="/logo.webp" 
+                src="/logo-320.webp" srcSet="/logo-320.webp 320w, /logo.webp 480w" sizes="160px"
                 alt="KEMET VACATION" 
                 width={1200}
                 height={388}

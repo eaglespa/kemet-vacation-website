@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { useApp } from '@/context/AppContext';
-import { whatsappNumbers } from '@/data/trips';
+import { whatsappNumbers } from '@/data/tripsMeta';
 import {
   Wand2,
   Compass,
@@ -186,7 +186,7 @@ export default function CustomJourneyBuilder() {
 
           {/* ── STEP 1: DESTINATIONS ── */}
           {step === 1 && (
-            <motion.div
+            <m.div
               key="step1"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -252,12 +252,12 @@ export default function CustomJourneyBuilder() {
                   <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
-            </motion.div>
+            </m.div>
           )}
 
           {/* ── STEP 2: TRAVEL STYLE ── */}
           {step === 2 && (
-            <motion.div
+            <m.div
               key="step2"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -319,12 +319,12 @@ export default function CustomJourneyBuilder() {
                   <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
-            </motion.div>
+            </m.div>
           )}
 
           {/* ── STEP 3: DURATION & GUESTS ── */}
           {step === 3 && (
-            <motion.div
+            <m.div
               key="step3"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -415,12 +415,12 @@ export default function CustomJourneyBuilder() {
                   <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
-            </motion.div>
+            </m.div>
           )}
 
           {/* ── STEP 4: STAY PREFERENCE ── */}
           {step === 4 && (
-            <motion.div
+            <m.div
               key="step4"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -491,12 +491,12 @@ export default function CustomJourneyBuilder() {
                   <Sparkles className="w-4 h-4" />
                 </button>
               </div>
-            </motion.div>
+            </m.div>
           )}
 
           {/* ── STEP 5: CUSTOM PROPOSAL SUMMARY ── */}
           {step === 5 && (
-            <motion.div
+            <m.div
               key="step5"
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -596,7 +596,7 @@ export default function CustomJourneyBuilder() {
                   <span>Send Proposal to Senior Concierge on WhatsApp</span>
                 </button>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </div>
       </div>

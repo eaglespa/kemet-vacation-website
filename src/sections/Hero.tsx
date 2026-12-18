@@ -1,9 +1,9 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
-import { Link } from 'react-router';
+import { Link } from '@/lib/router';
 import { useApp } from '@/context/AppContext';
-import { trips } from '@/data/trips';
+import { trips } from '@/data/tripsCore';
 import { ChevronLeft, ChevronRight, MapPin, Waves, Sun, Moon, CloudRain, Cloud, Wind, DollarSign, Euro, Sparkles, Compass, Star } from 'lucide-react';
-import { motion, useScroll, useTransform, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { m, useScroll, useTransform, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { imageSrcSet, webpVariant } from '@/lib/images';
 
 export default function Hero() {
@@ -13,20 +13,39 @@ export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Mouse coordinate tracker for 3D tilt & dynamic light beacon
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0, normX: 0, normY: 0 });
+  // Spotlight/tilt follow the cursor via direct DOM writes, so mousemove
+  // never re-renders the hero tree.
+  const spotlightRef = useRef<HTMLDivElement>(null);
+  const tiltRef = useRef<HTMLDivElement>(null);
 
+  const mouseRaf = useRef(0);
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const normX = (x / rect.width - 0.5) * 2; // -1 to 1
-    const normY = (y / rect.height - 0.5) * 2; // -1 to 1
-    setMousePos({ x, y, normX, normY });
+    // Spotlight follows the cursor; coalesce to one state update per frame.
+    const { clientX, clientY } = e;
+    if (mouseRaf.current) return;
+    mouseRaf.current = requestAnimationFrame(() => {
+      mouseRaf.current = 0;
+      if (!containerRef.current) return;
+      const rect = containerRef.current.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const normX = (x / rect.width - 0.5) * 2; // -1 to 1
+      const normY = (y / rect.height - 0.5) * 2; // -1 to 1
+      if (spotlightRef.current) {
+        spotlightRef.current.style.background =
+          `radial-gradient(750px circle at ${x}px ${y}px, rgba(253,224,71,0.16), rgba(56,189,248,0.12) 40%, transparent 80%)`;
+      }
+      if (tiltRef.current && !shouldReduceMotionRef.current) {
+        tiltRef.current.style.transform =
+          `rotateY(${normX * -5}deg) rotateX(${normY * 5}deg)`;
+      }
+    });
   };
 
   useEffect(() => {
     setIsVisible(true);
+    // EGP rate badge is decorative: fetch on idle, never vs first paint.
+    const idle = window.setTimeout(() => {
     fetch('https://open.er-api.com/v6/latest/EUR')
       .then((res) => res.json())
       .then((data) => {
@@ -38,10 +57,16 @@ export default function Hero() {
         }
       })
       .catch((err) => console.error('Failed to fetch EGP rate', err));
+    }, 5600);
+    return () => window.clearTimeout(idle);
   }, []);
 
   const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotionRef = useRef(false);
+  shouldReduceMotionRef.current = !!shouldReduceMotion;
   const [sloganIndex, setSloganIndex] = useState(0);
+  const firstSlogan = useRef(true);
+  useEffect(() => { firstSlogan.current = false; }, []);
   const [slideIndex, setSlideIndex] = useState(0);
   const [slideDirection, setSlideDirection] = useState(1);
   const [isSliderPaused, setIsSliderPaused] = useState(false);
@@ -80,23 +105,35 @@ export default function Hero() {
     return () => observer.disconnect();
   }, []);
 
+  const [introDone, setIntroDone] = useState(false);
   useEffect(() => {
-    if (!isVisible || isSliderPaused || shouldReduceMotion || !isHeroOnScreen || document.hidden || tripPairs.length <= 1) return;
+    const done = () => setIntroDone(true);
+    window.addEventListener('kemet:intro-done', done);
+    const fallback = setTimeout(done, 6000);
+    return () => {
+      window.removeEventListener('kemet:intro-done', done);
+      clearTimeout(fallback);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!introDone || !isVisible || isSliderPaused || shouldReduceMotion || !isHeroOnScreen || document.hidden || tripPairs.length <= 1) return;
     const timer = setInterval(nextSlide, 2000);
     return () => clearInterval(timer);
-  }, [isVisible, isSliderPaused, shouldReduceMotion, isHeroOnScreen, tripPairs.length, nextSlide]);
+  }, [introDone, isVisible, isSliderPaused, shouldReduceMotion, isHeroOnScreen, tripPairs.length, nextSlide]);
 
   // Preload next slide images for smooth transitions
   useEffect(() => {
-    if (tripPairs.length <= 1 || !isHeroOnScreen) return;
+    if (!introDone || tripPairs.length <= 1 || !isHeroOnScreen) return;
     const nextPair = tripPairs[(slideIndex + 1) % tripPairs.length];
     nextPair.forEach((trip) => {
       const img = new Image();
       img.fetchPriority = 'low';
       img.decoding = 'async';
       img.src = webpVariant(trip.image, 800);
+      img.decode?.().catch(() => {});
     });
-  }, [slideIndex, tripPairs, isHeroOnScreen]);
+  }, [introDone, slideIndex, tripPairs, isHeroOnScreen]);
 
   const slogans = useMemo(() => [
     t('hero.title'),
@@ -106,12 +143,12 @@ export default function Hero() {
   ], [t]);
 
   useEffect(() => {
-    if (!isVisible) return;
+    if (!introDone || !isVisible) return;
     const interval = setInterval(() => {
       setSloganIndex((prev) => (prev + 1) % slogans.length);
     }, 5000);
     return () => clearInterval(interval);
-  }, [isVisible, slogans.length]);
+  }, [introDone, isVisible, slogans.length]);
 
   const scrollToTrips = () => {
     document.getElementById('trips')?.scrollIntoView({ behavior: 'smooth' });
@@ -129,19 +166,20 @@ export default function Hero() {
     <section 
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-[#12335c] via-[#174270] to-[#0e2a4d] flex flex-col justify-between"
+      className={`relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-[#12335c] via-[#174270] to-[#0e2a4d] flex flex-col justify-between ${introDone ? '' : 'animations-paused'}`}
       style={{ perspective: 1200 }}
     >
       {/* Dynamic 3D Cursor Spotlight Beacon */}
       <div
+        ref={spotlightRef}
         className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
         style={{
-          background: `radial-gradient(750px circle at ${mousePos.x}px ${mousePos.y}px, rgba(253,224,71,0.16), rgba(56,189,248,0.12) 40%, transparent 80%)`,
+          background: 'radial-gradient(750px circle at 0px 0px, rgba(253,224,71,0.16), rgba(56,189,248,0.12) 40%, transparent 80%)',
         }}
       />
 
       {/* Cinematic Background with Parallax */}
-      <motion.div 
+      <m.div 
         className="absolute inset-0 z-0 scale-105"
         style={{ y: yParallax, opacity: opacityParallax }}
       >
@@ -178,7 +216,7 @@ export default function Hero() {
             }}
           />
         </div>
-      </motion.div>
+      </m.div>
  
       {/* Main Content Grid */}
       <div className="relative z-10 w-full min-h-screen flex flex-col justify-center pt-32 pb-16 section-padding">
@@ -188,9 +226,9 @@ export default function Hero() {
           <div className="lg:col-span-7">
             
             {/* 3D Location & Agency Trust Badge */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={introDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 25 }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
               className="inline-flex items-center gap-3 px-4 py-2 rounded-full mb-6 border border-amber-300/50 bg-gradient-to-r from-amber-400/25 via-sky-900/45 to-cyan-900/35 backdrop-blur-xl shadow-[0_0_30px_rgba(251,191,36,0.3)] group cursor-pointer hover:border-amber-300/80 transition-all duration-300"
             >
@@ -207,14 +245,14 @@ export default function Hero() {
                 <Star className="w-3 h-3 fill-current text-amber-400" />
                 Private VIP · 32 Languages
               </span>
-            </motion.div>
+            </m.div>
    
             {/* Main Headline with Animated Gilded Slogans */}
             <div className="relative mb-6 min-h-[95px] sm:min-h-[120px] md:min-h-[145px] lg:min-h-[160px]">
               <AnimatePresence mode="wait">
-                <motion.h1
+                <m.h1
                   key={sloganIndex}
-                  initial={{ opacity: 0, y: 35, filter: 'blur(8px)' }}
+                  initial={firstSlogan.current ? false : { opacity: 0, y: 35, filter: 'blur(8px)' }}
                   animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   exit={{ opacity: 0, y: -30, filter: 'blur(8px)' }}
                   transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -230,28 +268,28 @@ export default function Hero() {
                   >
                     {slogans[sloganIndex]}
                   </span>
-                </motion.h1>
+                </m.h1>
               </AnimatePresence>
             </div>
 
-            <motion.p
+            <m.p
               initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={introDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 25 }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
               className="text-base sm:text-lg text-slate-100 max-w-xl mb-8 leading-relaxed font-normal drop-shadow-sm"
             >
               {t('hero.subtitle')}
-            </motion.p>
+            </m.p>
 
             {/* Luxury Action CTAs */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={introDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 25 }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
               className="flex flex-wrap gap-4 mb-10"
             >
               {/* Primary Explore CTA with golden shimmer aura */}
-              <motion.button
+              <m.button
                 whileHover={{ scale: 1.04, y: -4 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={scrollToTrips}
@@ -261,10 +299,10 @@ export default function Hero() {
                 <Compass className="w-5 h-5 text-slate-950 animate-spin-slow" />
                 <span>{t('hero.cta.explore')}</span>
                 <ChevronRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform duration-300" />
-              </motion.button>
+              </m.button>
 
               {/* Secondary AI Plan CTA */}
-              <motion.button
+              <m.button
                 whileHover={{ scale: 1.04, y: -4 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={scrollToPlanner}
@@ -272,13 +310,13 @@ export default function Hero() {
               >
                 <Sparkles className="w-5 h-5 text-amber-400 animate-pulse" />
                 <span>{t('hero.cta.plan')}</span>
-              </motion.button>
-            </motion.div>
+              </m.button>
+            </m.div>
 
             {/* 3D Glass Command Hub (Weather & Currency) */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={introDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 25 }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.8 }}
               whileHover={{ y: -4, scale: 1.01 }}
               className="flex flex-wrap items-center gap-5 sm:gap-7 px-5 sm:px-7 py-4 rounded-3xl w-fit backdrop-blur-2xl bg-slate-900/40 border border-white/30 hover:border-amber-300/60 shadow-[0_20px_50px_rgba(14,41,75,0.35)] relative overflow-hidden group cursor-pointer transition-all duration-500"
@@ -338,29 +376,27 @@ export default function Hero() {
                   </div>
                 </>
               )}
-            </motion.div>
+            </m.div>
           </div>
 
           {/* Right Column: 2-by-2 Sliding Trip Showcase (All Trips) */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
+            animate={introDone ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
             onMouseEnter={() => setIsSliderPaused(true)}
             onMouseLeave={() => setIsSliderPaused(false)}
             onFocus={() => setIsSliderPaused(true)}
             onBlur={() => setIsSliderPaused(false)}
+            ref={tiltRef}
             style={{
-              transform: shouldReduceMotion
-                ? undefined
-                : `rotateY(${mousePos.normX * -5}deg) rotateX(${mousePos.normY * 5}deg)`,
               transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
             }}
             className="lg:col-span-5 flex flex-col gap-3"
           >
             <div className="relative overflow-hidden">
               <AnimatePresence mode="wait" custom={slideDirection}>
-                <motion.div
+                <m.div
                   key={slideIndex}
                   custom={slideDirection}
                   initial={
@@ -368,7 +404,7 @@ export default function Hero() {
                       ? { opacity: 0 }
                       : { opacity: 0, x: slideDirection > 0 ? 56 : -56 }
                   }
-                  animate={{ opacity: 1, x: 0 }}
+                  animate={introDone ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
                   exit={
                     shouldReduceMotion
                       ? { opacity: 0 }
@@ -397,7 +433,8 @@ export default function Hero() {
                           width={400}
                           height={500}
                           decoding="async"
-                          loading="eager"
+                          loading="lazy"
+                          fetchPriority="low"
                           className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 brightness-105"
                         />
 
@@ -459,7 +496,7 @@ export default function Hero() {
                       </Link>
                     );
                   })}
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </div>
 
@@ -487,7 +524,7 @@ export default function Hero() {
                 </button>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
 
@@ -500,7 +537,7 @@ export default function Hero() {
         >
           <span className="text-[10px] uppercase font-bold tracking-[0.25em] text-white/60 group-hover:text-gold transition-colors">{t('hero.cta.explore')}</span>
           <div className="w-5 h-8 rounded-full border-2 border-white/30 group-hover:border-gold/60 flex justify-center pt-1.5 transition-colors">
-            <motion.div 
+            <m.div 
               animate={{ y: [0, 8, 0] }}
               transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
               className="w-1 h-2 bg-gold rounded-full" 

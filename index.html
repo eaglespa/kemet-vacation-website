@@ -53,7 +53,25 @@
     <meta name="twitter:image:alt" content="KEMET VACATION Luxury Tours &amp; Private Red Sea Cruises" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
+    <style>
+      /* Instant intro shell: paints the approved cinematic intro image
+         before JS arrives (real FCP/LCP), React intro fades in over the
+         identical image, then App removes the shell. Repeat visits and
+         reduced-motion users never see it (inline script below). */
+      #kemet-intro-shell{position:fixed;inset:0;z-index:9998;background:#05070D;pointer-events:none}
+      #kemet-intro-shell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);background:#000}
+      @media (orientation:portrait){#kemet-intro-shell img{object-fit:contain}}
+      /* Static hero shell: real h1/subtitle paint with the HTML (under the
+         intro overlay on first visit), React hero replaces it seamlessly. */
+      #kemet-hero-shell{min-height:100svh;background:linear-gradient(to bottom,#12335c,#174270,#0e2a4d);display:flex;flex-direction:column;justify-content:center;padding:8rem 1rem 4rem;color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif}
+      #kemet-hero-shell h1{font-size:1.875rem;line-height:1.1;font-weight:900;letter-spacing:-.025em;max-width:42rem;margin:0 0 1.5rem;background:linear-gradient(135deg,#fff 0%,#FFFBEB 25%,#FDE68A 55%,#F59E0B 85%,#D97706 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+      #kemet-hero-shell p{font-size:1rem;line-height:1.625;color:#f1f5f9;max-width:36rem;margin:0}
+      @media (min-width:640px){#kemet-hero-shell h1{font-size:3rem}#kemet-hero-shell p{font-size:1.125rem}}
+      @media (min-width:768px){#kemet-hero-shell h1{font-size:3.75rem}}
+      @media (min-width:1024px){#kemet-hero-shell{padding-left:4rem;padding-right:4rem}}
+    </style>
     <!-- Hreflang all languages (no Hebrew) -->
     <link rel="alternate" hreflang="x-default" href="https://kemetvacation.com/" />
     <link rel="alternate" hreflang="en" href="https://kemetvacation.com/" />
@@ -96,7 +114,13 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="kemet-intro-shell"><img src="/intro.webp" srcset="/intro-640.webp 640w, /intro-960.webp 960w, /intro.webp 1600w" sizes="100vw" alt="KEMET Vacation" fetchpriority="high" width="1775" height="912" /></div>
+    <script>
+      (function(){var s=document.getElementById('kemet-intro-shell');if(!s)return;
+        try{if(sessionStorage.getItem('hasSeenIntro')||window.matchMedia('(prefers-reduced-motion: reduce)').matches){s.remove();return;}}catch(e){}
+        setTimeout(function(){s.remove();},6500);})();
+    </script>
+    <div id="root"><!--hero-shell--><section id="kemet-hero-shell"><h1>Luxury Private Tours of Egypt</h1><p>5-Star Experiences from €30 EUR</p></section><!--/hero-shell--></div>
     <noscript>
       <main>
         <h1>Egypt Tours - Luxury Cairo, Pyramids, Nile and Red Sea Trips by KEMET VACATION</h1>

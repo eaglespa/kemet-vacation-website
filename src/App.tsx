@@ -1,9 +1,20 @@
 import { lazy, Suspense, useState, useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router';
+import { Routes, Route, useLocation } from '@/lib/router';
 import { AppProvider, useApp } from '@/context/AppContext';
-import SchemaMarkup from '@/components/SchemaMarkup';
 import CinematicIntro from '@/components/CinematicIntro';
 import ErrorBoundary from '@/components/ErrorBoundary';
+import { LazyMotion, MotionConfig } from 'framer-motion';
+// Animation features are not needed until the intro finishes (hero
+// entrance/slider are gated on it) or the visitor interacts (menus):
+// loading them then keeps their parse/execute out of first paint.
+const loadMotionFeatures = () =>
+  new Promise<void>((resolve) => {
+    const done = () => resolve();
+    window.addEventListener('kemet:intro-done', done, { once: true });
+    window.addEventListener('pointerdown', done, { once: true, passive: true });
+    window.addEventListener('keydown', done, { once: true });
+    setTimeout(done, 6000);
+  }).then(() => import('./motionFeatures').then((m) => m.default));
 // Non-critical widgets are code-split so they never block first paint / LCP.
 const CookieConsent = lazy(() => import('@/components/CookieConsent'));
 const PushPermission = lazy(() => import('@/components/PushPermission'));
@@ -55,8 +66,26 @@ const FAQPage = lazy(() => import('@/pages/FAQPage'));
 const BlogPage = lazy(() => import('@/pages/BlogPage'));
 
 export default function App() {
-  const overlaysReady = useIdleMount();
-  const [phase, setPhase] = useState<'loading' | 'fading' | 'done'>(() => { try { return sessionStorage.getItem('hasSeenIntro') ? 'done' : 'loading'; } catch { return 'loading'; } });
+  const overlaysReady = useIdleMount(7000); // cookie consent, after intro
+  // Push prompt + ambient music are the least urgent overlays: much later.
+  const lateOverlaysReady = useIdleMount(9000);
+  const [phase, setPhase] = useState<'loading' | 'fading' | 'done'>(() => {
+    try {
+      if (sessionStorage.getItem('hasSeenIntro')) return 'done';
+      // Reduced-motion users skip the cinematic intro entirely (the intro
+      // component already bailed, but the overlay used to linger black).
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'done';
+    } catch { /* fall through to intro */ }
+    return 'loading';
+  });
+
+  // Intro finished/skipped: drop the static shell and tell the hero it can
+  // start its slider (it renders under the overlay from the first paint).
+  useEffect(() => {
+    if (phase !== 'done') return;
+    document.getElementById('kemet-intro-shell')?.remove();
+    window.dispatchEvent(new Event('kemet:intro-done'));
+  }, [phase]);
 
   useEffect(() => {
     if (phase === 'done') return;
@@ -91,12 +120,15 @@ export default function App() {
   }, [location.pathname, location.hash]);
 
   return (
+    <LazyMotion features={loadMotionFeatures} strict>
+    <MotionConfig reducedMotion="user">
     <ErrorBoundary>
       <AppProvider>
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-6 focus:py-3 focus:bg-gold focus:text-white focus:rounded-xl focus:font-bold focus:shadow-lg">
           Skip to main content
         </a>
-        <SchemaMarkup />
+        {/* Organization/WebSite schema is in the prerendered static HTML
+            and useSEO; no duplicate runtime injection. */}
 
         {/* === LOADING OVERLAY — sits on top of everything === */}
         {phase !== 'done' && (
@@ -128,12 +160,13 @@ export default function App() {
         </Suspense>
 
         {overlaysReady && (
-          <>
-            {/* Cookie Consent — GDPR compliant */}
-            <Suspense fallback={null}>
-              <CookieConsent />
-            </Suspense>
+          <Suspense fallback={null}>
+            <CookieConsent />
+          </Suspense>
+        )}
 
+        {lateOverlaysReady && (
+          <>
             {/* Push Notification Permission */}
             <Suspense fallback={null}>
               <PushPermission />
@@ -150,5 +183,7 @@ export default function App() {
         <GlobalAppFeatures />
       </AppProvider>
     </ErrorBoundary>
+    </MotionConfig>
+    </LazyMotion>
   );
 }

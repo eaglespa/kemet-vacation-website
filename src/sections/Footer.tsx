@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion';
-import { Link, useNavigate } from 'react-router';
+import { m } from 'framer-motion';
+import { Link, useNavigate } from '@/lib/router';
 import { useApp } from '@/context/AppContext';
 import { Phone, MapPin, Instagram, Facebook, Youtube, ChevronRight, CheckCircle2, Shield } from 'lucide-react';
 
@@ -69,13 +69,13 @@ export default function Footer() {
   return (
     <footer className="relative overflow-hidden" style={{ background: 'linear-gradient(180deg, #0b1736 0%, #0f2352 50%, #08132e 100%)' }}>
       {/* Ambient glow orbs */}
-      <motion.div
+      <m.div
         animate={{ opacity: [0.1, 0.25, 0.1] }}
         transition={{ duration: 6, repeat: Infinity }}
         className="absolute top-0 left-1/4 w-96 h-96 rounded-full pointer-events-none"
         style={{ background: 'radial-gradient(circle, rgba(245,158,11,0.35), transparent 70%)' }}
       />
-      <motion.div
+      <m.div
         animate={{ opacity: [0.08, 0.2, 0.08] }}
         transition={{ duration: 8, repeat: Infinity, delay: 3 }}
         className="absolute bottom-0 right-1/4 w-80 h-80 rounded-full pointer-events-none"
@@ -90,14 +90,14 @@ export default function Footer() {
 
           {/* Brand Column */}
           <div className="lg:col-span-1">
-            <motion.button
+            <m.button
               onClick={handleLogoClick}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.98 }}
               className="relative flex items-center gap-3.5 mb-6 group cursor-pointer"
             >
               {/* Logo glow backlight */}
-              <motion.div
+              <m.div
                 animate={{ opacity: [0, 0.5, 0] }}
                 transition={{ duration: 2.5, repeat: Infinity }}
                 className="absolute -inset-2 rounded-xl blur-lg pointer-events-none"
@@ -112,7 +112,7 @@ export default function Footer() {
                 className="h-14 w-auto relative z-10 shrink-0 object-contain"
                 style={{ filter: 'drop-shadow(0 0 12px rgba(212,175,55,0.4))' }}
               />
-            </motion.button>
+            </m.button>
 
             <p className="text-white/40 text-sm leading-relaxed mb-6">
               Luxury travel experiences across Egypt's most extraordinary destinations.
@@ -124,7 +124,7 @@ export default function Footer() {
               {socialLinks.map((social, i) => {
                 const Icon = social.icon;
                 return (
-                  <motion.a
+                  <m.a
                     key={social.name}
                     href={social.href}
                     target="_blank"
@@ -142,7 +142,7 @@ export default function Footer() {
                     }}
                   >
                     <Icon className="w-5 h-5 text-white" />
-                  </motion.a>
+                  </m.a>
                 );
               })}
             </div>
@@ -152,7 +152,7 @@ export default function Footer() {
               {trustBadges.map((badge, i) => {
                 const Icon = badge.icon;
                 return (
-                  <motion.div
+                  <m.div
                     key={badge.label}
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -161,7 +161,7 @@ export default function Footer() {
                   >
                     <Icon className="w-3.5 h-3.5" style={{ color: badge.color }} />
                     <span className="text-white/30 text-xs tracking-wide">{badge.label}</span>
-                  </motion.div>
+                  </m.div>
                 );
               })}
             </div>
@@ -188,26 +188,26 @@ export default function Footer() {
                 { label: t('nav.ai.planner'), id: 'planner' },
                 { label: t('nav.gallery'), id: 'gallery' }
               ].map((link, i) => (
-                <motion.li
+                <m.li
                   key={link.id}
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.08 }}
                 >
-                  <motion.button
+                  <m.button
                     onClick={() => scrollToSection(link.id)}
                     whileHover={{ x: 5 }}
                     className="flex items-center gap-2 text-white/40 hover:text-gold transition-colors text-sm group"
                   >
-                    <motion.div
+                    <m.div
                       whileHover={{ x: 3 }}
                       className="text-gold/50 group-hover:text-gold transition-colors"
                     >
                       <ChevronRight className="w-3 h-3" />
-                    </motion.div>
+                    </m.div>
                     {link.label}
-                  </motion.button>
-                </motion.li>
+                  </m.button>
+                </m.li>
               ))}
               {[
                 { label: 'About Us', to: '/about' },
@@ -255,21 +255,21 @@ export default function Footer() {
                   : link.label;
 
                 return (
-                  <motion.li
+                  <m.li
                     key={link.id + i}
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.08 }}
                   >
-                    <motion.button
+                    <m.button
                       onClick={() => scrollToSection(link.id)}
                       whileHover={{ x: 5 }}
                       className="flex items-center gap-2 text-white/40 hover:text-cyan-400 transition-colors text-sm group cursor-pointer"
                     >
                       <ChevronRight className="w-3 h-3 text-cyan-500/50 group-hover:text-cyan-400 transition-colors" />
                       {displayLabel}
-                    </motion.button>
-                  </motion.li>
+                    </m.button>
+                  </m.li>
                 );
               })}
             </ul>
@@ -290,23 +290,23 @@ export default function Footer() {
             </h4>
             <ul className="space-y-4 mb-8">
               <li className="flex items-start gap-3 group">
-                <motion.div
+                <m.div
                   whileHover={{ scale: 1.2 }}
                   className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
                   style={{ background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.2)' }}
                 >
                   <MapPin className="w-4 h-4 text-gold" />
-                </motion.div>
+                </m.div>
                 <span className="text-white/40 text-sm pt-1.5">Hurghada, Red Sea, Egypt</span>
               </li>
               <li className="flex items-center gap-3 group">
-                <motion.div
+                <m.div
                   whileHover={{ scale: 1.2 }}
                   className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
                   style={{ background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.2)' }}
                 >
                   <Phone className="w-4 h-4 text-gold" />
-                </motion.div>
+                </m.div>
                 <a href="tel:+201131312402" className="text-white/40 hover:text-gold text-sm transition-colors">
                   +20 113 131 2402
                 </a>
@@ -327,7 +327,7 @@ export default function Footer() {
               </p>
 
               {/* Designer credit with flip reveal */}
-              <motion.div
+              <m.div
                 whileHover={{ scale: 1.05 }}
                 className="group relative inline-flex items-center justify-center cursor-pointer px-4 py-1.5 rounded-full"
                 style={{
@@ -335,7 +335,7 @@ export default function Footer() {
                   background: 'rgba(212,175,55,0.05)',
                 }}
               >
-                <motion.span
+                <m.span
                   className="text-xs tracking-widest font-bold transition-all duration-300 group-hover:opacity-0 group-hover:scale-95 absolute text-center whitespace-nowrap"
                   style={{
                     background: 'linear-gradient(135deg, #D4AF37, #FFD700)',
@@ -346,7 +346,7 @@ export default function Footer() {
                   }}
                 >
                   DESIGNED BY ROMERO'S STUDIOS
-                </motion.span>
+                </m.span>
                 <span className="text-xs tracking-widest font-bold transition-all duration-300 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 absolute text-white/90 text-center whitespace-nowrap drop-shadow-[0_0_10px_rgba(255,255,255,0.9)]">
                   +20 113 131 2402 • +20 113 131 2402
                 </span>
@@ -354,7 +354,7 @@ export default function Footer() {
                 <span className="text-xs tracking-widest font-bold invisible pointer-events-none whitespace-nowrap">
                   +20 113 131 2402 • +20 113 131 2402
                 </span>
-              </motion.div>
+              </m.div>
             </div>
 
             <div className="flex gap-6">

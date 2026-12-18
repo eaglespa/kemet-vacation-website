@@ -1,10 +1,16 @@
 import { imageSrcSet } from '@/lib/images';
 import { useState, useEffect, useRef } from 'react';
 import { useApp } from '@/context/AppContext';
-import { hotOffers, trips } from '@/data/trips';
+import { trips as tripsCore } from '@/data/tripsCore';
+import { withCardDetail } from '@/data/tripsCardDetail';
+
+// Card fields load with this section/route, not the home hero.
+const trips = tripsCore.map(withCardDetail);
+import { hotOffers } from '@/data/tripsMeta';
 import { localizeTrip } from '@/data/localizedContent';
+import { useLocalized } from '@/hooks/useLocalized';
 import { Clock, Flame, ChevronRight, Tag, Sparkles } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 function CountdownTimer({ endDate }: { endDate: string }) {
   const { t } = useApp();
@@ -51,6 +57,7 @@ function CountdownTimer({ endDate }: { endDate: string }) {
 
 export default function HotOffers() {
   const { t, language, formatPrice, setSelectedTrip, setIsWhatsAppOpen } = useApp();
+  useLocalized(language);
   // Real-only: an offer whose end date has passed is never shown.
   const activeOffers = hotOffers.filter((offer) => new Date(offer.endDate).getTime() > Date.now());
   const [isVisible, setIsVisible] = useState(false);
@@ -100,7 +107,7 @@ export default function HotOffers() {
             if (!trip) return null;
 
             return (
-              <motion.div
+              <m.div
                 key={offer.id}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -181,7 +188,7 @@ export default function HotOffers() {
                     </button>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             );
           })}
         </div>

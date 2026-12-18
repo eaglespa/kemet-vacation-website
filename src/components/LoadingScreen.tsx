@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 
 export default function LoadingScreen() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -179,7 +179,7 @@ export default function LoadingScreen() {
       </div>
 
       {/* Top Brand Header Details */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.2 }}
@@ -191,7 +191,7 @@ export default function LoadingScreen() {
             ROYAL TRAVEL ATELIER · EST. 2026
           </span>
         </div>
-      </motion.div>
+      </m.div>
 
       {/* CENTER: 3D Astrolabe, Royal Monogram & Hollywood Gilded Typography */}
       <div className="relative z-20 flex flex-col items-center justify-center max-w-2xl mx-auto my-auto text-center">
@@ -200,7 +200,7 @@ export default function LoadingScreen() {
         <div className="relative w-44 h-44 sm:w-56 sm:h-56 flex items-center justify-center mb-6 sm:mb-8">
           
           {/* Pulsating Shockwave Ring */}
-          <motion.div
+          <m.div
             animate={{
               scale: [1, 1.8, 2.4],
               opacity: [0.6, 0.2, 0],
@@ -210,7 +210,7 @@ export default function LoadingScreen() {
           />
 
           {/* Compass Outer Ring with Degree Ticks */}
-          <motion.div
+          <m.div
             animate={{ rotate: 360 }}
             transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
             className="absolute inset-0 rounded-full border border-gold/30 border-dashed shadow-[0_0_35px_rgba(212,175,55,0.25)]"
@@ -218,7 +218,7 @@ export default function LoadingScreen() {
           />
 
           {/* 3D Tilted Astrolabe Ring 1 */}
-          <motion.div
+          <m.div
             animate={{ rotateZ: -360, rotateX: 65 }}
             transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
             className="absolute inset-2 rounded-full border-2 border-cyan-400/40 shadow-[0_0_30px_rgba(96,165,250,0.3)]"
@@ -226,7 +226,7 @@ export default function LoadingScreen() {
           />
 
           {/* 3D Tilted Astrolabe Ring 2 */}
-          <motion.div
+          <m.div
             animate={{ rotateZ: 360, rotateY: 60 }}
             transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}
             className="absolute inset-4 rounded-full border-2 border-amber-400/50 shadow-[0_0_35px_rgba(251,191,36,0.35)]"
@@ -234,14 +234,14 @@ export default function LoadingScreen() {
           />
 
           {/* Sacred Golden Pyramid Wireframe Glow */}
-          <motion.div
+          <m.div
             animate={{ rotateZ: [0, 360] }}
             transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
             className="absolute inset-7 rounded-2xl border border-gold/40 rotate-45 pointer-events-none shadow-[0_0_20px_rgba(212,175,55,0.3)]"
           />
 
           {/* Center Royal Gilded Shield Logo */}
-          <motion.div
+          <m.div
             initial={{ scale: 0.5, opacity: 0, rotateY: 90 }}
             animate={{ scale: 1, opacity: 1, rotateY: 0 }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
@@ -253,12 +253,12 @@ export default function LoadingScreen() {
               className="w-full h-full object-contain rounded-2xl drop-shadow-[0_0_20px_rgba(212,175,55,0.8)]"
             />
             {/* Specular Glint Shimmer Sweep */}
-            <motion.div
+            <m.div
               animate={{ x: ['-150%', '220%'] }}
               transition={{ duration: 2.2, repeat: Infinity, repeatDelay: 0.8 }}
               className="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent skew-x-[-25deg] rounded-2xl pointer-events-none"
             />
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Hollywood 3D Title Letter Animation */}
@@ -266,7 +266,7 @@ export default function LoadingScreen() {
           {/* Word 1: VACATION */}
           <div className="flex items-center justify-center gap-1.5 sm:gap-3">
             {line1.map((char, i) => (
-              <motion.span
+              <m.span
                 key={i}
                 initial={{ opacity: 0, y: 40, scale: 0.7, rotateX: 90 }}
                 animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
@@ -284,14 +284,14 @@ export default function LoadingScreen() {
                 }}
               >
                 {char}
-              </motion.span>
+              </m.span>
             ))}
           </div>
 
           {/* Word 2: VACATION */}
           <div className="flex items-center justify-center gap-1.5 sm:gap-3">
             {line2.map((char, i) => (
-              <motion.span
+              <m.span
                 key={i}
                 initial={{ opacity: 0, y: 40, scale: 0.7, rotateX: 90 }}
                 animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
@@ -314,13 +314,13 @@ export default function LoadingScreen() {
                 }}
               >
                 {char}
-              </motion.span>
+              </m.span>
             ))}
           </div>
         </div>
 
         {/* Hollywood Expanding Subtitle with Gold Hairlines */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.95, duration: 0.8 }}
@@ -331,13 +331,13 @@ export default function LoadingScreen() {
             TIMELESS MAJESTY · CURATED RED SEA &amp; NILE EXPEDITIONS
           </p>
           <div className="h-px flex-1 max-w-[100px] sm:max-w-[160px] bg-gradient-to-l from-transparent via-gold/60 to-gold" />
-        </motion.div>
+        </m.div>
 
         {/* Precision Progress Bar & Telemetry HUD */}
         <div className="w-full max-w-md space-y-3 px-4">
           {/* Outer glow track */}
           <div className="relative w-full h-2 rounded-full bg-white/[0.07] border border-white/10 p-[1.5px] overflow-hidden backdrop-blur-xl shadow-[0_0_20px_rgba(0,0,0,0.8)]">
-            <motion.div
+            <m.div
               className="h-full rounded-full bg-gradient-to-r from-[#D4AF37] via-[#FDE047] to-[#38BDF8] shadow-[0_0_20px_rgba(212,175,55,0.9)]"
               style={{ width: `${progress}%` }}
               transition={{ ease: 'linear' }}
@@ -347,7 +347,7 @@ export default function LoadingScreen() {
           {/* Dynamic Hollywood Telemetry Readout */}
           <div className="flex items-center justify-between text-[11px] font-mono tracking-widest text-white/60">
             <AnimatePresence mode="wait">
-              <motion.div
+              <m.div
                 key={phaseIndex}
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -359,7 +359,7 @@ export default function LoadingScreen() {
                 <span className="hidden sm:block text-[9px] text-white/40 tracking-[0.2em] mt-0.5">
                   {phases[phaseIndex].sub}
                 </span>
-              </motion.div>
+              </m.div>
             </AnimatePresence>
 
             <div className="text-right pl-4">
@@ -374,7 +374,7 @@ export default function LoadingScreen() {
       </div>
 
       {/* Bottom Subtle Copyright / Audio Cue */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2 }}
@@ -383,7 +383,7 @@ export default function LoadingScreen() {
         <span className="text-[10px] font-mono tracking-[0.35em] text-white/30 uppercase">
           KEMET VACATION · PRIVATE LUXURY FLEET
         </span>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

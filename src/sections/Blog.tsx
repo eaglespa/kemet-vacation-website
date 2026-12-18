@@ -1,7 +1,7 @@
 import { imageSrcSet } from '@/lib/images';
 import { useState, useEffect, useRef } from 'react';
 import { useApp } from '@/context/AppContext';
-import { blogPosts } from '@/data/trips';
+import { blogPosts } from '@/data/tripsMeta';
 import { Calendar, ArrowRight, BookOpen, Sparkles } from 'lucide-react';
 
 export default function Blog() {

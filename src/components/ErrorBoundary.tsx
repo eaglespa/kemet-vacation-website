@@ -1,5 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { AlertCircle, RefreshCw } from 'lucide-react';
 
 interface Props {
@@ -29,13 +29,13 @@ export default class ErrorBoundary extends Component<Props, State> {
       return (
         <div className="min-h-screen bg-navy flex items-center justify-center section-padding">
           <div className="max-w-xl w-full text-center">
-            <motion.div
+            <m.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               className="w-20 h-20 bg-red-500/10 rounded-2xl flex items-center justify-center mx-auto mb-6 border border-red-500/20"
             >
               <AlertCircle className="w-10 h-10 text-red-500" />
-            </motion.div>
+            </m.div>
             
             <h1 className="text-2xl font-bold text-ink mb-4">Something went wrong</h1>
             <p className="text-ink/60 mb-4">

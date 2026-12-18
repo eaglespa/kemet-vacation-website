@@ -1,7 +1,7 @@
-import { Link } from 'react-router';
-import { Helmet } from 'react-helmet-async';
+import { Link } from '@/lib/router';
+import { Helmet } from '@/lib/head';
 import { Compass, ArrowLeft } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import Navigation from '@/components/Navigation';
 import Footer from '@/sections/Footer';
 
@@ -29,34 +29,34 @@ export default function NotFound() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gold/5 rounded-full blur-3xl" />
         
         <div className="relative text-center max-w-2xl mx-auto">
-          <motion.div
+          <m.div
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="w-24 h-24 bg-gold/10 rounded-3xl flex items-center justify-center mx-auto mb-8 border border-gold/20"
           >
             <Compass className="w-12 h-12 text-gold animate-spin-slow" />
-          </motion.div>
+          </m.div>
           
-          <motion.h1 
+          <m.h1 
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.2 }}
             className="text-7xl md:text-9xl font-black text-gold/20 mb-4"
           >
             404
-          </motion.h1>
+          </m.h1>
           
-          <motion.h2 
+          <m.h2 
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.3 }}
             className="text-3xl md:text-5xl font-bold mb-6"
           >
             Lost in the Sands?
-          </motion.h2>
+          </m.h2>
           
-          <motion.p 
+          <m.p 
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.4 }}
@@ -64,9 +64,9 @@ export default function NotFound() {
           >
             The path you are looking for has been reclaimed by the desert. 
             Allow us to guide you back to civilization.
-          </motion.p>
+          </m.p>
           
-          <motion.div
+          <m.div
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.5 }}
@@ -86,7 +86,7 @@ export default function NotFound() {
               <Link to="/transportation" className="hover:text-gold transition-colors">Private Transfers</Link>
               <Link to="/faq" className="hover:text-gold transition-colors">FAQ</Link>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </main>
       

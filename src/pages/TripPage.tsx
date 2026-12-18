@@ -1,13 +1,20 @@
-import { useParams, Link, useNavigate } from 'react-router';
+import { useParams, Link, useNavigate } from '@/lib/router';
 import { useApp } from '@/context/AppContext';
-import { trips } from '@/data/trips';
+import { trips as tripsCore } from '@/data/tripsCore';
+import { withTripDetail } from '@/data/tripsDetail';
+import { withCardDetail } from '@/data/tripsCardDetail';
+
+// Trip page needs long descriptions/galleries: detail chunk loads with
+// this route only, never with the home page.
+const trips = tripsCore.map((t) => withTripDetail(withCardDetail(t)));
 import { localizeTrip, tripUiText } from '@/data/localizedContent';
+import { useLocalized } from '@/hooks/useLocalized';
 import { 
   Clock, MapPin, ArrowLeft, Heart, CheckCircle2, Users, Calendar, 
   ShieldCheck, Zap, Info, ChevronLeft, ChevronRight, Maximize2, X, 
   Sparkles, Camera, Phone, Award, Compass
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import Navigation from '@/components/Navigation';
 import Footer from '@/sections/Footer';
 import BookingEngine from '@/components/BookingEngine';
@@ -20,6 +27,7 @@ export default function TripPage() {
   const { tripId } = useParams();
   const navigate = useNavigate();
   const { t, language, formatPrice, wishlist, toggleWishlist, setIsWhatsAppOpen, setSelectedTrip } = useApp();
+  useLocalized(language);
   const [activeImg, setActiveImg] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
@@ -156,7 +164,7 @@ export default function TripPage() {
                 {/* Main Hero Viewer */}
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] rounded-3xl overflow-hidden border border-white/15 bg-black/60 shadow-2xl group">
                   <AnimatePresence mode="wait">
-                    <motion.img
+                    <m.img
                       key={activeImg}
                       initial={{ opacity: 0, scale: 1.05 }}
                       animate={{ opacity: 1, scale: 1 }}
@@ -291,7 +299,7 @@ export default function TripPage() {
 
                 <div className="grid sm:grid-cols-2 gap-3.5">
                   {trip.highlights.map((item, i) => (
-                    <motion.div
+                    <m.div
                       key={i}
                       initial={{ opacity: 0, y: 8 }}
                       whileInView={{ opacity: 1, y: 0 }}
@@ -305,7 +313,7 @@ export default function TripPage() {
                       <span className="text-sm font-medium text-white/90 leading-snug">
                         {item}
                       </span>
-                    </motion.div>
+                    </m.div>
                   ))}
                 </div>
               </div>
@@ -510,7 +518,7 @@ export default function TripPage() {
         {/* FULLSCREEN LIGHTBOX MODAL */}
         <AnimatePresence>
           {isLightboxOpen && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -545,7 +553,7 @@ export default function TripPage() {
                   <ChevronLeft className="w-7 h-7" />
                 </button>
 
-                <motion.img
+                <m.img
                   key={activeImg}
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -581,7 +589,7 @@ export default function TripPage() {
                   </button>
                 ))}
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 

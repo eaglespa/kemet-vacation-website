@@ -1,6 +1,6 @@
 import { ShieldCheck, Clock, Award, CreditCard, Sparkles } from 'lucide-react';
 import { memo } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 const badges = [
   {
@@ -55,7 +55,7 @@ const TrustBadges = memo(function TrustBadges() {
           {badges.map((badge, idx) => {
             const Icon = badge.icon;
             return (
-              <motion.div
+              <m.div
                 key={idx}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -75,7 +75,7 @@ const TrustBadges = memo(function TrustBadges() {
                     {badge.desc}
                   </p>
                 </div>
-              </motion.div>
+              </m.div>
             );
           })}
         </div>

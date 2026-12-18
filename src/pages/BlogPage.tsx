@@ -1,10 +1,10 @@
 import { imageSrcSet } from '@/lib/images';
 import Navigation from '@/components/Navigation';
 import Footer from '@/sections/Footer';
-import { blogPosts } from '@/data/trips';
+import { blogPosts } from '@/data/tripsMeta';
 import { Calendar, ArrowLeft, BookOpen } from 'lucide-react';
-import { Helmet } from 'react-helmet-async';
-import { Link, useParams } from 'react-router';
+import { Helmet } from '@/lib/head';
+import { Link, useParams } from '@/lib/router';
 
 export function slugifyBlogTitle(title: string) {
   return title

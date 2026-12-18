@@ -1,5 +1,5 @@
 import { MessageCircle, Sparkles, CheckCircle2 } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 const reviews = [
   {
@@ -81,7 +81,7 @@ export default function GoogleReviews() {
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}
         <div className="text-center mb-16">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -89,9 +89,9 @@ export default function GoogleReviews() {
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Clear Steps, No Surprises</span>
-          </motion.div>
+          </m.div>
 
-          <motion.h2
+          <m.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -99,10 +99,10 @@ export default function GoogleReviews() {
             className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-5 tracking-tight drop-shadow-lg"
           >
             How Booking <span className="bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 bg-clip-text text-transparent">Works</span>
-          </motion.h2>
+          </m.h2>
 
           {/* Aggregate rating row */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -130,13 +130,13 @@ export default function GoogleReviews() {
                 </span>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Review Cards */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
           {reviews.map((review, i) => (
-            <motion.div
+            <m.div
               key={review.id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -184,12 +184,12 @@ export default function GoogleReviews() {
                   {review.platform}
                 </span>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
         {/* CTA to ask on WhatsApp */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -204,7 +204,7 @@ export default function GoogleReviews() {
             <MessageCircle className="w-4 h-4" />
             <span>Ask a Question on WhatsApp</span>
           </a>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );
