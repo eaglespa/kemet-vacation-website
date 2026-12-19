@@ -39,8 +39,10 @@ try {
 
   let imageCount = 0;
   const entries = bases.map((base) => {
+    const folderLangs = ['ar','de','fr','es','ru'];
+    const folderRoute = ['/','/transportation','/about','/contact','/faq','/blog','/privacy','/terms'].includes(base.replace(SITE,'') || '/') || (base.replace(SITE,'')).startsWith('/city/');
     const alts = LANGS.map((l) => {
-      const href = l === 'en' ? base : base + '?lang=' + l;
+      const href = l === 'en' ? base : (folderRoute && folderLangs.includes(l) ? SITE + '/' + l + (base === SITE ? '/' : base.replace(SITE,'')) : base + '?lang=' + l);
       return '    <xhtml:link rel="alternate" hreflang="' + l + '" href="' + esc(href) + '"/>';
     }).join(NL);
     const path = base.replace(SITE, '') || '/';

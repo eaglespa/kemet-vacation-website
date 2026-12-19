@@ -21,6 +21,25 @@ const DIST = 'dist';
 // Same 31 languages as scripts/generate-seo.mjs (no Hebrew additions).
 const LANGS = ['en', 'ar', 'de', 'fr', 'es', 'it', 'pt', 'ru', 'zh', 'ja', 'ko', 'tr', 'nl', 'pl', 'sv', 'cs', 'uk', 'hu', 'ro', 'sk', 'da', 'no', 'fi', 'sr', 'bg', 'hi', 'id', 'el', 'vi', 'kk', 'lt'];
 const PHONE = '+20 113 131 2402';
+// Clean language folders for top locales on home/city/static routes
+// (real localized meta exists there); trips/blog posts keep ?lang=
+// until localized trip titles exist. No Hebrew.
+const FOLDER_LANGS = ['ar', 'de', 'fr', 'es', 'ru'];
+const FOLDER_ROUTES = ['/', '/transportation', '/about', '/contact', '/faq', '/blog', '/privacy', '/terms'];
+const isFolderRoute = (path) => FOLDER_ROUTES.includes(path) || path.startsWith('/city/');
+const localizedLocales = {};
+for (const l of FOLDER_LANGS) {
+  try { localizedLocales[l] = JSON.parse(readFileSync(`public/locales/${l}/translation.json`, 'utf8')); } catch { localizedLocales[l] = {}; }
+}
+// Privacy/Terms labels live in the lazy lang bundles (str[0], str[1]).
+const legalLabels = {};
+for (const l of FOLDER_LANGS) {
+  try {
+    const src = readFileSync(`src/data/lang/${l}.ts`, 'utf8');
+    const arr = JSON.parse(src.slice(src.indexOf('['), src.indexOf('], "long"') + 1));
+    legalLabels[l] = { privacy: arr[0], terms: arr[1] };
+  } catch { legalLabels[l] = {}; }
+}
 
 const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const escText = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -98,6 +117,9 @@ for (const m of tripsSection.matchAll(/\n  \{\n    id: "([^"]+)",([\s\S]*?)\n  \
     reviews: numField(block, 'reviews'),
     location: strField(block, 'location'),
     highlights: [...highlightsBlock.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((h) => unescapeJs(h[1])),
+    included: [...(block.match(/included: \[([\s\S]*?)\]/)?.[1] || '').matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((h) => unescapeJs(h[1])),
+    groupSize: strField(block, 'groupSize'),
+    availability: strField(block, 'availability'),
   });
 }
 
@@ -170,7 +192,25 @@ const ogPath = (img) =>
     ? img.replace(/\.webp$/i, '.jpg')
     : img;
 
-function routeMeta(path) {
+function routeMeta(path, lang = 'en') {
+  if (lang !== 'en' && isFolderRoute(path)) {
+    const loc = localizedLocales[lang] || {};
+    const base = routeMeta(path, 'en');
+    if (path === '/') return { ...base, title: loc['seo.title'] || base.title, description: loc['seo.description'] || base.description, h1: loc['hero.title'] || base.h1 };
+    const cityMatch = path.match(/^\/city\/(.+)$/);
+    if (cityMatch) {
+      const key = CITY_KEYS[cityMatch[1]];
+      return { ...base, title: loc[`seo.city.${key}.title`] || base.title, description: loc[`seo.city.${key}.description`] || base.description };
+    }
+    const labels = {
+      '/transportation': loc['nav.transport'], '/about': 'KEMET VACATION',
+      '/contact': loc['footer.contact'], '/faq': loc['faq.title'],
+      '/blog': loc['blog.title'], '/privacy': legalLabels[lang]?.privacy,
+      '/terms': legalLabels[lang]?.terms,
+    };
+    const label = labels[path] || base.h1;
+    return { ...base, title: `${label} | KEMET VACATION`, description: truncate(`${label}. ${loc['seo.description'] || base.description}`), h1: label };
+  }
   if (STATIC_PAGES[path]) return { ...STATIC_PAGES[path], type: 'website', image: '/logo.jpg', crumbs: path === '/' ? [['Home', '/']] : [['Home', '/'], [STATIC_PAGES[path].h1, path]] };
 
   const tripMatch = path.match(/^\/trip\/(.+)$/);
@@ -220,7 +260,7 @@ function routeMeta(path) {
   };
 }
 
-function schemaGraph(path, meta, canonical) {
+function schemaGraph(path, meta, canonical, lang = 'en') {
   const graph = [
     {
       '@type': ['Organization', 'TravelAgency'],
@@ -254,7 +294,7 @@ function schemaGraph(path, meta, canonical) {
     {
       '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: meta.title,
       description: meta.description, isPartOf: { '@id': `${SITE}/#website` },
-      about: { '@id': `${SITE}/#organization` }, inLanguage: 'en',
+      about: { '@id': `${SITE}/#organization` }, inLanguage: lang,
       primaryImageOfPage: { '@type': 'ImageObject', url: meta.image.startsWith('http') ? meta.image : SITE + meta.image },
       breadcrumb: { '@id': `${canonical}#breadcrumb` },
     },
@@ -273,6 +313,13 @@ function schemaGraph(path, meta, canonical) {
       image: SITE + ogPath(t.image), url: canonical,
       provider: { '@id': `${SITE}/#organization` },
       touristType: ['Luxury Travelers', 'Couples', 'Families', 'Adventure Seekers'],
+      ...(t.included?.length ? { additionalProperty: [
+        { '@type': 'PropertyValue', name: 'Included', value: t.included.join('; ') },
+        { '@type': 'PropertyValue', name: 'Not included', value: 'Anything not listed under Included (personal expenses, photos, tips) unless confirmed in writing before booking. Pickup area and any park/island fees not listed under Included are confirmed in writing on WhatsApp before booking.' },
+        { '@type': 'PropertyValue', name: 'Cancellation', value: 'Standard day-trip cancellations at least 24 hours before pickup are eligible for rescheduling or refund unless otherwise stated for domestic flights, Nile cruises, or bespoke charters. Specific windows confirmed in writing at booking.' },
+        ...(t.groupSize ? [{ '@type': 'PropertyValue', name: 'Group size', value: t.groupSize }] : []),
+        ...(t.availability ? [{ '@type': 'PropertyValue', name: 'Availability', value: t.availability }] : []),
+      ] } : {}),
       ...(t.highlights.length ? {
         itinerary: { '@type': 'ItemList', itemListElement: t.highlights.map((h, i) => ({ '@type': 'ListItem', position: i + 1, name: h })) },
       } : {}),
@@ -315,7 +362,8 @@ function schemaGraph(path, meta, canonical) {
   if (path === '/faq' || path === '/') {
     const faqs = [];
     for (let i = 1; i <= 6; i += 1) {
-      const q = locale[`faq.q${i}`]; const a = locale[`faq.a${i}`];
+      const src = lang !== 'en' ? (localizedLocales[lang] || locale) : locale;
+      const q = src[`faq.q${i}`]; const a = src[`faq.a${i}`];
       if (q && a) faqs.push({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } });
     }
     if (faqs.length) graph.push({ '@type': 'FAQPage', mainEntity: faqs });
@@ -332,12 +380,14 @@ const KEY_LINKS = [
   ['/sitemap.xml', 'Sitemap'], ['/llms.txt', 'LLM summary'],
 ];
 
-function renderRoute(template, path) {
-  const meta = routeMeta(path);
-  const canonical = path === '/' ? `${SITE}/` : SITE + path;
+function renderRoute(template, path, lang = 'en') {
+  const meta = routeMeta(path, lang);
+  const bareCanonical = path === '/' ? `${SITE}/` : SITE + path;
+  const canonical = lang === 'en' ? bareCanonical : `${SITE}/${lang}${path === '/' ? '/' : path}`;
   const imageUrl = meta.image.startsWith('http') ? meta.image : SITE + meta.image;
   const size = meta.image.startsWith('/') ? imageSize(meta.image) : null;
   let html = template;
+  html = html.replace(/<html lang="[^"]*"( dir="[^"]*")?/, `<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"`);
   // The static hero shell is home-only; other routes keep the intro shell.
   if (path !== '/') {
     html = html.replace(/<!--hero-shell-->[\s\S]*?<!--\/hero-shell-->/, '');
@@ -354,6 +404,7 @@ function renderRoute(template, path) {
   setMeta('name', 'description', meta.description);
   html = html.replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${canonical}" />`);
   setMeta('property', 'og:type', meta.type);
+  setMeta('property', 'og:locale', { en: 'en_US', ar: 'ar_EG', de: 'de_DE', fr: 'fr_FR', es: 'es_ES', ru: 'ru_RU' }[lang] || 'en_US');
   setMeta('property', 'og:title', meta.title);
   setMeta('property', 'og:description', meta.description);
   setMeta('property', 'og:url', canonical);
@@ -378,11 +429,12 @@ function renderRoute(template, path) {
   // Reciprocal hreflang for this route: 31 languages + x-default, no Hebrew.
   html = html.replace(/\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>/g, '');
   const hreflang = LANGS.map((l) => {
-    const href = l === 'en' ? canonical : `${canonical}?lang=${l}`;
+    const href = l === 'en' ? bareCanonical
+      : (isFolderRoute(path) && FOLDER_LANGS.includes(l) ? `${SITE}/${l}${path === '/' ? '/' : path}` : `${bareCanonical}?lang=${l}`);
     return `    <link rel="alternate" hreflang="${l}" href="${escAttr(href)}" />`;
   }).concat(`    <link rel="alternate" hreflang="x-default" href="${canonical}" />`).join('\n');
 
-  const jsonLd = JSON.stringify(schemaGraph(path, meta, canonical)).replace(/</g, '\\u003c');
+  const jsonLd = JSON.stringify(schemaGraph(path, meta, canonical, lang)).replace(/</g, '\\u003c');
   html = html.replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
   html = html.replace('</head>', `${hreflang}\n    <script type="application/ld+json">${jsonLd}</script>\n  </head>`);
 
@@ -401,6 +453,12 @@ function renderRoute(template, path) {
     ? `<p>${escText(meta.trip.title)}${meta.trip.location ? ` in ${escText(meta.trip.location)}, Egypt` : ''}${meta.trip.duration ? ` · Duration: ${escText(meta.trip.duration)}` : ''}${meta.trip.price !== null ? ` · Price: ${meta.trip.price} ${escText(meta.trip.currency)} per person` : ''}.</p>` +
       (meta.trip.highlights.length
         ? `<h2>Highlights</h2><ul>${meta.trip.highlights.map((h) => `<li>${escText(h)}</li>`).join('')}</ul>`
+        : '') +
+      (meta.trip.included?.length
+        ? `<h2>What's included</h2><ul>${meta.trip.included.map((h) => `<li>${escText(h)}</li>`).join('')}</ul>` +
+          `<h2>Not included / confirm before booking</h2><p>Anything not listed under What's included (personal expenses, photos, tips) is not included unless confirmed in writing before booking. Pickup area (including El Gouna, Makadi Bay and Sahl Hasheesh for Hurghada trips) and any park or island fees not listed above are confirmed in writing on WhatsApp ${PHONE} before booking — no hidden fees.</p>` +
+          `<h2>Cancellation</h2><p>Standard day-trip cancellations made at least 24 hours before pickup are eligible for rescheduling or refund unless otherwise stated for domestic flights, Nile cruises, or bespoke charters. Specific deposit and cancellation windows are confirmed in writing at booking.</p>` +
+          (meta.trip.groupSize ? `<p>Group size: ${escText(meta.trip.groupSize)}${meta.trip.availability ? ` · Availability: ${escText(meta.trip.availability)}` : ''}.</p>` : '')
         : '')
     : '';
   const noscript = `<noscript>\n      <main>\n        <h1>${escText(meta.h1)}</h1>\n        <p>${escText(meta.description)} Contact: ${PHONE}.</p>${tripFacts}\n        <nav aria-label="Key pages">\n${links}\n        </nav>\n      </main>\n    </noscript>`;
@@ -434,11 +492,17 @@ if (missingFromSitemap.length) {
 const errors = [];
 const titles = new Map();
 let filesWritten = 0;
+const renderJobs = [];
 for (const path of routes) {
-  const { html, meta, canonical } = renderRoute(template, path);
+  renderJobs.push([path, 'en']);
+  if (isFolderRoute(path)) for (const l of FOLDER_LANGS) renderJobs.push([path, l]);
+}
+for (const [path, lang] of renderJobs) {
+  const { html, meta, canonical } = renderRoute(template, path, lang);
+  const prefix = lang === 'en' ? '' : `${lang}/`;
   const targets = path === '/'
-    ? [join(DIST, 'index.html')]
-    : [join(DIST, `${path.slice(1)}.html`), join(DIST, path.slice(1), 'index.html')];
+    ? [join(DIST, prefix, 'index.html')]
+    : [join(DIST, `${prefix}${path.slice(1)}.html`), join(DIST, prefix + path.slice(1), 'index.html')];
   for (const target of targets) {
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, html);
@@ -449,8 +513,9 @@ for (const path of routes) {
   if (canonicals.length !== 1 || canonicals[0] !== canonical) errors.push(`${path}: canonical ${JSON.stringify(canonicals)} != ${canonical}`);
   const titleTags = [...html.matchAll(/<title>([\s\S]*?)<\/title>/g)];
   if (titleTags.length !== 1) errors.push(`${path}: ${titleTags.length} title tags`);
-  if (titles.has(meta.title)) errors.push(`${path}: duplicate title also used by ${titles.get(meta.title)}`);
-  titles.set(meta.title, path);
+  const titleKey = lang + '|' + meta.title;
+  if (titles.has(titleKey)) errors.push(`${path} (${lang}): duplicate title also used by ${titles.get(titleKey)}`);
+  titles.set(titleKey, path);
   if (!html.includes(`<meta name="description" content="${escAttr(meta.description)}"`)) errors.push(`${path}: description meta missing`);
   const hreflangs = [...html.matchAll(/hreflang="([^"]*)"/g)].map((m) => m[1]);
   if (hreflangs.length !== LANGS.length + 1) errors.push(`${path}: ${hreflangs.length} hreflang links, expected ${LANGS.length + 1}`);
@@ -465,4 +530,4 @@ if (errors.length) {
   console.error(`prerender: FAILED verification (${errors.length} error(s)):\n  ${errors.slice(0, 20).join('\n  ')}`);
   process.exit(1);
 }
-console.log(`prerender: ${routes.length} routes (${sitemapPaths.length} in sitemap, ${trips.size} trips, ${blogPosts.size} blog posts, ${Object.keys(CITY_NAMES).length} cities) -> ${filesWritten} HTML files, unique titles, canonical + ${LANGS.length} hreflang + x-default (no Hebrew), JSON-LD valid`);
+console.log(`prerender: ${routes.length} routes + ${renderJobs.length - routes.length} localized folder variants (${sitemapPaths.length} in sitemap, ${trips.size} trips, ${blogPosts.size} blog posts, ${Object.keys(CITY_NAMES).length} cities) -> ${filesWritten} HTML files, unique titles, canonical + ${LANGS.length} hreflang + x-default (no Hebrew), JSON-LD valid`);

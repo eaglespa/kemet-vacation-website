@@ -24,10 +24,21 @@ const listeners = new Set<(lng: string) => void>();
 const subscribers = new Set<() => void>();
 let version = 0;
 
+export const folderLangs = ['ar', 'de', 'fr', 'es', 'ru'];
+const folderRoutes = ['/', '/transportation', '/about', '/contact', '/faq', '/blog', '/privacy', '/terms'];
+export const isFolderRoute = (path: string) => folderRoutes.includes(path) || path.startsWith('/city/');
+
 function detectLanguage(): string {
   try {
+    const fromPath = window.location.pathname.split('/')[1]?.toLowerCase();
     const fromQuery = new URLSearchParams(window.location.search).get('lang');
+    // Upgrade legacy ?lang=xx on folder routes to the clean /xx/ URL.
+    if (fromQuery && folderLangs.includes(fromQuery) && isFolderRoute(window.location.pathname)) {
+      const target = '/' + fromQuery + (window.location.pathname === '/' ? '/' : window.location.pathname) + window.location.hash;
+      window.history.replaceState(null, '', target);
+    }
     const candidates = [
+      folderLangs.includes(fromPath) ? fromPath : null,
       fromQuery,
       localStorage.getItem('kemetvacation-language'),
       ...(navigator.languages || [navigator.language]),

@@ -116,7 +116,8 @@ export function Routes({ children }: { children: ReactNode }) {
   }>[];
   for (const route of routes) {
     if (!route || typeof route !== 'object' || !('props' in route)) continue;
-    const params = matchPath(route.props.path, router.location.pathname);
+    const stripped = router.location.pathname.replace(/^\/(ar|de|fr|es|ru)(?=\/|$)/, '') || '/';
+    const params = matchPath(route.props.path, stripped);
     if (params) {
       return (
         <RouterContext.Provider value={{ ...router, params }}>
