@@ -1,6 +1,6 @@
 {
   "name": "RAM",
-  "generatedAt": "2026-12-19T06:10:10.230Z",
+  "generatedAt": "2026-12-19T07:09:18.689Z",
   "refresh": "twice daily (GitHub Action cron + build-time regeneration + 12h runtime cache)",
   "whatsapp": "+201131312402",
   "address": "El Kawthar, Front of Sindbad Hotel, 1st Floor, Hurghada, Red Sea Governorate, Egypt",
@@ -114,7 +114,10 @@
     "https://kemetvacation.com/trip/alexandria-citadel-catacombs-library-tour",
     "https://kemetvacation.com/trip/alexandria-mediterranean-coastal-heritage-escape",
     "https://kemetvacation.com/privacy",
-    "https://kemetvacation.com/terms"
+    "https://kemetvacation.com/terms",
+    "https://kemetvacation.com/blog/hurghada-excursion-prices-2026",
+    "https://kemetvacation.com/blog/orange-bay-vs-paradise-island-vs-mahmya",
+    "https://kemetvacation.com/blog/cairo-day-trip-from-hurghada-timeline-cost"
   ],
   "trips": [
     {
@@ -2404,11 +2407,32 @@
       "coasterPrice": "€683"
     }
   ],
+  "guides": [
+    {
+      "slug": "hurghada-excursion-prices-2026",
+      "title": "Hurghada Excursion Prices 2026: What Boat Trips, Islands and Safaris Cost",
+      "excerpt": "Real KEMET VACATION prices for Hurghada excursions in 2026: Orange Bay 35 EUR, Paradise Island 39 EUR and Cairo by bus 95 EUR per person, with what is included and what to confirm before booking.",
+      "url": "https://kemetvacation.com/blog/hurghada-excursion-prices-2026"
+    },
+    {
+      "slug": "orange-bay-vs-paradise-island-vs-mahmya",
+      "title": "Orange Bay vs Paradise Island vs Mahmya: Which Giftun Island Trip?",
+      "excerpt": "Compare Orange Bay (35 EUR) and Paradise Island (39 EUR) from Hurghada: beach style, snorkeling, family fit and what is included. Mahmya has no listed KEMET price, ask on WhatsApp.",
+      "url": "https://kemetvacation.com/blog/orange-bay-vs-paradise-island-vs-mahmya"
+    },
+    {
+      "slug": "cairo-day-trip-from-hurghada-timeline-cost",
+      "title": "Cairo Day Trip from Hurghada: Timeline, Cost and What Is Included",
+      "excerpt": "Cairo day trip from Hurghada by bus costs 95 EUR per person in a small group of up to 7: Pyramids, Sphinx, Grand Egyptian Museum, Citadel and Khan el-Khalili, with timeline and inclusions.",
+      "url": "https://kemetvacation.com/blog/cairo-day-trip-from-hurghada-timeline-cost"
+    }
+  ],
   "counts": {
     "trips": 59,
     "packages": 4,
     "transportation": 183,
-    "pages": 76,
+    "pages": 79,
+    "guides": 3,
     "languages": 32
   }
 }

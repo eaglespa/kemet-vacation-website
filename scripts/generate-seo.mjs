@@ -20,7 +20,7 @@ try {
   // stamping every URL with the build date on every deploy.
   const prevLastmod = new Map([...xml.matchAll(/<loc>([^<]+)<\/loc>[\s\S]*?<lastmod>([^<]+)<\/lastmod>/g)]
     .map((m) => [m[1].trim().split('?')[0].replace(/\/$/, '') || SITE, m[2].trim()]));
-  const CHANGED = new Set(['', '/', '/about', '/contact']);
+  const CHANGED = new Set(['', '/', '/about', '/contact', '/blog', '/blog/hurghada-excursion-prices-2026', '/blog/orange-bay-vs-paradise-island-vs-mahmya', '/blog/cairo-day-trip-from-hurghada-timeline-cost']);
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
   // Trip/blog images + titles from the same data file the app renders.
@@ -40,6 +40,9 @@ try {
     const blogSection = tripsSrc.split('export const blogPosts')[1] || '';
     for (const m of blogSection.matchAll(/title: "((?:[^"\\]|\\.)*)",\s*\n\s*excerpt: "(?:[^"\\]|\\.)*",\s*\n\s*image: "([^"]*)"/g)) {
       if (m[2]) imagesByPath.set(`/blog/${slugify(m[1])}`, { image: ogPath(m[2]), title: m[1] });
+    }
+    for (const m of blogSection.matchAll(/slug: "([^"]+)",\s*\n\s*title: "((?:[^"\\]|\\.)*)",\s*\n\s*excerpt: "(?:[^"\\]|\\.)*",\s*\n\s*image: "([^"]*)"/g)) {
+      if (m[3]) imagesByPath.set(`/blog/${m[1]}`, { image: ogPath(m[3]), title: m[2] });
     }
   } catch { /* image entries are best-effort */ }
 

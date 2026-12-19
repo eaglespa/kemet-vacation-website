@@ -16,11 +16,11 @@ export function slugifyBlogTitle(title: string) {
 export default function BlogPage() {
   const { slug } = useParams();
   const activePost = slug
-    ? blogPosts.find((p) => slugifyBlogTitle(p.title) === slug || String(p.id) === slug)
+    ? blogPosts.find((p: any) => p.slug === slug || slugifyBlogTitle(p.title) === slug || String(p.id) === slug)
     : undefined;
 
   if (slug && activePost) {
-    const postUrl = `https://kemetvacation.com/blog/${slugifyBlogTitle(activePost.title)}`;
+    const postUrl = `https://kemetvacation.com/blog/${(activePost as any).slug || slugifyBlogTitle(activePost.title)}`;
     const articleSchema = {
       '@context': 'https://schema.org',
       '@type': 'Article',
@@ -62,6 +62,7 @@ export default function BlogPage() {
           <meta property="og:image" content={`https://kemetvacation.com${activePost.image}`} />
           <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
           <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+          {(activePost as any).faqs?.length ? <script type="application/ld+json">{JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:(activePost as any).faqs.map(([q,a]: string[])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))})}</script> : null}
         </Helmet>
 
         <Navigation />
@@ -101,6 +102,36 @@ export default function BlogPage() {
               />
 
               <p className="text-ink/80 text-lg leading-relaxed">{activePost.excerpt}</p>
+              {((activePost as any).sections || []).map(([h, body]: string[]) => (
+                <section key={h} className="space-y-3">
+                  <h2 className="text-2xl font-bold">{h}</h2>
+                  <p className="text-ink/80 leading-relaxed">{body}</p>
+                </section>
+              ))}
+              {(activePost as any).table?.length ? (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-sm border border-ink/10">
+                    <thead><tr>{(activePost as any).table[0].map((c: string) => <th key={c} className="p-3 border-b border-ink/10 text-gold">{c}</th>)}</tr></thead>
+                    <tbody>{(activePost as any).table.slice(1).map((row: string[]) => (
+                      <tr key={row.join('|')}>{row.map((c, i) => <td key={i} className="p-3 border-b border-ink/10 text-ink/80">{i === row.length - 1 && (c.startsWith('/') || c.startsWith('http')) ? <Link to={c} className="text-gold hover:underline">View</Link> : c}</td>)}</tr>
+                    ))}</tbody>
+                  </table>
+                </div>
+              ) : null}
+              {(activePost as any).faqs?.length ? (
+                <section className="space-y-4">
+                  <h2 className="text-2xl font-bold">Frequently Asked Questions</h2>
+                  {(activePost as any).faqs.map(([q, a]: string[]) => (
+                    <div key={q}><h3 className="font-bold">{q}</h3><p className="text-ink/80 leading-relaxed">{a}</p></div>
+                  ))}
+                </section>
+              ) : null}
+              {(activePost as any).related?.length ? (
+                <nav aria-label="Related guides" className="flex flex-wrap gap-3">
+                  {(activePost as any).related.map(([href, label]: string[]) => <Link key={href} to={href} className="text-sm font-semibold text-gold hover:underline">{label}</Link>)}
+                </nav>
+              ) : null}
+              <p className="text-ink/70 text-sm">KEMET VACATION, El Kawthar, Front of Sindbad Hotel, 1st Floor, Hurghada, Red Sea Governorate, Egypt. WhatsApp <a className="text-gold hover:underline" href="https://wa.me/201131312402">+20 113 131 2402</a>.</p>
 
               <div className="pt-4 border-t border-ink/10 flex flex-wrap items-center justify-between gap-4">
                 <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-gold hover:underline">
@@ -157,7 +188,7 @@ export default function BlogPage() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {blogPosts.map((post) => {
-              const postSlug = slugifyBlogTitle(post.title);
+              const postSlug = (post as any).slug || slugifyBlogTitle(post.title);
               return (
                 <Link
                   key={post.id}

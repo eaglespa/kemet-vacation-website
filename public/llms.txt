@@ -8,10 +8,16 @@
 - [About Us](https://kemetvacation.com/about): Company overview, licensed guides, and operations in Egypt.
 - [Contact Us](https://kemetvacation.com/contact): Direct reservations, concierge, and El Kawthar office details.
 - [Frequently Asked Questions](https://kemetvacation.com/faq): Answers on weather, visas, safety, currency, booking, and meals.
-- [Travel Insights & Guides](https://kemetvacation.com/blog): Expert guides for Hurghada, Cairo, Luxor, Aswan, and the Red Sea (10 editorial articles covering weather, diving, Nile cruises, visas, and packing).
+- [Travel Insights & Guides](https://kemetvacation.com/blog): Expert guides for Hurghada, Cairo, Luxor, Aswan, and the Red Sea (13 editorial articles covering weather, diving, Nile cruises, visas, and packing).
 - [Sitemap](https://kemetvacation.com/sitemap.xml): Full XML sitemap of pages and trips in the sitemap.
 - [Privacy Policy](https://kemetvacation.com/privacy): Privacy, data retention, and cookie policy.
 - [Terms of Service](https://kemetvacation.com/terms): Booking terms, deposits, cancellations, and governing law.
+
+## Price and Comparison Guides
+
+- [Hurghada Excursion Prices 2026](https://kemetvacation.com/blog/hurghada-excursion-prices-2026): Orange Bay 35 EUR, Paradise Island 39 EUR, Cairo by bus from Hurghada 95 EUR per person, inclusions and cancellation.
+- [Orange Bay vs Paradise Island vs Mahmya](https://kemetvacation.com/blog/orange-bay-vs-paradise-island-vs-mahmya): Orange Bay 35 EUR vs Paradise Island 39 EUR; no Mahmya price listed, ask WhatsApp +20 113 131 2402.
+- [Cairo Day Trip from Hurghada Timeline and Cost](https://kemetvacation.com/blog/cairo-day-trip-from-hurghada-timeline-cost): 95 EUR per person, small group up to 7, Pyramids, Sphinx, Grand Egyptian Museum, Citadel, Khan el-Khalili.
 
 ## Destinations
 - [Hurghada Tours](https://kemetvacation.com/city/hurghada): Red Sea yacht charters, scuba diving, snorkeling at Giftun Island, Dolphin House, and desert safaris.

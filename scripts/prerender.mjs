@@ -129,6 +129,14 @@ for (const m of blogSection.matchAll(/title: "((?:[^"\\]|\\.)*)",\s*\n\s*excerpt
   const title = unescapeJs(m[1]);
   blogPosts.set(slugify(title), { title, excerpt: unescapeJs(m[2]), image: m[3], date: m[4] });
 }
+// Guides with explicit slug/body/faq/related (JSON arrays in trips.ts)
+for (const m of blogSection.matchAll(/slug: "([^"]+)",\s*\n\s*title: "((?:[^"\\]|\\.)*)",\s*\n\s*excerpt: "((?:[^"\\]|\\.)*)",\s*\n\s*image: "([^"]*)",\s*\n\s*date: "([^"]*)",\s*\n\s*category: "[^"]*",\s*\n\s*sections: (\[.*\]),\s*\n\s*table: (\[.*\]),\s*\n\s*faqs: (\[.*\]),\s*\n\s*related: (\[.*\])/g)) {
+  try {
+    blogPosts.delete(slugify(unescapeJs(m[2])));
+    blogPosts.set(m[1], { title: unescapeJs(m[2]), excerpt: unescapeJs(m[3]), image: m[4], date: m[5],
+      sections: JSON.parse(m[6]), table: JSON.parse(m[7]), faqs: JSON.parse(m[8]), related: JSON.parse(m[9]) });
+  } catch { /* guide body best-effort */ }
+}
 
 // ---- city + home SEO copy from the English locale (same source as useSEO) ----
 let locale = {};
@@ -356,6 +364,9 @@ function schemaGraph(path, meta, canonical, lang = 'en') {
       publisher: { '@id': `${SITE}/#organization` }, mainEntityOfPage: canonical,
     });
   }
+  if (meta.post?.faqs?.length) {
+    graph.push({ '@type': 'FAQPage', mainEntity: meta.post.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  }
   if (path === '/faq' || path === '/') {
     const faqs = [];
     for (let i = 1; i <= 6; i += 1) {
@@ -462,7 +473,13 @@ function renderRoute(template, path, lang = 'en') {
           (meta.trip.groupSize ? `<p>Group size: ${escText(meta.trip.groupSize)}${meta.trip.availability ? ` · Availability: ${escText(meta.trip.availability)}` : ''}.</p>` : '')
         : '')
     : '';
-  const noscript = `<noscript>\n      <main>\n        <h1>${escText(meta.h1)}</h1>\n        <p>${escText(meta.description)} Contact: ${PHONE}.</p>${tripFacts}\n        <nav aria-label="Key pages">\n${links}\n        </nav>\n      </main>\n    </noscript>`;
+  const guideFacts = meta.post?.sections?.length
+    ? meta.post.sections.map(([h, body]) => `<h2>${escText(h)}</h2><p>${escText(body)}</p>`).join('')
+      + (meta.post.table?.length ? `<table>${meta.post.table.map((row) => `<tr>${row.map((c) => `<td>${escText(c)}</td>`).join('')}</tr>`).join('')}</table>` : '')
+      + (meta.post.faqs?.length ? `<h2>Frequently Asked Questions</h2>${meta.post.faqs.map(([q, a]) => `<h3>${escText(q)}</h3><p>${escText(a)}</p>`).join('')}` : '')
+      + (meta.post.related?.length ? `<nav aria-label="Related guides">${meta.post.related.map(([href, label]) => `<a href="${href}">${escText(label)}</a>`).join(' ')}</nav>` : '')
+    : '';
+  const noscript = `<noscript>\n      <main>\n        <h1>${escText(meta.h1)}</h1>\n        <p>${escText(meta.description)} Contact: ${PHONE}.</p>${tripFacts}${guideFacts}\n        <nav aria-label="Key pages">\n${links}\n        </nav>\n      </main>\n    </noscript>`;
   html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, noscript);
 
   return { html, meta, canonical };

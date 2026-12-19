@@ -190,3 +190,19 @@ test('office address is El Kawthar everywhere, old Marina address gone', () => {
   }
   assert.doesNotMatch(read('public/sitemap.xml'), /hreflang="he"/, 'no Hebrew hreflang');
 });
+
+test('guides: 3 price guides, real prices, no invented Mahmya price', () => {
+  const trips = read('src/data/trips.ts');
+  for (const slug of ['hurghada-excursion-prices-2026','orange-bay-vs-paradise-island-vs-mahmya','cairo-day-trip-from-hurghada-timeline-cost']) {
+    assert.match(trips, new RegExp(slug), slug);
+    assert.match(read('public/sitemap.xml'), new RegExp(slug), `sitemap ${slug}`);
+    assert.match(read('public/llms.txt'), new RegExp(slug), `llms ${slug}`);
+  }
+  assert.match(trips, /Orange Bay is 35 EUR/);
+  assert.match(trips, /Paradise Island is 39 EUR/);
+  assert.match(trips, /95 EUR per person/);
+  assert.match(trips, /does not list a Mahmya/);
+  assert.doesNotMatch(trips, /Mahmya[^"]*\d+\s*EUR/);
+  assert.match(trips, /El Kawthar, Front of Sindbad Hotel, 1st Floor/);
+  assert.doesNotMatch(trips + read('public/llms.txt'), /hello@kemetvacation\.com/);
+});

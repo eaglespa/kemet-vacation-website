@@ -58,12 +58,15 @@ const index = {
   trips: entries('src/data/trips.ts', ['title', 'description', 'category', 'duration', 'price', 'location', 'groupSize', 'availability']),
   packages: entries('src/data/packages.ts', ['title', 'tagline', 'duration', 'price']),
   transportation: entries('src/data/transportation.ts', ['origin', 'from', 'to', 'distance', 'sedanPrice', 'hiacePrice', 'coasterPrice']),
+  guides: [...read('src/data/trips.ts').matchAll(/slug: "([^"]+)",\s*\n\s*title: "([^"]+)",\s*\n\s*excerpt: "([^"]+)"/g)]
+    .map((m) => ({ slug: m[1], title: m[2], excerpt: m[3], url: `https://kemetvacation.com/blog/${m[1]}` })),
 };
 index.counts = {
   trips: index.trips.length,
   packages: index.packages.length,
   transportation: index.transportation.length,
   pages: pages.length,
+  guides: index.guides.length,
   languages: languages.length,
 };
 if (!index.trips.length && !index.packages.length && !index.transportation.length) {
