@@ -178,3 +178,15 @@ test('trip catalogue sanity: 52 trips, positive EUR prices', () => {
   assert.equal(prices.length, 52);
   assert.ok(prices.every((p) => p > 0 && p < 5000));
 });
+
+test('office address is El Kawthar everywhere, old Marina address gone', () => {
+  const files = ['index.html', 'public/llms.txt', 'src/pages/ContactPage.tsx',
+    'src/pages/AboutPage.tsx', 'src/sections/Footer.tsx', 'src/hooks/useSEO.tsx',
+    'scripts/prerender.mjs', 'scripts/build-ram-knowledge.mjs'];
+  for (const f of files) {
+    const text = read(f);
+    assert.match(text, /El Kawthar, Front of Sindbad Hotel, 1st Floor/, `${f} new address`);
+    assert.doesNotMatch(text, /Marina Boulevard|84511|Sheraton Road, Sakala/, `${f} old address`);
+  }
+  assert.doesNotMatch(read('public/sitemap.xml'), /hreflang="he"/, 'no Hebrew hreflang');
+});

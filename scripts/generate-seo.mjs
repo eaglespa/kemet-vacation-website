@@ -15,6 +15,12 @@ try {
   const bases = [...new Set(locs.map((u) => u.split('?')[0].replace(/\/$/, '') || SITE))].filter((u) => u.startsWith(SITE));
   if (!bases.length) throw new Error('no URLs found in sitemap');
   const today = new Date().toISOString().slice(0, 10);
+  // Real lastmod: preserve each URL's existing date; only routes changed
+  // in the 2026-12-19 address/SEO update get today's date, instead of
+  // stamping every URL with the build date on every deploy.
+  const prevLastmod = new Map([...xml.matchAll(/<loc>([^<]+)<\/loc>[\s\S]*?<lastmod>([^<]+)<\/lastmod>/g)]
+    .map((m) => [m[1].trim().split('?')[0].replace(/\/$/, '') || SITE, m[2].trim()]));
+  const CHANGED = new Set(['', '/', '/about', '/contact']);
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
   // Trip/blog images + titles from the same data file the app renders.
@@ -53,7 +59,8 @@ try {
         + '</image:image>'
       : '';
     if (img) imageCount += 1;
-    return ['  <url>', '    <loc>' + esc(base) + '</loc>', alts, '    <xhtml:link rel="alternate" hreflang="x-default" href="' + esc(base) + '"/>', '    <lastmod>' + today + '</lastmod>' + imageEntry, '  </url>'].join(NL);
+    const lastmod = CHANGED.has(base.replace(SITE, '')) ? today : (prevLastmod.get(base) || today);
+    return ['  <url>', '    <loc>' + esc(base) + '</loc>', alts, '    <xhtml:link rel="alternate" hreflang="x-default" href="' + esc(base) + '"/>', '    <lastmod>' + lastmod + '</lastmod>' + imageEntry, '  </url>'].join(NL);
   });
   const out = '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' + NL + entries.join(NL) + NL + '</urlset>' + NL;
   writeFileSync(file, out);

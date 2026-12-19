@@ -17,11 +17,11 @@ export default function AboutPage() {
 
   useEffect(() => {
     setTitle('About KEMET VACATION | Luxury Egypt Tours & Red Sea Concierge');
-    setMeta('name', 'description', 'Learn about KEMET VACATION, our Hurghada Marina headquarters, licensed Egyptologist guides, and PADI-certified Red Sea diving teams.');
+    setMeta('name', 'description', 'Learn about KEMET VACATION, our El Kawthar headquarters, licensed Egyptologist guides, and PADI-certified Red Sea diving teams.');
     setMeta('name', 'robots', 'index, follow');
     setCanonical('https://kemetvacation.com/about');
     setMeta('property', 'og:title', 'About KEMET VACATION | Luxury Egypt Tours');
-    setMeta('property', 'og:description', 'Based at Hurghada Marina Boulevard, KEMET VACATION curates private Nile cruises, Pyramids access, and Red Sea yacht charters.');
+    setMeta('property', 'og:description', 'Based at El Kawthar, Front of Sindbad Hotel, 1st Floor, Hurghada, Red Sea Governorate, Egypt, KEMET VACATION curates private Nile cruises, Pyramids access, and Red Sea yacht charters.');
     setMeta('property', 'og:type', 'website');
     setMeta('property', 'og:site_name', 'KEMET VACATION');
     setMeta('property', 'og:url', 'https://kemetvacation.com/about');
@@ -47,12 +47,11 @@ export default function AboutPage() {
           <div className="glass-strong p-8 md:p-12 rounded-3xl border border-ink/10 space-y-8">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-gold mb-2">
-                Hurghada Marina Boulevard · Egypt
+                El Kawthar, Front of Sindbad Hotel · Egypt
               </p>
               <h1 className="text-3xl md:text-5xl font-bold mb-4">About KEMET VACATION</h1>
               <p className="text-ink/75 text-lg leading-relaxed">
-                KEMET VACATION is a luxury travel and concierge operator based at Hurghada Marina Boulevard
-                in Egypt&apos;s Red Sea Governorate. We curate 52 private and small-group journeys across
+                KEMET VACATION is a luxury travel and concierge operator based at El Kawthar, Front of Sindbad Hotel, 1st Floor, Hurghada, Red Sea Governorate, Egypt. We curate 52 private and small-group journeys across
                 Hurghada, Cairo &amp; Giza, Luxor, Aswan, Alexandria, and Sharm El Sheikh.
               </p>
             </div>
@@ -95,7 +94,7 @@ export default function AboutPage() {
             <div className="pt-4 border-t border-ink/10 flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-2 text-sm text-ink/70">
                 <MapPin className="w-4 h-4 text-gold" />
-                <span>Hurghada Marina Boulevard, Hurghada, Red Sea Governorate 84511, EG</span>
+                <span>El Kawthar, Front of Sindbad Hotel, 1st Floor, Hurghada, Red Sea Governorate, Egypt</span>
               </div>
               <div className="flex gap-3">
                 <Link

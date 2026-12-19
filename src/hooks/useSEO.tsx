@@ -60,29 +60,24 @@ export function useSEO(cityName?: string, trip?: Trip) {
     "logo": "https://kemetvacation.com/logo.png",
     "image": "https://kemetvacation.com/logo.jpg",
     "description": description,
+    "inLanguage": languageCode,
     "telephone": "+201131312402",
     "priceRange": "$$",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Sheraton Road, Sakala",
+      "streetAddress": "El Kawthar, Front of Sindbad Hotel, 1st Floor",
       "addressLocality": "Hurghada",
       "addressRegion": "Red Sea Governorate",
-      "postalCode": "84511",
       "addressCountry": "EG"
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 27.2579,
-      "longitude": 33.8116
-    },
     "sameAs": [
-      "https://www.facebook.com/kemetvacation",
-      "https://www.instagram.com/kemetvacation",
-      "https://www.tiktok.com/@kemetvacation",
-      "https://www.youtube.com/@kemetvacation",
-      "https://x.com/kemetvacation",
-      "https://www.linkedin.com/company/kemetvacation",
-      "https://www.pinterest.com/kemetvacation"
+      "https://www.facebook.com/vacationinegypt",
+      "https://www.instagram.com/vacationinegypt",
+      
+      "https://www.youtube.com/@vacationinegypt",
+      
+      
+      
     ]
   });
 

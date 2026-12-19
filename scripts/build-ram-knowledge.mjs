@@ -52,6 +52,7 @@ const index = {
   generatedAt: new Date().toISOString(),
   refresh: 'twice daily (GitHub Action cron + build-time regeneration + 12h runtime cache)',
   whatsapp: '+201131312402',
+  address: 'El Kawthar, Front of Sindbad Hotel, 1st Floor, Hurghada, Red Sea Governorate, Egypt',
   languages,
   pages,
   trips: entries('src/data/trips.ts', ['title', 'description', 'category', 'duration', 'price', 'location', 'groupSize', 'availability']),

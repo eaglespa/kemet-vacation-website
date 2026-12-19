@@ -36,7 +36,7 @@ export default function ContactPage() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://kemetvacation.com/contact" />
         <meta property="og:title" content="Contact KEMET VACATION | VIP Egypt Concierge" />
-        <meta property="og:description" content="24/7 reservations and luxury travel concierge at Hurghada Marina Boulevard, Egypt." />
+        <meta property="og:description" content="24/7 reservations and luxury travel concierge at El Kawthar, Front of Sindbad Hotel, 1st Floor, Hurghada, Red Sea Governorate, Egypt." />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="KEMET VACATION" />
         <meta property="og:url" content="https://kemetvacation.com/contact" />
@@ -59,7 +59,7 @@ export default function ContactPage() {
               <div>
                 <h1 className="text-3xl md:text-4xl font-bold mb-3">Contact KEMET VACATION</h1>
                 <p className="text-ink/70 leading-relaxed">
-                  Reach our Hurghada Marina reservations desk 24/7 for private tours, Nile cruises,
+                  Reach our El Kawthar reservations desk 24/7 for private tours, Nile cruises,
                   Red Sea yacht charters, and airport transfers.
                 </p>
               </div>
@@ -69,7 +69,7 @@ export default function ContactPage() {
                   <MapPin className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold text-ink">Headquarters</p>
-                    <p className="text-ink/70">Hurghada Marina Boulevard, Hurghada, Red Sea Governorate 84511, Egypt</p>
+                    <p className="text-ink/70">El Kawthar, Front of Sindbad Hotel, 1st Floor, Hurghada, Red Sea Governorate, Egypt</p>
                   </div>
                 </div>
 

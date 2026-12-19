@@ -156,7 +156,7 @@ const STATIC_PAGES = {
   },
   '/about': {
     title: 'About KEMET VACATION | Luxury Egypt Tours & Red Sea Concierge',
-    description: 'Learn about KEMET VACATION, our Hurghada Marina headquarters, licensed Egyptologist guides, and PADI-certified Red Sea diving teams.',
+    description: 'Learn about KEMET VACATION, our El Kawthar headquarters, licensed Egyptologist guides, and PADI-certified Red Sea diving teams.',
     h1: 'About KEMET VACATION',
   },
   '/contact': {
@@ -270,19 +270,16 @@ function schemaGraph(path, meta, canonical, lang = 'en') {
       url: `${SITE}/`,
       logo: { '@type': 'ImageObject', url: `${SITE}/logo.png` },
       image: `${SITE}/logo.jpg`,
-      description: 'Luxury Egypt tour operator for private Cairo Pyramids, Luxor, Aswan Nile cruise, Hurghada Red Sea and desert safari trips.',
+      description: lang === 'en' ? 'Luxury Egypt tour operator for private Cairo Pyramids, Luxor, Aswan Nile cruise, Hurghada Red Sea and desert safari trips.' : meta.description,
+      inLanguage: lang,
       telephone: PHONE,
       priceRange: '$$',
       currenciesAccepted: 'USD, EUR, GBP, EGP',
-      address: { '@type': 'PostalAddress', addressLocality: 'Hurghada', addressRegion: 'Red Sea', addressCountry: 'EG' },
-      geo: { '@type': 'GeoCoordinates', latitude: 27.2579, longitude: 33.8116 },
+      address: { '@type': 'PostalAddress', streetAddress: 'El Kawthar, Front of Sindbad Hotel, 1st Floor', addressLocality: 'Hurghada', addressRegion: 'Red Sea Governorate', addressCountry: 'EG' },
       areaServed: { '@type': 'Country', name: 'Egypt' },
       knowsLanguage: LANGS,
       sameAs: [
-        'https://www.facebook.com/kemetvacation', 'https://www.instagram.com/kemetvacation',
-        'https://www.tiktok.com/@kemetvacation', 'https://www.youtube.com/@kemetvacation',
-        'https://x.com/kemetvacation', 'https://www.linkedin.com/company/kemetvacation',
-        'https://www.pinterest.com/kemetvacation',
+        'https://www.facebook.com/vacationinegypt', 'https://www.instagram.com/vacationinegypt', 'https://www.youtube.com/@vacationinegypt',
       ],
       contactPoint: { '@type': 'ContactPoint', telephone: PHONE, contactType: 'reservations', areaServed: 'Worldwide', availableLanguage: ['en', 'ar', 'de', 'fr', 'ru', 'es', 'it'] },
     },
@@ -441,6 +438,10 @@ function renderRoute(template, path, lang = 'en') {
   const related = [];
   if (meta.trip?.location && CITY_NAMES[slugify(meta.trip.location)]) {
     related.push([`/city/${slugify(meta.trip.location)}`, `More ${meta.trip.location} tours`]);
+    for (const t of trips.values()) {
+      if (related.length >= 7) break;
+      if (t.location === meta.trip.location && t.id !== meta.trip.id) related.push([`/trip/${t.id}`, t.title]);
+    }
   }
   if (meta.city) {
     for (const t of trips.values()) {

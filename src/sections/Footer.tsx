@@ -297,7 +297,7 @@ export default function Footer() {
                 >
                   <MapPin className="w-4 h-4 text-gold" />
                 </m.div>
-                <span className="text-white/40 text-sm pt-1.5">Hurghada, Red Sea, Egypt</span>
+                <span className="text-white/40 text-sm pt-1.5">El Kawthar, Front of Sindbad Hotel, 1st Floor, Hurghada, Red Sea Governorate, Egypt</span>
               </li>
               <li className="flex items-center gap-3 group">
                 <m.div
