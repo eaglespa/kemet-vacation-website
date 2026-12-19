@@ -336,7 +336,7 @@ function schemaGraph(path, meta, canonical, lang = 'en') {
         offers: {
           '@type': 'Offer', url: canonical, priceCurrency: t.currency, price: t.price,
           availability: 'https://schema.org/InStock',
-          priceValidUntil: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10),
+          priceValidUntil: '2027-06-30',
           seller: { '@id': `${SITE}/#organization` },
         },
       });

@@ -133,7 +133,7 @@ export function useSEO(cityName?: string, trip?: Trip) {
         "price": trip.price,
         "availability": "https://schema.org/InStock",
         "validFrom": new Date().toISOString().split('T')[0],
-        "priceValidUntil": new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        "priceValidUntil": "2027-06-30",
         "seller": { "@id": "https://kemetvacation.com/#organization" }
 
       }

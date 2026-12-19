@@ -206,3 +206,12 @@ test('guides: 3 price guides, real prices, no invented Mahmya price', () => {
   assert.match(trips, /El Kawthar, Front of Sindbad Hotel, 1st Floor/);
   assert.doesNotMatch(trips + read('public/llms.txt'), /hello@kemetvacation\.com/);
 });
+
+
+test('price validity: trip offers valid until 2027-06-30, no fake shipping/returns/rating', () => {
+  for (const f of ['src/hooks/useSEO.tsx', 'scripts/prerender.mjs']) {
+    const src = read(f);
+    assert.match(src, /priceValidUntil["']?\s*:\s*["']2027-06-30["']/);
+    assert.doesNotMatch(src, /shippingDetails|hasMerchantReturnPolicy|aggregateRating/);
+  }
+});
