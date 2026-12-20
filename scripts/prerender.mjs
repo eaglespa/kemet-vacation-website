@@ -284,6 +284,8 @@ function schemaGraph(path, meta, canonical, lang = 'en') {
       priceRange: '$$',
       currenciesAccepted: 'USD, EUR, GBP, EGP',
       address: { '@type': 'PostalAddress', streetAddress: 'El Kawthar, Front of Sindbad Hotel, 1st Floor', addressLocality: 'Hurghada', addressRegion: 'Red Sea Governorate', addressCountry: 'EG' },
+      geo: { '@type': 'GeoCoordinates', latitude: 27.1919, longitude: 33.8305 },
+      hasMap: 'https://www.google.com/maps/search/?api=1&query=27.1919,33.8305',
       areaServed: { '@type': 'Country', name: 'Egypt' },
       knowsLanguage: LANGS,
       sameAs: [

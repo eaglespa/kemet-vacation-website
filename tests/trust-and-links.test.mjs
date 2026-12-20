@@ -191,6 +191,16 @@ test('office address is El Kawthar everywhere, old Marina address gone', () => {
   assert.doesNotMatch(read('public/sitemap.xml'), /hreflang="he"/, 'no Hebrew hreflang');
 });
 
+test('office geo coordinates 27.1919, 33.8305 in schema and llms', () => {
+  for (const f of ['index.html', 'src/hooks/useSEO.tsx', 'scripts/prerender.mjs']) {
+    const text = read(f);
+    assert.match(text, /GeoCoordinates/, f);
+    assert.match(text, /27\.1919/, f);
+    assert.match(text, /33\.8305/, f);
+  }
+  assert.match(read('public/llms.txt'), /Coordinates: 27\.1919, 33\.8305/);
+});
+
 test('guides: 3 price guides, real prices, no invented Mahmya price', () => {
   const trips = read('src/data/trips.ts');
   for (const slug of ['hurghada-excursion-prices-2026','orange-bay-vs-paradise-island-vs-mahmya','cairo-day-trip-from-hurghada-timeline-cost']) {

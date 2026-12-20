@@ -70,6 +70,8 @@ export function useSEO(cityName?: string, trip?: Trip) {
       "addressRegion": "Red Sea Governorate",
       "addressCountry": "EG"
     },
+    "geo": { "@type": "GeoCoordinates", "latitude": 27.1919, "longitude": 33.8305 },
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=27.1919,33.8305",
     "sameAs": [
       "https://www.facebook.com/vacationinegypt",
       "https://www.instagram.com/vacationinegypt",

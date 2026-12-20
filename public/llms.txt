@@ -44,6 +44,7 @@
 - Sales & VIP Concierge (Phone / WhatsApp): +20 113 131 2402
 - Reservations & Support (Phone / WhatsApp): +20 113 131 2402
 - Address: El Kawthar, Front of Sindbad Hotel, 1st Floor, Hurghada, Red Sea Governorate, Egypt
+- Coordinates: 27.1919, 33.8305 (https://www.google.com/maps/search/?api=1&query=27.1919,33.8305)
 - Hours: Mo-Su 00:00-24:00
 - AI Concierge: 24/7 interactive trip planner ("RAM") on the website
 
