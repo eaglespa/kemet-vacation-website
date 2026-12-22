@@ -1,6 +1,6 @@
 {
   "name": "RAM",
-  "generatedAt": "2026-12-21T21:06:27.536Z",
+  "generatedAt": "2026-12-22T06:47:31.529Z",
   "refresh": "twice daily (GitHub Action cron + build-time regeneration + 12h runtime cache)",
   "whatsapp": "+201131312402",
   "address": "El Kawthar, Front of Sindbad Hotel, 1st Floor, Hurghada, Red Sea Governorate, Egypt",
