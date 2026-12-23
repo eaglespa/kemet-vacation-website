@@ -1,64 +1,98 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * BackgroundMusic
- * ---------------
- * Plays /videos/song.mp3 on loop at low volume as ambient site music.
- *
- * Browser autoplay policy:
- *  Modern browsers block audio autoplay until the user has interacted
- *  with the page. We attempt autoplay on the first user gesture.
- *
- * UI:
- *  Fixed floating music-toggle button (bottom-LEFT) so visitors can
- *  mute / unmute at will. Fades in after 1.5 s to avoid distraction.
+ * BackgroundMusic — KEMET song ("KEMET — Where Egypt Begins")
+ * ------------------------------------------------------------
+ * Strongest automatic start browsers allow:
+ *  1. Attempt play() WITH SOUND immediately on mount and again when the
+ *     cinematic intro finishes (autoplay works for returning/engaged
+ *     visitors whose browser permits it).
+ *  2. If Chrome/Safari blocks sound autoplay, start automatically on the
+ *     very first interaction of any kind (pointerdown/touchstart/click/
+ *     keydown anywhere) — the visitor never has to find the toggle.
+ * No muted-then-unmute tricks. Loop, low volume, gentle fade-in.
+ * Toggle pauses/resumes; a paused choice is remembered in localStorage
+ * and respected on the next visit. Pauses when the tab is hidden.
+ * UI: fixed gold toggle bottom-LEFT (RAM/WhatsApp live bottom-right).
  */
+const SRC = '/audio/kemet-song.mp3';
+const PREF_KEY = 'kemet-music-pref'; // 'on' | 'off'
+const TARGET_VOLUME = 0.35;
+
 export default function BackgroundMusic() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const userPausedRef = useRef(false);
+  const wasPlayingRef = useRef(false);
+  const fadeRef = useRef<number | undefined>(undefined);
   const [playing, setPlaying] = useState(false);
   const [visible, setVisible] = useState(false);
 
-  /* ── initialise audio element ── */
   useEffect(() => {
+    try {
+      userPausedRef.current = localStorage.getItem(PREF_KEY) === 'off';
+    } catch { /* storage unavailable: default on */ }
+
     const audio = new Audio();
+    audio.src = SRC;
     audio.loop = true;
-    audio.volume = 0.25;
-    audio.preload = 'none';
+    audio.preload = 'auto';
+    audio.volume = 0;
+    // Honest autoplay attempt with sound (browser may block it).
+    audio.autoplay = true;
     audioRef.current = audio;
 
-    const onPlay = () => setPlaying(true);
+    const fadeIn = () => {
+      window.clearInterval(fadeRef.current);
+      fadeRef.current = window.setInterval(() => {
+        if (audio.volume < TARGET_VOLUME) {
+          audio.volume = Math.min(TARGET_VOLUME, audio.volume + 0.02);
+        } else {
+          window.clearInterval(fadeRef.current);
+        }
+      }, 90);
+    };
+
+    const tryPlay = () => {
+      if (userPausedRef.current || !audio.paused) return;
+      audio.play().then(fadeIn).catch(() => { /* blocked: first-touch fallback below */ });
+    };
+
+    const onPlay = () => { setPlaying(true); wasPlayingRef.current = true; };
     const onPause = () => setPlaying(false);
     audio.addEventListener('play', onPlay);
     audio.addEventListener('pause', onPause);
 
-    const removeGestureListeners = () => {
-      window.removeEventListener('pointerdown', onGesture);
-      window.removeEventListener('click', onGesture);
-      window.removeEventListener('touchstart', onGesture);
-      window.removeEventListener('keydown', onGesture);
+    // 1) Automatic attempt right away, and again after the 4s intro so the
+    //    song never clashes with the intro sound.
+    tryPlay();
+    const introTimer = window.setTimeout(tryPlay, 4300);
+    window.addEventListener('kemet:intro-done', tryPlay);
+
+    // 2) First interaction of any kind starts it automatically.
+    const gestures = ['pointerdown', 'touchstart', 'click', 'keydown'] as const;
+    const onGesture = () => tryPlay();
+    gestures.forEach((g) => window.addEventListener(g, onGesture, { passive: true }));
+
+    // Pause in background tab; resume on return if it was playing.
+    const onVisibility = () => {
+      if (document.hidden) {
+        wasPlayingRef.current = !audio.paused;
+        if (!audio.paused) audio.pause();
+      } else if (wasPlayingRef.current && !userPausedRef.current) {
+        tryPlay();
+      }
     };
+    document.addEventListener('visibilitychange', onVisibility);
 
-    const onGesture = () => {
-      removeGestureListeners();
-      if (userPausedRef.current) return;
-      if (!audio.src) audio.src = '/videos/song.mp3';
-      audio.play().catch(() => {/* silently ignore */});
-    };
-
-    /* Browsers block audio autoplay: start on the first user gesture,
-       and only then fetch the file (preload="none" above). */
-    window.addEventListener('pointerdown', onGesture, { once: true });
-    window.addEventListener('click', onGesture, { once: true });
-    window.addEventListener('touchstart', onGesture, { once: true });
-    window.addEventListener('keydown', onGesture, { once: true });
-
-    /* Fade-in the toggle button after 1.5 s */
     const revealTimer = setTimeout(() => setVisible(true), 1500);
 
     return () => {
       clearTimeout(revealTimer);
-      removeGestureListeners();
+      window.clearTimeout(introTimer);
+      window.clearInterval(fadeRef.current);
+      window.removeEventListener('kemet:intro-done', tryPlay);
+      gestures.forEach((g) => window.removeEventListener(g, onGesture));
+      document.removeEventListener('visibilitychange', onVisibility);
       audio.removeEventListener('play', onPlay);
       audio.removeEventListener('pause', onPause);
       audio.pause();
@@ -66,16 +100,19 @@ export default function BackgroundMusic() {
     };
   }, []);
 
-  /* ── toggle handler ── */
   const toggle = () => {
     const audio = audioRef.current;
     if (!audio) return;
     if (!audio.paused) {
       userPausedRef.current = true;
+      wasPlayingRef.current = false;
+      try { localStorage.setItem(PREF_KEY, 'off'); } catch { /* ignore */ }
       audio.pause();
     } else {
       userPausedRef.current = false;
-      if (!audio.src) audio.src = '/videos/song.mp3';
+      try { localStorage.setItem(PREF_KEY, 'on'); } catch { /* ignore */ }
+      if (!audio.src) audio.src = SRC;
+      audio.volume = TARGET_VOLUME;
       audio.play().catch(() => {});
     }
   };
@@ -117,32 +154,24 @@ export default function BackgroundMusic() {
           transform: scale(1.12);
           box-shadow: 0 6px 28px rgba(212,175,55,0.25);
         }
-        .music-btn:active {
-          transform: scale(0.95);
-        }
-        .music-bars {
-          display: flex;
-          align-items: flex-end;
-          gap: 2.5px;
-          height: 20px;
-        }
-        .music-bars span {
-          width: 3px;
-          border-radius: 2px;
-          background: #D4AF37;
-          display: block;
-        }
+        .music-btn:active { transform: scale(0.95); }
+        .music-bars { display: flex; align-items: flex-end; gap: 2.5px; height: 20px; }
+        .music-bars span { width: 3px; border-radius: 2px; background: #D4AF37; display: block; }
         .music-bars span:nth-child(1) { animation: bar1 0.8s ease-in-out infinite; }
         .music-bars span:nth-child(2) { animation: bar2 0.8s ease-in-out infinite 0.15s; }
         .music-bars span:nth-child(3) { animation: bar3 0.8s ease-in-out infinite 0.3s; }
         .music-bars span:nth-child(4) { animation: bar4 0.8s ease-in-out infinite 0.45s; }
+        @media (prefers-reduced-motion: reduce) {
+          .music-bars span { animation: none; }
+        }
       `}</style>
 
       <button
         className="music-btn"
         onClick={toggle}
-        aria-label={playing ? 'Mute background music' : 'Play background music'}
-        title={playing ? 'Mute music' : 'Play music'}
+        aria-label={playing ? 'Pause KEMET background music' : 'Play KEMET background music'}
+        aria-pressed={playing}
+        title={playing ? 'Pause music' : 'Play music'}
         style={{
           opacity: visible ? 1 : 0,
           transform: visible ? 'scale(1)' : 'scale(0.7)',
@@ -150,43 +179,26 @@ export default function BackgroundMusic() {
         }}
       >
         {playing ? (
-          /* Animated sound-bars when playing */
-          <div className="music-bars">
+          <div className="music-bars" aria-hidden="true">
             <span style={{ height: '6px' }} />
             <span style={{ height: '14px' }} />
             <span style={{ height: '10px' }} />
             <span style={{ height: '4px' }} />
           </div>
         ) : (
-          /* Static muted speaker icon when paused */
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#D4AF37"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-            <line x1="23" y1="9" x2="17" y2="15" />
-            <line x1="17" y1="9" x2="23" y2="15" />
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4AF37"
+            strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
           </svg>
         )}
-
-        {/* Pulsing ring when playing */}
         {playing && (
-          <span
-            style={{
-              position: 'absolute',
-              inset: '-5px',
-              borderRadius: '50%',
-              border: '2px solid rgba(212,175,55,0.35)',
-              animation: 'musicPulse 2s ease-in-out infinite',
-              pointerEvents: 'none',
-            }}
-          />
+          <span style={{
+            position: 'absolute', inset: '-5px', borderRadius: '50%',
+            border: '2px solid rgba(212,175,55,0.35)',
+            animation: 'musicPulse 2s ease-in-out infinite', pointerEvents: 'none',
+          }} />
         )}
       </button>
     </>

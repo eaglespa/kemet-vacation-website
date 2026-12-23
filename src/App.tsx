@@ -67,8 +67,11 @@ const BlogPage = lazy(() => import('@/pages/BlogPage'));
 
 export default function App() {
   const overlaysReady = useIdleMount(7000); // cookie consent, after intro
-  // Push prompt + ambient music are the least urgent overlays: much later.
+  // Push prompt is the least urgent overlay: much later.
   const lateOverlaysReady = useIdleMount(9000);
+  // KEMET song: mount early so automatic start (autoplay attempt, then
+  // first-touch fallback) is armed from the visitor's first interaction.
+  const musicReady = useIdleMount(600);
   const [phase, setPhase] = useState<'loading' | 'fading' | 'done'>(() => {
     try {
       if (sessionStorage.getItem('hasSeenIntro')) return 'done';
@@ -178,18 +181,16 @@ export default function App() {
           </Suspense>
         )}
 
-        {lateOverlaysReady && (
-          <>
-            {/* Push Notification Permission */}
-            <Suspense fallback={null}>
-              <PushPermission />
-            </Suspense>
+        {musicReady && (
+          <Suspense fallback={null}>
+            <BackgroundMusic />
+          </Suspense>
+        )}
 
-            {/* Ambient background music — starts on first gesture */}
-            <Suspense fallback={null}>
-              <BackgroundMusic />
-            </Suspense>
-          </>
+        {lateOverlaysReady && (
+          <Suspense fallback={null}>
+            <PushPermission />
+          </Suspense>
         )}
 
         {/* Spotlight Search mounts on demand when opened */}
