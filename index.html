@@ -28,7 +28,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://api.open-meteo.com">
     <link rel="dns-prefetch" href="https://open.er-api.com">
-    <link rel="dns-prefetch" href="https://api.exchangerate-api.com">
     <link rel="dns-prefetch" href="https://marine-api.open-meteo.com">
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="KEMET VACATION" />
@@ -53,16 +52,16 @@
     <meta name="twitter:image:alt" content="KEMET VACATION Luxury Tours &amp; Private Red Sea Cruises" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
+    <!-- Outfit is the body/display font (src/index.css) — it must actually
+         load; previously only Cairo+Inter loaded and headings fell back. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" />
     <style>
       /* Instant intro shell: paints the approved cinematic intro image
          before JS arrives (real FCP/LCP), React intro fades in over the
          identical image, then App removes the shell. Repeat visits and
          reduced-motion users never see it (inline script below). */
-      #kemet-intro-shell{position:fixed;inset:0;z-index:9998;background:#05070D;pointer-events:none}
-      #kemet-intro-shell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);background:#000}
-      @media (orientation:portrait){#kemet-intro-shell img{object-fit:contain}}
+      #kemet-intro-shell{position:fixed;inset:0;z-index:9998;background:radial-gradient(ellipse at 50% 45%,#1a1408 0%,#05070D 70%);pointer-events:none}
+      #kemet-intro-shell img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent}
       /* Static hero shell: real h1/subtitle paint with the HTML (under the
          intro overlay on first visit), React hero replaces it seamlessly. */
       #kemet-hero-shell{min-height:100svh;background:linear-gradient(to bottom,#12335c,#174270,#0e2a4d);display:flex;flex-direction:column;justify-content:center;padding:8rem 1rem 4rem;color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif}
@@ -115,11 +114,7 @@
   </head>
   <body>
     <div id="kemet-intro-shell"><img src="/intro.webp" srcset="/intro-640.webp 640w, /intro-960.webp 960w, /intro.webp 1600w" sizes="100vw" alt="KEMET Vacation" fetchpriority="high" width="1775" height="912" /></div>
-    <script>
-      (function(){var s=document.getElementById('kemet-intro-shell');if(!s)return;
-        try{if(sessionStorage.getItem('hasSeenIntro')||window.matchMedia('(prefers-reduced-motion: reduce)').matches){s.remove();return;}}catch(e){}
-        setTimeout(function(){s.remove();},4000);})();
-    </script>
+    <script src="/js/intro-shell.js"></script>
     <div id="root"><!--hero-shell--><section id="kemet-hero-shell"><h1>Luxury Private Tours of Egypt</h1><p>5-Star Experiences from €30 EUR</p></section><!--/hero-shell--></div>
     <noscript>
       <main>
@@ -140,6 +135,6 @@
       </main>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
-    <script>window.addEventListener('load',function(){navigator.serviceWorker?.register('/sw.js')})</script>
+    <script src="/js/sw-register.js"></script>
   </body>
 </html>

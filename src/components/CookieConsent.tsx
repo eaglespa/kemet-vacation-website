@@ -35,7 +35,7 @@ export default function CookieConsent() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 120, opacity: 0 }}
           transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-          className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 md:max-w-md z-[9000]"
+          className="fixed bottom-44 left-4 right-4 md:left-24 md:right-auto md:bottom-6 md:max-w-md z-[9000]"
           role="dialog"
           aria-label="Cookie consent"
         >
@@ -56,7 +56,7 @@ export default function CookieConsent() {
               </div>
               <button
                 onClick={decline}
-                className="p-1 text-white/30 hover:text-white/60 transition-colors shrink-0"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center text-white/50 hover:text-white/80 transition-colors shrink-0"
                 aria-label="Close"
               >
                 <X className="w-4 h-4" />
@@ -66,14 +66,14 @@ export default function CookieConsent() {
             <div className="flex gap-2 mt-4">
               <button
                 onClick={accept}
-                className="flex-1 py-2.5 rounded-xl bg-gold-gradient text-white text-xs font-black uppercase tracking-widest hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
+                className="flex-1 min-h-[44px] py-2.5 rounded-xl bg-gold-gradient text-slate-950 text-xs font-black uppercase tracking-widest hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
               >
                 <Shield className="w-3.5 h-3.5" />
                 Accept All
               </button>
               <button
                 onClick={decline}
-                className="flex-1 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white/60 text-xs font-bold uppercase tracking-wider hover:bg-white/10 transition-colors"
+                className="flex-1 min-h-[44px] py-2.5 rounded-xl bg-white/5 border border-white/10 text-white/80 text-xs font-bold uppercase tracking-wider hover:bg-white/10 transition-colors"
               >
                 Decline
               </button>

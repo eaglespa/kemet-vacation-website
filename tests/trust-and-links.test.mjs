@@ -156,7 +156,7 @@ test('security headers are complete and consistent across hosts', () => {
   ];
   const cspParts = ["default-src 'self'", "object-src 'none'", "frame-ancestors 'self'",
     "base-uri 'self'", 'upgrade-insecure-requests', 'https://marine-api.open-meteo.com'];
-  for (const f of ['public/_headers', 'netlify.toml', 'public/.htaccess']) {
+  for (const f of ['public/_headers', 'netlify.toml']) {
     const text = read(f);
     for (const h of required) assert.ok(text.includes(h), `${f} missing ${h}`);
     for (const part of cspParts) assert.ok(text.includes(part), `${f} CSP missing ${part}`);
@@ -224,4 +224,20 @@ test('price validity: trip offers valid until 2027-06-30, no fake shipping/retur
     assert.match(src, /priceValidUntil["']?\s*:\s*["']2027-06-30["']/);
     assert.doesNotMatch(src, /shippingDetails|hasMerchantReturnPolicy|aggregateRating/);
   }
+});
+
+test('wave1: RAM/WhatsApp mount site-wide, honest price wording, dotfiles 404', () => {
+  const app = read('src/App.tsx');
+  assert.match(app, /<AIChat \/>/);
+  assert.match(app, /<WhatsAppWidget \/>/);
+  assert.doesNotMatch(read('src/pages/Home.tsx'), /<AIChat|<WhatsAppWidget|<FloatingButtons/);
+  assert.doesNotMatch(read('src/pages/TransportationPage.tsx'), /<FloatingButtons/);
+  assert.equal(existsSync(join(root, 'public/.htaccess')), false, '.htaccess must not ship');
+  assert.ok(existsSync(join(root, 'public/.well-known/security.txt')));
+  assert.ok(existsSync(join(root, 'functions/_middleware.js')));
+  for (const f of ['src/components/BookingEngine.tsx', 'src/pages/TripPage.tsx', 'public/locales/en/translation.json']) {
+    assert.doesNotMatch(read(f), /Guaranteed Price|Total Guaranteed|Best Price Guaranteed/, f);
+  }
+  assert.doesNotMatch(read('public/_headers'), /script-src 'self' 'unsafe-inline'/);
+  assert.match(read('index.html'), /family=Outfit/);
 });

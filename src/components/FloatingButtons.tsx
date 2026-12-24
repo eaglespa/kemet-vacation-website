@@ -1,10 +1,30 @@
 import { useApp } from '@/context/AppContext';
 import { Phone, ChevronUp } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useLocation } from '@/lib/router';
 
 export default function FloatingButtons() {
   const { setIsChatOpen, setIsWhatsAppOpen } = useApp();
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [formFocused, setFormFocused] = useState(false);
+  const { pathname } = useLocation();
+  // Trip pages have a phone sticky booking bar: sit above it, not on it.
+  const onTrip = pathname.startsWith('/trip/');
+
+  // Never cover form fields on phones: while a field is focused the
+  // floating stack fades out (audit 2026-12-24 design #5).
+  useEffect(() => {
+    const isField = (el: EventTarget | null) =>
+      el instanceof HTMLElement && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName);
+    const onIn = (e: FocusEvent) => { if (isField(e.target)) setFormFocused(true); };
+    const onOut = (e: FocusEvent) => { if (isField(e.target)) setFormFocused(false); };
+    document.addEventListener('focusin', onIn);
+    document.addEventListener('focusout', onOut);
+    return () => {
+      document.removeEventListener('focusin', onIn);
+      document.removeEventListener('focusout', onOut);
+    };
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -19,7 +39,7 @@ export default function FloatingButtons() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-3 safe-bottom">
+    <div className={`fixed right-4 sm:right-6 z-40 flex flex-col gap-3 safe-bottom transition-opacity duration-300 ${onTrip ? 'bottom-28 lg:bottom-6' : 'bottom-6'} ${formFocused ? 'max-md:opacity-0 max-md:pointer-events-none' : ''}`}>
       {/* WhatsApp Button */}
       <div className="relative group">
         <button
@@ -60,7 +80,7 @@ export default function FloatingButtons() {
       {showScrollTop && (
         <button
           onClick={scrollToTop}
-          className="w-12 h-12 glass rounded-full flex items-center justify-center text-ink/70 hover:text-gold hover:bg-white/10 transition-all"
+          className="w-11 h-11 min-w-[44px] min-h-[44px] glass rounded-full flex items-center justify-center text-ink/70 hover:text-gold hover:bg-white/10 transition-all"
           aria-label="Scroll to top"
         >
           <ChevronUp className="w-5 h-5" />

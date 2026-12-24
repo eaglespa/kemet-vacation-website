@@ -26,6 +26,20 @@ export default function BackgroundMusic() {
   const fadeRef = useRef<number | undefined>(undefined);
   const [playing, setPlaying] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [formFocused, setFormFocused] = useState(false);
+  useEffect(() => {
+    const isField = (el: EventTarget | null) =>
+      el instanceof HTMLElement && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) &&
+      window.matchMedia('(max-width: 767px)').matches;
+    const onIn = (e: FocusEvent) => { if (isField(e.target)) setFormFocused(true); };
+    const onOut = (e: FocusEvent) => { if (isField(e.target)) setFormFocused(false); };
+    document.addEventListener('focusin', onIn);
+    document.addEventListener('focusout', onOut);
+    return () => {
+      document.removeEventListener('focusin', onIn);
+      document.removeEventListener('focusout', onOut);
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -173,9 +187,9 @@ export default function BackgroundMusic() {
         aria-pressed={playing}
         title={playing ? 'Pause music' : 'Play music'}
         style={{
-          opacity: visible ? 1 : 0,
+          opacity: visible && !formFocused ? 1 : 0,
           transform: visible ? 'scale(1)' : 'scale(0.7)',
-          pointerEvents: visible ? 'auto' : 'none',
+          pointerEvents: visible && !formFocused ? 'auto' : 'none',
         }}
       >
         {playing ? (

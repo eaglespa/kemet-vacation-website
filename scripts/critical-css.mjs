@@ -44,8 +44,12 @@ if (!match) {
   process.exit(1);
 }
 const href = match[1];
-const loader =
-  `<script>window.__kemetLoadCss=function(){if(window.__kemetCssLoaded)return;` +
+// Loader ships as an external hashed file (not inline) so CSP script-src
+// needs no 'unsafe-inline'. Name carries the CSS hash: /assets/* is cached
+// immutable for a year, so a fixed name would go stale.
+const loaderFile = `kemet-load-css-${href.split('/').pop().replace(/\.css$/, '')}.js`;
+const loaderCode =
+  `window.__kemetLoadCss=function(){if(window.__kemetCssLoaded)return;` +
   `window.__kemetCssLoaded=1;var l=document.createElement('link');l.rel='stylesheet';` +
   `l.crossOrigin='anonymous';l.href='${href}';document.head.appendChild(l);};` +
   // Home: full sheet waits until the intro is done (critical CSS covers
@@ -57,7 +61,9 @@ const loader =
   `addEventListener('scroll',window.__kemetLoadCss,{once:true,passive:true});` +
   `addEventListener('pointerdown',window.__kemetLoadCss,{once:true,passive:true});` +
   `addEventListener('keydown',window.__kemetLoadCss,{once:true});` +
-  `setTimeout(window.__kemetLoadCss,7000);}</script>`;
+  `setTimeout(window.__kemetLoadCss,7000);}`;
+writeFileSync(`dist/assets/${loaderFile}`, loaderCode);
+const loader = `<script src="/assets/${loaderFile}"></script>`;
 html = html.replace(
   sheetRe,
   `<style id="kemet-critical">${critical}</style>\n    ${loader}\n` +

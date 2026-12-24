@@ -52,7 +52,7 @@ export default function BookingEngine({ trip }: { trip: Trip; onClose: () => voi
                 <Calendar className="text-gold w-4 h-4" />
                 {t('booking.selectPreferredDate', 'Select Preferred Date')}
               </h4>
-              <span className="text-xs text-white/50">{t('booking.next14Days', 'Next 14 days')}</span>
+              <span className="text-xs text-white/70">{t('booking.next14Days', 'Next 14 days')}</span>
             </div>
             
             <div className="grid grid-cols-4 gap-2">
@@ -92,21 +92,21 @@ export default function BookingEngine({ trip }: { trip: Trip; onClose: () => voi
             <div className="flex items-center justify-between p-4 rounded-2xl bg-white/[0.04] border border-white/10">
               <div>
                 <span className="text-white font-semibold block text-sm">{t('booking.guestsDesc', 'Guests (Adults & Children)')}</span>
-                <span className="text-xs text-white/40">{t('booking.guestsNotice', 'Includes all tickets & hotel accommodations')}</span>
+                <span className="text-xs text-white/60">{t('booking.guestsNotice', 'Includes all tickets & hotel accommodations')}</span>
               </div>
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={() => setGuests(Math.max(1, guests - 1))}
                   aria-label="Decrease guests"
-                  className="w-9 h-9 rounded-xl border border-white/20 flex items-center justify-center hover:bg-white/10 text-white font-bold text-lg transition-colors"
+                  className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border border-white/20 flex items-center justify-center hover:bg-white/10 text-white font-bold text-lg transition-colors"
                 >-</button>
                 <span className="text-xl font-bold w-6 text-center text-white">{guests}</span>
                 <button
                   type="button"
-                  onClick={() => setGuests(guests + 1)}
+                  onClick={() => setGuests(Math.min(20, guests + 1))}
                   aria-label="Increase guests"
-                  className="w-9 h-9 rounded-xl border border-white/20 flex items-center justify-center hover:bg-white/10 text-white font-bold text-lg transition-colors"
+                  className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border border-white/20 flex items-center justify-center hover:bg-white/10 text-white font-bold text-lg transition-colors"
                 >+</button>
               </div>
             </div>
@@ -123,7 +123,7 @@ export default function BookingEngine({ trip }: { trip: Trip; onClose: () => voi
               </div>
               <div className="w-full h-px bg-gold/20 my-2" />
               <div className="flex justify-between text-base font-bold text-white pt-1">
-                <span>{t('booking.totalGuaranteed', 'Total Guaranteed Price')}</span>
+                <span>{t('booking.totalGuaranteed', 'Estimated total — confirmed on WhatsApp')}</span>
                 <span className="text-gold text-lg">{formatPrice(total)}</span>
               </div>
             </div>
@@ -148,7 +148,7 @@ export default function BookingEngine({ trip }: { trip: Trip; onClose: () => voi
               <p className="text-white/40 uppercase tracking-widest text-[10px]">{t('booking.selectedExp', 'Selected Experience')}</p>
               <p className="text-white font-bold">{trip.title}</p>
               <div className="flex justify-between items-center pt-2 border-t border-white/10 text-white/80">
-                <span>{t('booking.totalAmount', 'Total Amount:')}</span>
+                <span>{t('booking.totalAmount', 'Estimated total:')}</span>
                 <span className="text-gold font-bold text-sm">{formatPrice(total)}</span>
               </div>
             </div>
@@ -172,7 +172,7 @@ export default function BookingEngine({ trip }: { trip: Trip; onClose: () => voi
             href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hi KEMET VACATION! 🇪🇬\n\nI would like to book:\n*${trip.title}*\n\n📅 Date: ${dates[selectedDate || 0].toLocaleDateString(currentLang, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}\n👥 Travelers: ${guests}\n💰 Estimated Price: ${formatPrice(total)}\n\nPlease confirm availability and details!`)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#128C7E] to-[#25D366] text-white font-bold text-sm flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_4px_20px_rgba(37,211,102,0.4)]"
+            className="w-full min-h-[44px] py-3.5 rounded-xl bg-gradient-to-r from-[#0e7a6e] to-[#128C7E] text-white font-bold text-sm flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_4px_20px_rgba(37,211,102,0.4)]"
           >
             <Phone className="w-4 h-4" />
             {t('booking.whatsapp', 'Book Instantly on WhatsApp')}

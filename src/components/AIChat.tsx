@@ -162,7 +162,8 @@ type Msg = {
 const parseGuests = (q: string) => {
   const m = q.match(/(\d{1,2})\s*(guests?|people|persons?|adults?|pax|gäste|gaste|huéspedes|huespedes|invités|invites|ospiti|hóspedes|hospedes|gasten|гостей|гости|ضيوف|أشخاص|gości|gosci|misafir|hostů|hostu|hostí|hosti|hostia|svečių|sveciu|svečiai|sveciai|vendég|vendeg|oaspeți|oaspeti|гости|gosti|επισκέπτες|gæster|gaester|gäster|gaster|gjester|vierasta|svečių|sveciu|मेहमान|tamu|ゲスト|қонақ|명|khách|人)/i)
     || q.match(/(?:for|für|fur|para|pour|per|voor|для|لـ|dla|için|icin|pro|számára|pentru|за|για|til|för|for|varten|dėl|del|के लिए|untuk|名|үшін|cho|位)\s*(\d{1,2})\b/i);
-  return m ? Number(m[1]) : undefined;
+  const n = m ? Number(m[1]) : 0;
+  return n >= 1 ? Math.min(20, n) : undefined; // guests bounded 1-20
 };
 const parseDate = (q: string) => {
   const iso = q.match(/\b(20\d{2}-\d{2}-\d{2})\b/);
@@ -425,7 +426,7 @@ export default function AIChat() {
       if (field === 'date' && !current.date) current.date = q;
       if (field === 'guests' && !current.guests) {
         const num = q.match(/\d{1,2}/);
-        if (num) current.guests = Number(num[0]);
+        if (num && Number(num[0]) >= 1) current.guests = Math.min(20, Number(num[0]));
       }
       if (field === 'hotel' && !current.hotel) current.hotel = q;
       setLead(current);

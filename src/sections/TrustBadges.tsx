@@ -7,8 +7,8 @@ const badges = [
     icon: ShieldCheck,
     title: 'Secure HTTPS Booking',
     desc: 'Encrypted connection',
-    gradient: 'from-cyan-500 to-blue-600',
-    shadow: 'shadow-cyan-500/20'
+    gradient: 'from-[#0f2847] to-[#1b3a5f]',
+    shadow: 'shadow-amber-500/20'
   },
   {
     icon: Clock,
@@ -21,15 +21,15 @@ const badges = [
     icon: Award,
     title: 'Egypt Specialists',
     desc: 'Hurghada-based team',
-    gradient: 'from-emerald-500 to-teal-600',
-    shadow: 'shadow-emerald-500/20'
+    gradient: 'from-[#14365e] to-[#0f2847]',
+    shadow: 'shadow-amber-500/20'
   },
   {
     icon: CreditCard,
     title: 'Price Confirmed First',
     desc: 'Availability checked on WhatsApp',
-    gradient: 'from-purple-500 to-indigo-600',
-    shadow: 'shadow-purple-500/20'
+    gradient: 'from-amber-600 to-yellow-600',
+    shadow: 'shadow-amber-500/20'
   }
 ];
 
@@ -62,13 +62,13 @@ const TrustBadges = memo(function TrustBadges() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
                 whileHover={{ y: -5, scale: 1.02 }}
-                className="group relative rounded-3xl p-6 bg-white/15 hover:bg-white/25 backdrop-blur-2xl border border-white/25 hover:border-cyan-400/50 shadow-xl transition-all duration-300 flex items-center gap-4 cursor-pointer overflow-hidden"
+                className="group relative rounded-3xl p-6 bg-white/15 hover:bg-white/25 backdrop-blur-2xl border border-white/25 hover:border-amber-400/50 shadow-xl transition-all duration-300 flex items-center gap-4 cursor-pointer overflow-hidden"
               >
                 <div className={`w-13 h-13 rounded-2xl bg-gradient-to-r ${badge.gradient} p-3 flex items-center justify-center shrink-0 shadow-lg ${badge.shadow} group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300`}>
                   <Icon className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h4 className="text-white font-bold text-sm mb-1 group-hover:text-cyan-200 transition-colors drop-shadow-sm">
+                  <h4 className="text-white font-bold text-sm mb-1 group-hover:text-amber-200 transition-colors drop-shadow-sm">
                     {badge.title}
                   </h4>
                   <p className="text-slate-200 text-xs font-medium">
@@ -94,7 +94,7 @@ const TrustBadges = memo(function TrustBadges() {
                 key={pIdx} 
                 className="group flex flex-col items-center px-5 py-2.5 rounded-2xl bg-white/10 border border-white/20 hover:border-amber-400/60 hover:bg-white/20 backdrop-blur-md transition-all duration-300 hover:scale-105 cursor-pointer shadow-md"
               >
-                <span className="text-base sm:text-lg font-black text-white group-hover:text-cyan-200 transition-colors drop-shadow-sm">
+                <span className="text-base sm:text-lg font-black text-white group-hover:text-amber-200 transition-colors drop-shadow-sm">
                   {partner.name}
                 </span>
                 <span className="text-[10px] text-amber-300 font-bold mt-0.5">

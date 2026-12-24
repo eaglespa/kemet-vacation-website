@@ -1,0 +1,4 @@
+Contact: https://wa.me/201131312402
+Expires: 2027-12-24T00:00:00.000Z
+Preferred-Languages: en, ar
+Canonical: https://kemetvacation.com/.well-known/security.txt

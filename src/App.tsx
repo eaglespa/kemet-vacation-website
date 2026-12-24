@@ -20,6 +20,12 @@ const CookieConsent = lazy(() => import('@/components/CookieConsent'));
 const PushPermission = lazy(() => import('@/components/PushPermission'));
 const SpotlightSearch = lazy(() => import('@/components/SpotlightSearch'));
 const BackgroundMusic = lazy(() => import('@/components/BackgroundMusic'));
+// RAM + WhatsApp widgets mount in the App layout (site-wide), NOT only on
+// Home: their open-state/buttons are global, so mounting only in Home left
+// dead buttons on trip/city/transportation pages (audit 2026-12-24 C1).
+const AIChat = lazy(() => import('@/components/AIChat'));
+const WhatsAppWidget = lazy(() => import('@/components/WhatsAppWidget'));
+const FloatingButtons = lazy(() => import('@/components/FloatingButtons'));
 
 function GlobalAppFeatures() {
   const { isSearchOpen, setIsSearchOpen } = useApp();
@@ -28,6 +34,46 @@ function GlobalAppFeatures() {
     <Suspense fallback={null}>
       <SpotlightSearch isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </Suspense>
+  );
+}
+
+// Site-wide RAM concierge + WhatsApp widget + floating buttons. Widget JS
+// loads on first interaction (or immediately when a button opens one), so
+// it never competes with first paint / LCP on any route.
+function GlobalWidgets() {
+  const { isChatOpen, isWhatsAppOpen } = useApp();
+  const [chatReady, setChatReady] = useState(false);
+  useEffect(() => {
+    if (chatReady) return;
+    let idleId: number | undefined;
+    const arm = () => {
+      if ('requestIdleCallback' in window) {
+        idleId = window.requestIdleCallback(() => setChatReady(true), { timeout: 3000 });
+      } else {
+        setChatReady(true);
+      }
+    };
+    const events: (keyof WindowEventMap)[] = ['pointerdown', 'keydown', 'touchstart'];
+    events.forEach((e) => window.addEventListener(e, arm, { once: true, passive: true }));
+    const timer = setTimeout(arm, 15000);
+    return () => {
+      events.forEach((e) => window.removeEventListener(e, arm));
+      clearTimeout(timer);
+      if (idleId !== undefined && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
+    };
+  }, [chatReady]);
+  return (
+    <>
+      <Suspense fallback={null}>
+        <FloatingButtons />
+      </Suspense>
+      {(chatReady || isChatOpen || isWhatsAppOpen) && (
+        <Suspense fallback={null}>
+          <AIChat />
+          <WhatsAppWidget />
+        </Suspense>
+      )}
+    </>
   );
 }
 
@@ -195,6 +241,9 @@ export default function App() {
 
         {/* Spotlight Search mounts on demand when opened */}
         <GlobalAppFeatures />
+
+        {/* RAM + WhatsApp + floating buttons: every page, once */}
+        <GlobalWidgets />
       </AppProvider>
     </ErrorBoundary>
     </MotionConfig>

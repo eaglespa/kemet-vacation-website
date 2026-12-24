@@ -7,6 +7,8 @@ import { withCardDetail } from '@/data/tripsCardDetail';
 // Trip page needs long descriptions/galleries: detail chunk loads with
 // this route only, never with the home page.
 const trips = tripsCore.map((t) => withTripDetail(withCardDetail(t)));
+// HOT badge max 6 catalogue-wide (same set as Trips/CityPage).
+const HOT_IDS = new Set(tripsCore.filter((t) => t.hot).slice(0, 6).map((t) => t.id));
 import { localizeTrip, tripUiText } from '@/data/localizedContent';
 import { useLocalized } from '@/hooks/useLocalized';
 import { 
@@ -142,8 +144,8 @@ export default function TripPage() {
                     <span>{trip.duration}</span>
                   </div>
 
-                  {trip.hot && (
-                    <span className="flex items-center gap-1 px-3 py-1 rounded-full bg-red-500/15 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider">
+                  {HOT_IDS.has(trip.id) && (
+                    <span className="flex items-center gap-1 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
                       <Zap className="w-3.5 h-3.5 fill-current" />
                       {t('trips.hot') || 'Best Seller'}
                     </span>
@@ -359,7 +361,7 @@ export default function TripPage() {
 
                 {/* VIP Travel Concierge Note */}
                 <div className="p-4 sm:p-5 rounded-2xl bg-cyan-950/30 border border-cyan-500/20 flex items-start gap-4">
-                  <Info className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
+                  <Info className="w-5 h-5 text-gold shrink-0 mt-0.5" />
                   <div>
                     <h5 className="text-sm font-bold text-cyan-300 mb-1">{tripUiText(language, 'vipTitle')}</h5>
                     <p className="text-xs text-white/70 leading-relaxed">
@@ -401,7 +403,7 @@ export default function TripPage() {
                   <div className="flex items-end justify-between mb-4">
                     <div>
                       <span className="text-[11px] font-bold uppercase tracking-widest text-gold/80 block mb-1">
-                        {t('trip.priceGuarantee') || 'Guaranteed Price'}
+                        {t('trip.priceGuarantee') || 'Estimated price — confirmed on WhatsApp'}
                       </span>
                       <div className="flex items-baseline gap-2">
                         <span className="text-4xl font-black text-white tracking-tight">
@@ -419,7 +421,7 @@ export default function TripPage() {
                       <span>{tripUiText(language, 'noHidden')}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Clock className="w-4 h-4 text-cyan-400" />
+                      <Clock className="w-4 h-4 text-gold" />
                       <span>{tripUiText(language, 'instantWA')}</span>
                     </div>
                   </div>

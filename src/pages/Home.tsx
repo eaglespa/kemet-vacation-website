@@ -1,10 +1,8 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import Navigation from '@/components/Navigation';
 import Hero from '@/sections/Hero';
-import FloatingButtons from '@/components/FloatingButtons';
 import ScrollProgress from '@/components/ScrollProgress';
 import DeferredSection from '@/components/DeferredSection';
-import { useApp } from '@/context/AppContext';
 import { useSEO } from '@/hooks/useSEO';
 
 // Below-fold sections are code-split AND mount only when they approach the
@@ -24,8 +22,6 @@ const FAQ = lazy(() => import('@/sections/FAQ'));
 const Blog = lazy(() => import('@/sections/Blog'));
 const Footer = lazy(() => import('@/sections/Footer'));
 const GoogleReviews = lazy(() => import('@/sections/GoogleReviews'));
-const AIChat = lazy(() => import('@/components/AIChat'));
-const WhatsAppWidget = lazy(() => import('@/components/WhatsAppWidget'));
 const CustomCursor = lazy(() => import('@/components/CustomCursor'));
 
 export default function Home() {
@@ -52,31 +48,6 @@ export default function Home() {
       clearTimeout(fallback);
     };
   }, [introFading]);
-  const { isChatOpen, isWhatsAppOpen } = useApp();
-  // RAM chat / WhatsApp widget render nothing while closed, so their JS
-  // loads on first interaction (or immediately when opened), never vs LCP.
-  const [chatReady, setChatReady] = useState(false);
-  useEffect(() => {
-    if (chatReady) return;
-    let idleId: number | undefined;
-    const arm = () => {
-      if ('requestIdleCallback' in window) {
-        idleId = window.requestIdleCallback(() => setChatReady(true), { timeout: 3000 });
-      } else {
-        setChatReady(true);
-      }
-    };
-    const events: (keyof WindowEventMap)[] = ['pointerdown', 'keydown', 'touchstart'];
-    events.forEach((e) => window.addEventListener(e, arm, { once: true, passive: true }));
-    // Long-idle fallback so the widgets are warm for readers who never tap.
-    const timer = setTimeout(arm, 15000);
-    return () => {
-      events.forEach((e) => window.removeEventListener(e, arm));
-      clearTimeout(timer);
-      if (idleId !== undefined && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
-    };
-  }, [chatReady]);
-
   // Custom cursor is desktop-only decoration (hidden below lg): only load
   // its code on fine-pointer large screens.
   const [cursorReady] = useState(
@@ -180,14 +151,7 @@ export default function Home() {
         </DeferredSection>
       </main>
 
-      <FloatingButtons />
-
-      {(chatReady || isChatOpen || isWhatsAppOpen) && (
-        <Suspense fallback={null}>
-          <AIChat />
-          <WhatsAppWidget />
-        </Suspense>
-      )}
+      {/* RAM/WhatsApp/floating buttons mount site-wide in App layout */}
       </div>
     </>
   );

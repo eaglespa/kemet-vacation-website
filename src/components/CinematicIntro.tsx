@@ -77,6 +77,8 @@ export default function CinematicIntro({ onFinish }: Props) {
         }
         @keyframes ci-fadein { from { opacity: 0; } to { opacity: 1; } }
         .ci-img { animation: ci-zoom 4.0s ease-out forwards, ci-fadein 0.9s ease-out both; }
+        .ci-zoom-soft { animation: ci-zoom-soft 4.0s ease-out forwards, ci-fadein 0.9s ease-out both; }
+        @keyframes ci-zoom-soft { from { transform: scale(0.985); } to { transform: scale(1.0); } }
         .ci-bar { height: 50%; will-change: transform; animation: ci-bar 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         .ci-sweep { animation: ci-sweep 2.6s ease-in-out 0.7s both; }
         .ci-sweep-late { animation: ci-sweep 2.4s ease-in-out 1.9s both; }
@@ -87,6 +89,21 @@ export default function CinematicIntro({ onFinish }: Props) {
         }
       `}</style>
 
+      {/* Blurred backdrop fills the frame (phone especially) while the
+          brand image itself is contained — KEMET VACATION is never
+          cropped on desktop or phone (audit 2026-12-24 design #2). */}
+      <img
+        src="/intro.webp"
+        srcSet="/intro-640.webp 640w, /intro-960.webp 960w, /intro.webp 1600w"
+        sizes="100vw"
+        alt=""
+        aria-hidden="true"
+        width={1775}
+        height={912}
+        decoding="sync"
+        className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-2xl"
+      />
+      <div className="absolute inset-0 bg-black/45" />
       <img
         src="/intro.webp"
         srcSet="/intro-640.webp 640w, /intro-960.webp 960w, /intro.webp 1600w"
@@ -96,7 +113,7 @@ export default function CinematicIntro({ onFinish }: Props) {
         width={1775}
         height={912}
         decoding="sync"
-        className="ci-img absolute inset-0 h-full w-full bg-black object-cover portrait:object-contain"
+        className="ci-zoom-soft absolute inset-0 h-full w-full object-contain"
       />
 
       <div className="ci-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-amber-200/35 to-transparent blur-md" />
@@ -128,7 +145,7 @@ export default function CinematicIntro({ onFinish }: Props) {
         type="button"
         onClick={playSound}
         aria-label="Play intro sound"
-        className="absolute bottom-[9vh] left-5 z-20 rounded-full border border-amber-300/40 bg-black/55 px-4 py-2 text-xs font-semibold tracking-[0.18em] text-amber-100 backdrop-blur transition hover:bg-black/80"
+        className="absolute bottom-[9vh] left-5 z-20 min-h-[44px] rounded-full border border-amber-300/40 bg-black/55 px-4 py-2 text-xs font-semibold tracking-[0.18em] text-amber-100 backdrop-blur transition hover:bg-black/80"
       >
         {soundOn ? '♪ SOUND ON' : '🔊 SOUND'}
       </button>
@@ -137,7 +154,7 @@ export default function CinematicIntro({ onFinish }: Props) {
         data-intro-skip="true"
         onClick={onFinish}
         aria-label="Skip intro"
-        className="absolute bottom-[9vh] right-5 z-20 rounded-full border border-amber-300/40 bg-black/55 px-4 py-2 text-xs font-semibold tracking-[0.18em] text-amber-100 backdrop-blur transition hover:bg-black/80"
+        className="absolute bottom-[9vh] right-5 z-20 min-h-[44px] rounded-full border border-amber-300/40 bg-black/55 px-4 py-2 text-xs font-semibold tracking-[0.18em] text-amber-100 backdrop-blur transition hover:bg-black/80"
       >
         SKIP ›
       </button>

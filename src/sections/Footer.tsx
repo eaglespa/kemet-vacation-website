@@ -348,11 +348,11 @@ export default function Footer() {
                   DESIGNED BY ROMERO'S STUDIOS
                 </m.span>
                 <span className="text-xs tracking-widest font-bold transition-all duration-300 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 absolute text-white/90 text-center whitespace-nowrap drop-shadow-[0_0_10px_rgba(255,255,255,0.9)]">
-                  +20 113 131 2402 • +20 113 131 2402
+                  +20 113 131 2402
                 </span>
                 {/* Invisible spacer to maintain correct width so layout doesn't shift */}
                 <span className="text-xs tracking-widest font-bold invisible pointer-events-none whitespace-nowrap">
-                  +20 113 131 2402 • +20 113 131 2402
+                  +20 113 131 2402
                 </span>
               </m.div>
             </div>

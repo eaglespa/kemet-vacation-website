@@ -4,7 +4,6 @@ import { useTranslation } from '@/i18n';
 import { supportedLngs } from '@/i18n';
 import Navigation from '@/components/Navigation';
 import Footer from '@/sections/Footer';
-import FloatingButtons from '@/components/FloatingButtons';
 import CustomCursor from '@/components/CustomCursor';
 import ScrollProgress from '@/components/ScrollProgress';
 import { transportationRoutes } from '@/data/transportation';
@@ -139,7 +138,7 @@ ${dateStr}
 🔄 *Trip Type*
 ${tripLabel}
 
-💰 *Total Price*
+💰 *Estimated total (confirmed on WhatsApp)*
 ${priceLine}
 
 ━━━━━━━━━━━━━━━━━━━
@@ -304,13 +303,13 @@ Thank you! I look forward to your confirmation. 🙏`;
                           <div className="grid grid-cols-2 gap-2 bg-white/5 p-1 rounded-xl border border-white/10">
                             <button
                               onClick={() => setTripType('one_way')}
-                              className={`py-2.5 rounded-lg text-sm font-medium transition-all ${tripType === 'one_way' ? 'bg-gold text-white shadow-md' : 'text-white/60 hover:text-white'}`}
+                              className={`min-h-[44px] py-2.5 rounded-lg text-sm font-medium transition-all ${tripType === 'one_way' ? 'bg-gold text-slate-950 font-bold shadow-md' : 'text-white/60 hover:text-white'}`}
                             >
                               One Way
                             </button>
                             <button
                               onClick={() => setTripType('round_trip')}
-                              className={`py-2.5 rounded-lg text-sm font-medium transition-all ${tripType === 'round_trip' ? 'bg-gold text-white shadow-md' : 'text-white/60 hover:text-white'}`}
+                              className={`min-h-[44px] py-2.5 rounded-lg text-sm font-medium transition-all ${tripType === 'round_trip' ? 'bg-gold text-white shadow-md' : 'text-white/60 hover:text-white'}`}
                             >
                               Round Trip
                             </button>
@@ -448,11 +447,11 @@ Thank you! I look forward to your confirmation. 🙏`;
                         <div className="pt-6 mt-6 border-t border-white/10">
                           <div className="flex items-end justify-between mb-6">
                             <div>
-                              <p className="text-white/60 text-sm font-semibold mb-1">Total Price</p>
+                              <p className="text-white/70 text-sm font-semibold mb-1">Estimated total — confirmed on WhatsApp</p>
                               {discountPercent > 0 ? (
                                 <div className="flex flex-col">
                                   <p className="text-2xl text-white/40 line-through decoration-red-400">€{originalPrice}</p>
-                                  <p className="text-4xl font-black text-green-400 drop-shadow-md -mt-1">{totalPrice}</p>
+                                  <p className="text-4xl font-black text-gold drop-shadow-md -mt-1">{totalPrice}</p>
                                   <span className="inline-flex items-center gap-1 mt-1 px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-sm font-bold w-fit">
                                     🎉 -{discountPercent}% discount
                                   </span>
@@ -528,7 +527,6 @@ Thank you! I look forward to your confirmation. 🙏`;
           </div>
         )}
 
-        <FloatingButtons />
       </div>
     </>
   );
