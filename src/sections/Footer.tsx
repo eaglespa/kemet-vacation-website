@@ -2,7 +2,14 @@ import { PHONE_DISPLAY, TEL_HREF, waLink } from '@/lib/contact';
 import { m } from 'framer-motion';
 import { Link, useNavigate } from '@/lib/router';
 import { useApp } from '@/context/AppContext';
-import { Phone, MapPin, Instagram, Facebook, Youtube, ChevronRight, CheckCircle2, Shield } from 'lucide-react';
+import { Phone, MapPin, Instagram, Facebook, Youtube, ChevronRight, CheckCircle2, Shield, MessageCircle } from 'lucide-react';
+
+// Designer credit numbers (ROMERO'S STUDIOS) — separate from the KEMET
+// VACATION booking WhatsApp in src/lib/contact.ts, which stays unchanged.
+const designerNumbers = [
+  { display: '+20 120 303 1230', e164: '+201203031230', wa: '201203031230' },
+  { display: '+20 113 361 9446', e164: '+201133619446', wa: '201133619446' },
+];
 
 const socialLinks = [
   {
@@ -327,17 +334,16 @@ export default function Footer() {
                 © 2026 KEMET VACATION. {t('footer.rights') || 'All rights reserved.'}
               </p>
 
-              {/* Designer credit with flip reveal */}
-              <m.div
-                whileHover={{ scale: 1.05 }}
-                className="group relative inline-flex items-center justify-center cursor-pointer px-4 py-1.5 rounded-full"
+              {/* Designer credit + designer numbers (not the booking number) */}
+              <div
+                className="inline-flex max-w-full flex-col items-center justify-center gap-1 px-5 py-2.5 rounded-3xl sm:rounded-full text-center"
                 style={{
                   border: '1px solid rgba(212,175,55,0.25)',
                   background: 'rgba(212,175,55,0.05)',
                 }}
               >
-                <m.span
-                  className="text-xs tracking-widest font-bold transition-all duration-300 group-hover:opacity-0 group-hover:scale-95 absolute text-center whitespace-nowrap"
+                <span
+                  className="text-[11px] sm:text-xs tracking-[0.18em] font-bold"
                   style={{
                     background: 'linear-gradient(135deg, #D4AF37, #FFD700)',
                     WebkitBackgroundClip: 'text',
@@ -347,15 +353,32 @@ export default function Footer() {
                   }}
                 >
                   DESIGNED BY ROMERO'S STUDIOS
-                </m.span>
-                <span className="text-xs tracking-widest font-bold transition-all duration-300 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 absolute text-white/90 text-center whitespace-nowrap drop-shadow-[0_0_10px_rgba(255,255,255,0.9)]">
-                  {PHONE_DISPLAY}
                 </span>
-                {/* Invisible spacer to maintain correct width so layout doesn't shift */}
-                <span className="text-xs tracking-widest font-bold invisible pointer-events-none whitespace-nowrap">
-                  {PHONE_DISPLAY}
+                <span className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+                  {designerNumbers.map((n) => (
+                    <span key={n.wa} className="inline-flex items-center gap-1.5">
+                      <a
+                        href={`tel:${n.e164}`}
+                        aria-label={`Call the designer, Romero's Studios, on ${n.display}`}
+                        className="text-xs sm:text-sm font-semibold tracking-wide text-white/85 hover:text-gold transition-colors"
+                        dir="ltr"
+                      >
+                        {n.display}
+                      </a>
+                      <a
+                        href={`https://wa.me/${n.wa}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`WhatsApp the designer, Romero's Studios, on ${n.display}`}
+                        className="inline-flex items-center justify-center w-6 h-6 rounded-full text-[#25D366] hover:scale-110 transition-transform"
+                        style={{ background: 'rgba(37,211,102,0.12)', border: '1px solid rgba(37,211,102,0.35)' }}
+                      >
+                        <MessageCircle className="w-3.5 h-3.5" />
+                      </a>
+                    </span>
+                  ))}
                 </span>
-              </m.div>
+              </div>
             </div>
 
             <div className="flex gap-6">

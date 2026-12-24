@@ -64,8 +64,17 @@ test('WhatsApp booking always uses +201131312402 and hello@ stays removed', () =
     for (const m of text.matchAll(/wa\.me\/(\d+)/g)) assert.equal(m[1], '201131312402', `${f} wa.me number`);
     for (const m of text.matchAll(/tel:\+(\d+)/g)) assert.equal(m[1], '201131312402', `${f} tel number`);
     assert.doesNotMatch(text, /hello@kemetvacation\.com/, `${f} hello@ must stay removed`);
-    assert.doesNotMatch(text, /201065206833|201203031230/, `${f} old/other-project number`);
+    assert.doesNotMatch(text, /201065206833/, `${f} old/other-project number`);
+    // Designer credit numbers (ROMERO order 2026-12-24) live ONLY in the
+    // footer "DESIGNED BY ROMERO'S STUDIOS" credit — never as booking contact.
+    if (f !== 'src/sections/Footer.tsx') {
+      assert.doesNotMatch(text, /201203031230|201133619446/, `${f} designer number outside footer credit`);
+    }
   }
+  const footer = read('src/sections/Footer.tsx');
+  assert.match(footer, /DESIGNED BY ROMERO'S STUDIOS/);
+  assert.match(footer, /\+201203031230/);
+  assert.match(footer, /\+201133619446/);
   assert.match(read('src/data/trips.ts'), /whatsappNumbers = \[\s*"\+201131312402"\s*\]/);
 });
 
