@@ -1,7 +1,7 @@
 import Navigation from '@/components/Navigation';
 import Footer from '@/sections/Footer';
 import { Shield } from 'lucide-react';
-import { Helmet } from '@/lib/head';
+import { Helmet, OG_IMAGE } from '@/lib/head';
 import { useTranslation } from '@/i18n';
 import { supportedLngs } from '@/i18n';
 import { legalText } from '@/data/localizedContent';
@@ -24,7 +24,7 @@ export default function PrivacyPolicy() {
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="KEMET VACATION" />
         <meta property="og:url" content="https://kemetvacation.com/privacy" />
-        <meta property="og:image" content="https://kemetvacation.com/logo.jpg" />
+        <meta property="og:image" content={OG_IMAGE} />
         <link rel="canonical" href="https://kemetvacation.com/privacy" />
         {supportedLngs.filter(l => l !== lang && l !== 'he').map(l => (
           <link key={l} rel="alternate" hrefLang={l} href={`https://kemetvacation.com/privacy?lang=${l}`} />

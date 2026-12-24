@@ -1,5 +1,6 @@
+import { PHONE_E164 } from '../lib/contact';
 import { useEffect } from 'react';
-import { setAlternate, setCanonical, setJsonLd, setMeta, setTitle } from '../lib/head';
+import { setAlternate, setCanonical, setJsonLd, setMeta, setTitle, OG_IMAGE } from '../lib/head';
 import { useTranslation } from '@/i18n';
 import { supportedLngs } from '../i18n';
 import type { Trip } from '../data/trips';
@@ -44,7 +45,7 @@ export function useSEO(cityName?: string, trip?: Trip) {
   const ogLocale = ogLocales[languageCode] || languageCode;
   const ogImage = trip
     ? `https://kemetvacation.com${ogImagePath(trip.image)}`
-    : 'https://kemetvacation.com/logo.jpg';
+    : OG_IMAGE;
 
   // Dynamic Google JSON-LD Structured Data
   const jsonLdData: any[] = [];
@@ -58,10 +59,10 @@ export function useSEO(cityName?: string, trip?: Trip) {
     "alternateName": "Kemet Vacation Egypt Tours",
     "url": "https://kemetvacation.com/",
     "logo": "https://kemetvacation.com/logo.png",
-    "image": "https://kemetvacation.com/logo.jpg",
+    "image": OG_IMAGE,
     "description": description,
     "inLanguage": languageCode,
-    "telephone": "+201131312402",
+    "telephone": PHONE_E164,
     "priceRange": "$$",
     "address": {
       "@type": "PostalAddress",

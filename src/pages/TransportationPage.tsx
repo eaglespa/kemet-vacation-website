@@ -1,19 +1,16 @@
+import { PHONE_E164, waLink } from '@/lib/contact';
 import { useState, useMemo, useEffect } from 'react';
-import { Helmet } from '@/lib/head';
-import { useTranslation } from '@/i18n';
+import { Helmet, OG_IMAGE } from '@/lib/head';
 import { supportedLngs } from '@/i18n';
 import Navigation from '@/components/Navigation';
 import Footer from '@/sections/Footer';
 import CustomCursor from '@/components/CustomCursor';
 import ScrollProgress from '@/components/ScrollProgress';
 import { transportationRoutes } from '@/data/transportation';
-import { whatsappNumbers } from '@/data/tripsMeta';
 import { Car, MapPin, ShieldCheck, Clock, Phone, ArrowRight, RefreshCw, Calendar } from 'lucide-react';
 import { m } from 'framer-motion';
 
 export default function TransportationPage() {
-  const { i18n } = useTranslation();
-  const lang = i18n.language?.split('-')[0] || 'en';
   const baseUrl = 'https://kemetvacation.com/transportation';
   // Form State
   const [departure, setDeparture] = useState('');
@@ -144,9 +141,7 @@ ${priceLine}
 ━━━━━━━━━━━━━━━━━━━
 
 Thank you! I look forward to your confirmation. 🙏`;
-    const encodedText = encodeURIComponent(message);
-    const whatsappNumber = whatsappNumbers[0].replace(/\D/g, '');
-    window.open(`https://wa.me/${whatsappNumber}?text=${encodedText}`, '_blank');
+    window.open(waLink(message), '_blank', 'noopener,noreferrer');
   };
 
   const transportSchema = {
@@ -157,9 +152,9 @@ Thank you! I look forward to your confirmation. 🙏`;
     "provider": {
       "@type": "TravelAgency",
       "name": "KEMET VACATION",
-      "telephone": "+201131312402",
+      "telephone": PHONE_E164,
       "url": "https://kemetvacation.com",
-      "image": "https://kemetvacation.com/logo.jpg"
+      "image": OG_IMAGE
     },
     "areaServed": [
       { "@type": "City", "name": "Hurghada" },
@@ -185,11 +180,11 @@ Thank you! I look forward to your confirmation. 🙏`;
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="KEMET VACATION" />
         <meta property="og:url" content={baseUrl} />
-        <meta property="og:image" content="https://kemetvacation.com/logo.jpg" />
+        <meta property="og:image" content={OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Private Airport Transfers & Luxury Fleet | KEMET VACATION" />
         <meta name="twitter:description" content="Book private chauffeured transfers across Egypt." />
-        <meta name="twitter:image" content="https://kemetvacation.com/logo.jpg" />
+        <meta name="twitter:image" content={OG_IMAGE} />
         {supportedLngs.map(l => (
           <link key={l} rel="alternate" hrefLang={l} href={`${baseUrl}?lang=${l}`} />
         ))}

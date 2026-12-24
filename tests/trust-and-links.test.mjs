@@ -126,7 +126,10 @@ test('referenced local images exist in public/', () => {
   for (const text of [...Object.values(srcText), read('index.html')]) {
     for (const m of text.matchAll(/["'`](\/(?:images\/[^"'`$]+|[^"'`$/]+\.(?:webp|jpg|png|svg)))["'`]/g)) refs.add(m[1]);
   }
-  assert.ok(refs.size > 100);
+  // Wave 2 dedupe: 212 image files (151 exact duplicates) collapsed to
+  // one canonical file per photo, so distinct refs drop below 100 while
+  // every referenced image must still exist (asserted below).
+  assert.ok(refs.size > 40, `expected >40 image refs, got ${refs.size}`);
   // srcSet attributes capture as one string: split into candidate URLs.
   const expanded = new Set();
   for (const ref of refs) {
@@ -156,7 +159,8 @@ test('security headers are complete and consistent across hosts', () => {
   ];
   const cspParts = ["default-src 'self'", "object-src 'none'", "frame-ancestors 'self'",
     "base-uri 'self'", 'upgrade-insecure-requests', 'https://marine-api.open-meteo.com'];
-  for (const f of ['public/_headers', 'netlify.toml']) {
+  // Cloudflare is the only host; netlify.toml was dead config (wave 2).
+  for (const f of ['public/_headers']) {
     const text = read(f);
     for (const h of required) assert.ok(text.includes(h), `${f} missing ${h}`);
     for (const part of cspParts) assert.ok(text.includes(part), `${f} CSP missing ${part}`);
@@ -240,4 +244,30 @@ test('wave1: RAM/WhatsApp mount site-wide, honest price wording, dotfiles 404', 
   }
   assert.doesNotMatch(read('public/_headers'), /script-src 'self' 'unsafe-inline'/);
   assert.match(read('index.html'), /family=Outfit/);
+});
+
+test('wave 2 ponytail: no fake push, one phone constant, dead code stays dead', () => {
+  // Fake push feature deleted; service worker is a self-unregistering
+  // kill-switch with no invented offer.
+  assert.equal(existsSync(join(root, 'src/components/PushPermission.tsx')), false);
+  assert.equal(existsSync(join(root, 'src/components/LoadingScreen.tsx')), false);
+  assert.equal(existsSync(join(root, 'netlify.toml')), false);
+  const sw = read('public/sw.js');
+  assert.doesNotMatch(sw, /Flash Deal|showNotification|addEventListener\('push'/);
+  assert.match(sw, /registration\.unregister/);
+  assert.doesNotMatch(read('public/js/sw-register.js'), /serviceWorker\.register/);
+  assert.doesNotMatch(allSrc, /PushPermission|Flash Deal/);
+  // One phone constant for code; trips.ts data copy must match it exactly.
+  const contact = read('src/lib/contact.ts');
+  assert.match(contact, /PHONE_DISPLAY = '\+20 113 131 2402'/);
+  assert.match(contact, /WA_NUMBER = '201131312402'/);
+  for (const [file, text] of Object.entries(srcText)) {
+    if (file.startsWith('src/data/') || file === 'src/lib/contact.ts') continue;
+    assert.doesNotMatch(text, /201131312402|113 131 2402/, `${file} hard-codes the phone; use src/lib/contact.ts`);
+  }
+  // Generated files are gitignored, not committed source.
+  const ignore = read('.gitignore');
+  for (const f of ['src/data/tripsCore.ts', 'public/ram-knowledge.json']) {
+    assert.ok(ignore.includes(f), `.gitignore must cover generated ${f}`);
+  }
 });

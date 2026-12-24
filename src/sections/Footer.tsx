@@ -1,3 +1,4 @@
+import { PHONE_DISPLAY, TEL_HREF } from '@/lib/contact';
 import { m } from 'framer-motion';
 import { Link, useNavigate } from '@/lib/router';
 import { useApp } from '@/context/AppContext';
@@ -307,8 +308,8 @@ export default function Footer() {
                 >
                   <Phone className="w-4 h-4 text-gold" />
                 </m.div>
-                <a href="tel:+201131312402" className="text-white/40 hover:text-gold text-sm transition-colors">
-                  +20 113 131 2402
+                <a href={TEL_HREF} className="text-white/40 hover:text-gold text-sm transition-colors">
+                  {PHONE_DISPLAY}
                 </a>
               </li>            </ul>
           </div>
@@ -348,11 +349,11 @@ export default function Footer() {
                   DESIGNED BY ROMERO'S STUDIOS
                 </m.span>
                 <span className="text-xs tracking-widest font-bold transition-all duration-300 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 absolute text-white/90 text-center whitespace-nowrap drop-shadow-[0_0_10px_rgba(255,255,255,0.9)]">
-                  +20 113 131 2402
+                  {PHONE_DISPLAY}
                 </span>
                 {/* Invisible spacer to maintain correct width so layout doesn't shift */}
                 <span className="text-xs tracking-widest font-bold invisible pointer-events-none whitespace-nowrap">
-                  +20 113 131 2402
+                  {PHONE_DISPLAY}
                 </span>
               </m.div>
             </div>

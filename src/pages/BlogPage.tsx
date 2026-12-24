@@ -1,9 +1,10 @@
+import { PHONE_DISPLAY, WA_HREF } from '@/lib/contact';
 import { imageSrcSet } from '@/lib/images';
 import Navigation from '@/components/Navigation';
 import Footer from '@/sections/Footer';
 import { blogPosts } from '@/data/tripsMeta';
 import { Calendar, ArrowLeft, BookOpen } from 'lucide-react';
-import { Helmet } from '@/lib/head';
+import { Helmet, OG_IMAGE } from '@/lib/head';
 import { Link, useParams } from '@/lib/router';
 
 export function slugifyBlogTitle(title: string) {
@@ -32,7 +33,7 @@ export default function BlogPage() {
       publisher: {
         '@type': 'Organization',
         name: 'KEMET VACATION',
-        logo: { '@type': 'ImageObject', url: 'https://kemetvacation.com/logo.jpg' },
+        logo: { '@type': 'ImageObject', url: OG_IMAGE },
       },
       mainEntityOfPage: postUrl,
     };
@@ -131,7 +132,7 @@ export default function BlogPage() {
                   {(activePost as any).related.map(([href, label]: string[]) => <Link key={href} to={href} className="text-sm font-semibold text-gold hover:underline">{label}</Link>)}
                 </nav>
               ) : null}
-              <p className="text-ink/70 text-sm">KEMET VACATION, El Kawthar, Front of Sindbad Hotel, 1st Floor, Hurghada, Red Sea Governorate, Egypt. WhatsApp <a className="text-gold hover:underline" href="https://wa.me/201131312402">+20 113 131 2402</a>.</p>
+              <p className="text-ink/70 text-sm">KEMET VACATION, El Kawthar, Front of Sindbad Hotel, 1st Floor, Hurghada, Red Sea Governorate, Egypt. WhatsApp <a className="text-gold hover:underline" href={WA_HREF}>{PHONE_DISPLAY}</a>.</p>
 
               <div className="pt-4 border-t border-ink/10 flex flex-wrap items-center justify-between gap-4">
                 <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-gold hover:underline">
@@ -168,7 +169,7 @@ export default function BlogPage() {
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="KEMET VACATION" />
         <meta property="og:url" content="https://kemetvacation.com/blog" />
-        <meta property="og:image" content="https://kemetvacation.com/logo.jpg" />
+        <meta property="og:image" content={OG_IMAGE} />
       </Helmet>
 
       <Navigation />

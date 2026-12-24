@@ -1,3 +1,4 @@
+import { PHONE_E164 } from '@/lib/contact';
 import React, { useState, useEffect, useRef } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
 import {
@@ -9,13 +10,10 @@ import {
   ChevronLeft,
   ChevronRight,
   Sparkles,
-  MapPin,
   CheckCircle2,
   Phone,
-  Flame,
   ArrowUpRight
 } from 'lucide-react';
-import { whatsappNumbers } from '@/data/tripsMeta';
 import { useNavigate } from '@/lib/router';
 
 export interface MomentStory {
@@ -153,7 +151,7 @@ export default function MomentsStories() {
   };
 
   const handleWhatsAppBooking = (story: MomentStory) => {
-    const rawNumber = whatsappNumbers[0] || '+201131312402';
+    const rawNumber = PHONE_E164;
     const cleanNumber = rawNumber.replace(/[^0-9]/g, '');
     const msg = encodeURIComponent(
       `Hello VIP Concierge! ✨\n\nI was watching the experience highlights for *${story.title}* (${story.location}).\n\nI would like to reserve this private VIP experience. Please share available dates and pricing!`

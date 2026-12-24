@@ -1,5 +1,5 @@
 import { Link } from '@/lib/router';
-import { Helmet } from '@/lib/head';
+import { Helmet, OG_IMAGE } from '@/lib/head';
 import { Compass, ArrowLeft } from 'lucide-react';
 import { m } from 'framer-motion';
 import Navigation from '@/components/Navigation';
@@ -17,11 +17,11 @@ export default function NotFound() {
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="KEMET VACATION" />
         <meta property="og:url" content={window.location.origin + window.location.pathname} />
-        <meta property="og:image" content="https://kemetvacation.com/logo.jpg" />
+        <meta property="og:image" content={OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="404 - Page Not Found | KEMET VACATION" />
         <meta name="twitter:description" content="The page you are looking for does not exist. Return to KEMET VACATION homepage." />
-        <meta name="twitter:image" content="https://kemetvacation.com/logo.jpg" />
+        <meta name="twitter:image" content={OG_IMAGE} />
       </Helmet>
       <Navigation />
       

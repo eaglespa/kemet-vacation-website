@@ -1,7 +1,7 @@
 import Navigation from '@/components/Navigation';
 import Footer from '@/sections/Footer';
 import { HelpCircle } from 'lucide-react';
-import { Helmet } from '@/lib/head';
+import { Helmet, OG_IMAGE } from '@/lib/head';
 import { useTranslation } from '@/i18n';
 import { Link } from '@/lib/router';
 
@@ -51,7 +51,7 @@ export default function FAQPage() {
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="KEMET VACATION" />
         <meta property="og:url" content="https://kemetvacation.com/faq" />
-        <meta property="og:image" content="https://kemetvacation.com/logo.jpg" />
+        <meta property="og:image" content={OG_IMAGE} />
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>

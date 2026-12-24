@@ -1,3 +1,4 @@
+import { PHONE_DISPLAY, WA_HREF } from '@/lib/contact';
 import { MessageCircle, Sparkles, CheckCircle2 } from 'lucide-react';
 import { m } from 'framer-motion';
 
@@ -16,7 +17,7 @@ const reviews = [
     id: 2,
     name: "Ask RAM or WhatsApp",
     country: "Real answers before you commit",
-    text: "Ask RAM, our AI concierge, or message us on WhatsApp at +20 113 131 2402 with your date, number of guests and hotel name.",
+    text: `Ask RAM, our AI concierge, or message us on WhatsApp at ${PHONE_DISPLAY} with your date, number of guests and hotel name.`,
     trip: "Step 2 · Ask",
     platform: "WhatsApp",
     avatar: "02",
@@ -196,7 +197,7 @@ export default function GoogleReviews() {
           className="text-center mt-14"
         >
           <a
-            href="https://wa.me/201131312402"
+            href={WA_HREF}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur-xl border border-white/20 text-white hover:text-amber-300 hover:border-amber-400/50 transition-all duration-300 text-sm font-bold shadow-xl hover:scale-105"

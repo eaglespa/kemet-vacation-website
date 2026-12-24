@@ -44,7 +44,6 @@ export default function CinematicIntro({ onFinish }: Props) {
       window.removeEventListener('pointerdown', start);
       window.removeEventListener('keydown', start);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduced]);
 
   if (reduced) return null;

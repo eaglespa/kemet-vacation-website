@@ -2,7 +2,7 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/sections/Footer';
 import { Award, Compass, MapPin, ShieldCheck, Users } from 'lucide-react';
 import { useEffect } from 'react';
-import { setCanonical, setJsonLd, setMeta, setTitle } from '@/lib/head';
+import { setCanonical, setJsonLd, setMeta, setTitle, OG_IMAGE } from '@/lib/head';
 import { Link } from '@/lib/router';
 
 export default function AboutPage() {
@@ -25,7 +25,7 @@ export default function AboutPage() {
     setMeta('property', 'og:type', 'website');
     setMeta('property', 'og:site_name', 'KEMET VACATION');
     setMeta('property', 'og:url', 'https://kemetvacation.com/about');
-    setMeta('property', 'og:image', 'https://kemetvacation.com/logo.jpg');
+    setMeta('property', 'og:image', OG_IMAGE);
     setJsonLd('about-breadcrumb', breadcrumbSchema);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

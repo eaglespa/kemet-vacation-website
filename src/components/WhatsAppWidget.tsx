@@ -1,7 +1,7 @@
+import { waLink } from '@/lib/contact';
 import { useState, useEffect } from 'react';
 import { useApp } from '@/context/AppContext';
 import { trips } from '@/data/tripsCore';
-import { whatsappNumbers } from '@/data/tripsMeta';
 import { X, Send, Phone, MessageCircle, ChevronRight, Loader2, CheckCircle } from 'lucide-react';
 
 export default function WhatsAppWidget() {
@@ -16,7 +16,6 @@ export default function WhatsAppWidget() {
   const [typingEffect, setTypingEffect] = useState('');
 
   const selectedTripData = trips.find(trip => trip.id === selectedTrip);
-  const whatsappNumber = whatsappNumbers[Math.floor(Math.random() * whatsappNumbers.length)];
 
   // Reset step when widget opens
   useEffect(() => {
@@ -62,8 +61,7 @@ export default function WhatsAppWidget() {
       const tripInfo = selectedTripData ? `\n\nTrip: ${selectedTripData.title}` : '';
       const message = `Hi KEMET VACATION!${tripInfo}\n\nName: ${formData.name}\nPreferred Date: ${formData.date}\nTravelers: ${formData.travelers}\n\n${formData.message}`;
       
-      const encoded = encodeURIComponent(message);
-      window.open(`https://wa.me/${whatsappNumber.replace('+', '')}?text=${encoded}`, '_blank');
+      window.open(waLink(message), '_blank', 'noopener,noreferrer');
       setStep('sent');
     }, 1500);
   };

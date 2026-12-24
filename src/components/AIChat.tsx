@@ -1,3 +1,4 @@
+import { waLink } from '@/lib/contact';
 // RAM — KEMET AI Concierge (free, no paid API, no secrets).
 
 // Knowledge: trips / packages / transportation / pages data from this
@@ -29,8 +30,7 @@ const firstArray = (mod: any): any[] =>
   (Object.values(mod).find((v) => Array.isArray(v) && v.length > 0) as any[]) || [];
 const packagesList: any[] = firstArray(packagesModule);
 const transportList: any[] = firstArray(transportModule);
-// RAM bookings go to this number only: +201131312402.
-const WA_NUMBER = '201131312402';
+// RAM bookings go to the one KEMET number (src/lib/contact.ts).
 
 const LOCALES: Record<string, string> = {
   ar: 'ar-EG', bg: 'bg-BG', cs: 'cs-CZ', da: 'da-DK', de: 'de-DE', el: 'el-GR',
@@ -186,7 +186,7 @@ const parseDate = (q: string) => {
   return undefined;
 };
 const parseHotel = (q: string) => {
-  const m = q.match(/(?:hotel|hôtel|отель|فندق|hotelul|хотел|ξενοδοχείο|hotell|hotelli|viešbutis|होटल|ホテル|қонақүй|호텔|khách sạn|酒店)\s*[:\-]?\s+(.{2,60})$/i)
+  const m = q.match(/(?:hotel|hôtel|отель|فندق|hotelul|хотел|ξενοδοχείο|hotell|hotelli|viešbutis|होटल|ホテル|қонақүй|호텔|khách sạn|酒店)\s*[:-]?\s+(.{2,60})$/i)
     || q.match(/(?:staying at|stay at|wohne im|alojado en|logé à|alloggio al|hospedado no|verblijf in|жив[уё]м? в|نقيم في|mieszkam w|kalıyorum|bydlím v|bývam v|byvam v|lakom|stau la|отседнали в|настанени в|apsistoję|apsistojau|boravim u|μένω στο|bor på|bor på|asun|apsistoję|रह रहे हैं|menginap di|滞在|тұрамын|숙박|ở tại|住在)\s+(.{2,60})$/i);
   return m ? m[1].replace(/[.!?]+$/, '').trim() : undefined;
 };
@@ -211,7 +211,6 @@ function scoreItem(item: any, words: string[]) {
   return score;
 }
 
-const waLink = (text: string) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
 
 export default function AIChat() {
   const app: any = useApp();

@@ -1,8 +1,8 @@
+import { PHONE_E164 } from '@/lib/contact';
 import React, { useState } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
 import { useApp } from '@/context/AppContext';
 import { vipPackages, type VIPPackage } from '@/data/packages';
-import { whatsappNumbers } from '@/data/tripsMeta';
 import {
   Crown,
   Calendar,
@@ -24,7 +24,7 @@ export default function VIPPackages() {
   const [activeDayIndex, setActiveDayIndex] = useState<number>(0);
 
   const handleWhatsAppBooking = (pkg: VIPPackage) => {
-    const rawNumber = whatsappNumbers[0] || '+201131312402';
+    const rawNumber = PHONE_E164;
     const cleanNumber = rawNumber.replace(/[^0-9]/g, '');
     const message = encodeURIComponent(
       `Hello VIP Concierge! ✨\n\nI am interested in reserving the signature multi-day package:\n*${pkg.title}* (${pkg.duration}).\n\nPlease provide me with current VIP availability, private flight details, and luxury accommodation options for my travel dates.\n\nThank you!`

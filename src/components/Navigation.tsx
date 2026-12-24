@@ -1,30 +1,19 @@
-import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useNavigate } from '@/lib/router';
 import { useApp } from '@/context/AppContext';
 import { useTranslation } from '@/i18n';
-import { supportedLngs } from '@/i18n';
 import { Menu, X, Phone, MessageCircle, Heart, ChevronDown, Globe, Search } from 'lucide-react';
 import { cities, languages } from '@/data/tripsMeta';
 import { m, AnimatePresence } from 'framer-motion';
 
-const LANGUAGE_LABELS: Record<string, string> = {
-  en: 'EN', ar: 'AR', de: 'DE', fr: 'FR', ru: 'RU', es: 'ES', it: 'IT',
-  pt: 'PT', nl: 'NL', tr: 'TR', pl: 'PL', sv: 'SV', cs: 'CS', uk: 'UK',
-  hu: 'HU', ro: 'RO', sk: 'SK', da: 'DA', no: 'NO', fi: 'FI', sr: 'SR',
-  bg: 'BG', hi: 'HI', id: 'ID', el: 'EL', vi: 'VI', he: 'HE', kk: 'KK',
-  lt: 'LT', ja: 'JP', ko: 'KR', zh: 'ZH',
-};
-
 export default function Navigation() {
   const navigate = useNavigate();
-  const { t, setLanguage, setIsChatOpen, setIsWhatsAppOpen, setIsSearchOpen, wishlist } = useApp();
+  const { t, setIsChatOpen, setIsWhatsAppOpen, setIsSearchOpen, wishlist } = useApp();
   const { i18n } = useTranslation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isTripsHovered, setIsTripsHovered] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
-  const [langSearch, setLangSearch] = useState('');
-  const [mobileLangSearch, setMobileLangSearch] = useState('');
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const langRef = useRef<HTMLDivElement>(null);
 

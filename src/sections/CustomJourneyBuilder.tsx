@@ -1,14 +1,9 @@
+import { PHONE_E164 } from '@/lib/contact';
 import React, { useState, useMemo } from 'react';
-import { m, AnimatePresence } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useApp } from '@/context/AppContext';
-import { whatsappNumbers } from '@/data/tripsMeta';
 import {
   Wand2,
-  Compass,
-  MapPin,
-  Calendar,
-  Users,
-  Hotel,
   Sparkles,
   CheckCircle2,
   ChevronRight,
@@ -16,7 +11,6 @@ import {
   Phone,
   Crown,
   ShieldCheck,
-  Flame,
   Check
 } from 'lucide-react';
 
@@ -98,7 +92,7 @@ export default function CustomJourneyBuilder() {
   }, [selectedDestinations, selectedStay, durationDays]);
 
   const handleWhatsAppSendProposal = () => {
-    const rawNumber = whatsappNumbers[0] || '+201131312402';
+    const rawNumber = PHONE_E164;
     const cleanNumber = rawNumber.replace(/[^0-9]/g, '');
 
     const destNames = selectedDestinations

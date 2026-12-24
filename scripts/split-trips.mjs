@@ -5,8 +5,9 @@
 // split instead, so the initial bundle carries only card-level trip data
 // (~56KB) while long descriptions, galleries and full highlight lists
 // (~92KB) load only with the trip page / gallery / RAM / search chunks.
-// This runs in `npm run build`; the generated files are also committed so
-// `tsc`/dev work on a fresh clone. Edit trips.ts, never the generated files.
+// This runs in `npm run build` and `npm run generate` (predev/pretest).
+// The generated files are gitignored, never committed (audit wave 2).
+// Edit trips.ts, never the generated files.
 import { readFileSync, writeFileSync } from 'node:fs';
 import ts from 'typescript';
 

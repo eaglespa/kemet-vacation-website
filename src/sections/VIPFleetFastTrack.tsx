@@ -1,21 +1,14 @@
+import { PHONE_E164 } from '@/lib/contact';
 import React, { useState } from 'react';
-import { m, AnimatePresence } from 'framer-motion';
-import { useApp } from '@/context/AppContext';
-import { whatsappNumbers } from '@/data/tripsMeta';
+import { m } from 'framer-motion';
 import {
   Car,
   Plane,
   ShieldCheck,
-  Crown,
-  Sparkles,
   Wifi,
-  Coffee,
   CheckCircle2,
-  Clock,
   Phone,
-  ArrowRight,
   ChevronRight,
-  Star,
   Luggage,
   UserCheck
 } from 'lucide-react';
@@ -109,7 +102,7 @@ export default function VIPFleetFastTrack() {
   const [selectedVehicle, setSelectedVehicle] = useState<FleetVehicle>(FLEET[0]);
 
   const handleWhatsAppInquiry = (subject: string) => {
-    const rawNumber = whatsappNumbers[0] || '+201131312402';
+    const rawNumber = PHONE_E164;
     const cleanNumber = rawNumber.replace(/[^0-9]/g, '');
     const msg = encodeURIComponent(
       `Hello VIP Chauffeur & Protocol Team! ✨\n\nI would like to inquire about reserving:\n*${subject}*\n\nPlease provide me with hourly/daily rates, private chauffeur availability, and booking procedure.\n\nThank you!`

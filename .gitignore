@@ -25,9 +25,18 @@ dist-ssr
 *.sln
 *.sw?
 
-.vercel
 .env*
 
 # Large binary assets - deploy separately via CDN
 public/videos/
 !public/videos/song.mpeg
+
+# Generated at build time (npm run generate / npm run build) — never commit.
+# public/sitemap.xml is the exception: it is the seed list generate-seo.mjs
+# expands at build, so it stays in git.
+src/data/tripsCore.ts
+src/data/tripsDetail.ts
+src/data/tripsCardDetail.ts
+src/data/tripsMeta.ts
+src/data/enLocale.json
+public/ram-knowledge.json

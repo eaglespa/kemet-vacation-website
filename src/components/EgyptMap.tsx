@@ -1,3 +1,4 @@
+import { waLink } from '@/lib/contact';
 import React, { useState, useRef, useMemo } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
 import {
@@ -10,11 +11,7 @@ import {
   Phone,
   Waves,
   Sun,
-  ShieldCheck,
-  Eye,
   X,
-  Layers,
-  Flame,
   ArrowUpRight
 } from 'lucide-react';
 import { useNavigate } from '@/lib/router';
@@ -149,7 +146,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'World’s Largest Archaeological Museum',
     description: 'State-of-the-art billion-dollar museum showcasing the complete Tutankhamun treasure collection.',
     travelTime: '15 min drive from Giza plateau',
-    image: '/images/trips/cairo-pyramids-grand-egyptian-museum-gem-1.webp',
+    image: '/images/pyramids.webp',
     relatedTripId: 'cairo-pyramids-grand-egyptian-museum-gem'
   },
   {
@@ -273,7 +270,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'Bucket-List Dawn Flight',
     description: 'Drifting serenely at sunrise above Hatshepsut Temple, Colossi of Memnon, and the green Nile agricultural ribbon.',
     travelTime: 'Early morning private West Bank launch',
-    image: '/images/trips/hot-air-balloon-ride-luxor-sunrise-1.webp',
+    image: '/images/hot-air-balloon.webp',
     relatedTripId: 'hot-air-balloon-ride-luxor-sunrise'
   },
   {
@@ -320,7 +317,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'Island Sanctuary of the Goddess',
     description: 'Romantic Ptolemaic temple complex set on Agilkia Island, accessible only by private wooden boat.',
     travelTime: '15 min private boat transfer',
-    image: '/images/trips/abu-simbel-day-trip-from-aswan-1.webp',
+    image: '/images/abu-simbel.webp',
     relatedTripId: 'abu-simbel-day-trip-from-aswan'
   },
   {
@@ -352,7 +349,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'The Egyptian Maldives',
     description: 'Powder-white sandbars, transparent turquoise shallows, overwater wooden swings, and vibrant coral gardens.',
     travelTime: '45 min luxury catamaran cruise',
-    image: '/images/trips/orange-bay-snorkeling-trip-hurghada-1.webp',
+    image: '/images/beach-resort.webp',
     relatedTripId: 'orange-bay-snorkeling-trip-hurghada'
   },
   {
@@ -382,7 +379,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'Venice of the Red Sea',
     description: 'Bespoke lagoon network, world-class golf courses, gourmet waterfront dining, and VIP yacht charters.',
     travelTime: '25 min chauffeur transfer from Hurghada',
-    image: '/images/trips/orange-bay-snorkeling-trip-hurghada-2.webp',
+    image: '/images/yacht-charter.webp',
     relatedTripId: 'orange-bay-snorkeling-trip-hurghada'
   },
   {
@@ -444,7 +441,7 @@ const famousLandmarks: FamousLandmark[] = [
     badge: 'Legendary Coral Drop-Offs',
     description: 'Jackson, Thomas, and Gordon Reefs boasting crystal visibility, sea turtles, manta rays, and shipwreck history.',
     travelTime: 'Direct yacht charter from Sharm marina',
-    image: '/images/trips/orange-bay-snorkeling-trip-hurghada-3.webp',
+    image: '/images/scuba-diving.webp',
     relatedTripId: 'daily-diving-trip-hurghada'
   }
 ];
@@ -459,7 +456,7 @@ interface EgyptMapProps {
 ───────────────────────────────────────────────────────────── */
 
 export const EgyptMap: React.FC<EgyptMapProps> = ({ onSelectCity, selectedCity: externalCity }) => {
-  const { formatPrice, setIsWhatsAppOpen } = useApp();
+  const { formatPrice } = useApp();
   const navigate = useNavigate();
 
   const [activeCategory, setActiveCategory] = useState<string>('all');
@@ -502,8 +499,8 @@ export const EgyptMap: React.FC<EgyptMapProps> = ({ onSelectCity, selectedCity: 
   };
 
   const handleWhatsAppInquire = (landmarkName: string) => {
-    const text = encodeURIComponent(`Hello KEMET VACATION! I am exploring your interactive map and would love VIP pricing and details for visiting: *${landmarkName}*. Please share availability!`);
-    window.open(`https://wa.me/201131312402?text=${text}`, '_blank');
+    const text = `Hello KEMET VACATION! I am exploring your interactive map and would love VIP pricing and details for visiting: *${landmarkName}*. Please share availability!`;
+    window.open(waLink(text), '_blank', 'noopener,noreferrer');
   };
 
   return (

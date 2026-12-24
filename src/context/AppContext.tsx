@@ -110,7 +110,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             if (Date.now() - new Date(cached.time).getTime() < 3600000) return;
           }
         }
-      } catch (e) { /* ignore bad cache */ }
+      } catch { void 0; /* ignore bad cache */ }
       try {
         const res = await fetch('https://marine-api.open-meteo.com/v1/marine?latitude=27.2579&longitude=33.8116&hourly=sea_surface_temperature&timezone=Africa%2FCairo&forecast_days=2');
         const data = await res.json();
@@ -125,7 +125,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           const value = Math.round((values[idx] as number) * 10) / 10;
           const time = times[idx];
           applySea(value, time);
-          try { localStorage.setItem(SEA_CACHE_KEY, JSON.stringify({ value, time })); } catch (e) {}
+          try { localStorage.setItem(SEA_CACHE_KEY, JSON.stringify({ value, time })); } catch { void 0; /* storage unavailable */ }
         }
       } catch (e) {
         console.error('Failed to fetch sea temperature', e);
@@ -177,7 +177,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setLanguageState(lang);
     try {
       localStorage.setItem('kemetvacation-language', lang);
-    } catch (e) {}
+    } catch { void 0; /* storage unavailable */ }
   }, [i18n]);
 
   const setCurrency = useCallback((curr: string) => {

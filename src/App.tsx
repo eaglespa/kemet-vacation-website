@@ -17,7 +17,6 @@ const loadMotionFeatures = () =>
   }).then(() => import('./motionFeatures').then((m) => m.default));
 // Non-critical widgets are code-split so they never block first paint / LCP.
 const CookieConsent = lazy(() => import('@/components/CookieConsent'));
-const PushPermission = lazy(() => import('@/components/PushPermission'));
 const SpotlightSearch = lazy(() => import('@/components/SpotlightSearch'));
 const BackgroundMusic = lazy(() => import('@/components/BackgroundMusic'));
 // RAM + WhatsApp widgets mount in the App layout (site-wide), NOT only on
@@ -114,7 +113,6 @@ const BlogPage = lazy(() => import('@/pages/BlogPage'));
 export default function App() {
   const overlaysReady = useIdleMount(7000); // cookie consent, after intro
   // Push prompt is the least urgent overlay: much later.
-  const lateOverlaysReady = useIdleMount(9000);
   // KEMET song: mount early so automatic start (autoplay attempt, then
   // first-touch fallback) is armed from the visitor's first interaction.
   const musicReady = useIdleMount(600);
@@ -230,12 +228,6 @@ export default function App() {
         {musicReady && (
           <Suspense fallback={null}>
             <BackgroundMusic />
-          </Suspense>
-        )}
-
-        {lateOverlaysReady && (
-          <Suspense fallback={null}>
-            <PushPermission />
           </Suspense>
         )}
 

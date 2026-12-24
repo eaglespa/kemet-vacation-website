@@ -1,4 +1,4 @@
-import { useParams, Link, useNavigate } from '@/lib/router';
+import { useParams, Link } from '@/lib/router';
 import { useApp } from '@/context/AppContext';
 import { trips as tripsCore } from '@/data/tripsCore';
 import { withTripDetail } from '@/data/tripsDetail';
@@ -27,7 +27,6 @@ import { imageSrcSet, webpVariant } from '@/lib/images';
 
 export default function TripPage() {
   const { tripId } = useParams();
-  const navigate = useNavigate();
   const { t, language, formatPrice, wishlist, toggleWishlist, setIsWhatsAppOpen, setSelectedTrip } = useApp();
   useLocalized(language);
   const [activeImg, setActiveImg] = useState(0);

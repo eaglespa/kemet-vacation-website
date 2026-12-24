@@ -5,6 +5,9 @@
 // head in sync during SPA navigation and language switches by upserting
 // the existing tags in place (no duplicates).
 
+// One default share image for every page (was hard-coded in 9 files).
+export const OG_IMAGE = 'https://kemetvacation.com/logo.jpg';
+
 function upsert(selector: string, create: () => HTMLElement): HTMLElement {
   let el = document.head.querySelector<HTMLElement>(selector);
   if (!el) {

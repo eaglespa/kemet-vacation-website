@@ -1,114 +1,15 @@
-const CACHE_NAME = 'vacation-egypt-v5';
-const STATIC_ASSETS = [
-  '/',
-  '/favicon.svg',
-  '/logo.webp',
-  '/manifest.json'
-];
-
-// Install: cache critical assets
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS);
-    })
-  );
-  self.skipWaiting();
-});
-
-// Activate: clean old caches
+// KEMET VACATION service worker: RETIRED (audit wave 2, 2026-12-24).
+// The old worker cached aggressively and carried a fake push offer; there
+// is no push service behind this site. This kill-switch replaces it on
+// returning visitors' browsers: it clears every cache, unregisters
+// itself, and reloads open tabs once so they run clean, uncached code.
+self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
-      );
-    }).then(() => self.clients.claim())
-  );
-});
-
-// Fetch: strategy by request type
-self.addEventListener('fetch', (event) => {
-  const { request } = event;
-  const url = new URL(request.url);
-
-  // Cache-First for static assets (JS/CSS/images/fonts) — NOT videos (too large)
-  if (
-    url.pathname.match(/\.(js|css|woff2?|svg|png|jpg|jpeg|webp|avif|ico)$/) ||
-    url.pathname.startsWith('/assets/') ||
-    url.pathname.startsWith('/images/')
-    // Note: /videos/ intentionally excluded — files are 50MB+, caching would exhaust device storage
-  ) {
-    event.respondWith(
-      caches.match(request).then((cached) => {
-        return cached || fetch(request).then((response) => {
-          if (response.ok) {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-          }
-          return response;
-        });
-      })
-    );
-    return;
-  }
-
-  // Network-First for HTML/document and API requests
-  if (request.mode === 'navigate' || url.pathname.match(/\.(html)$/)) {
-    event.respondWith(
-      fetch(request).then((response) => {
-        if (response.ok) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-        }
-        return response;
-      }).catch(() => {
-        return caches.match(request).then((cached) => {
-          return cached || caches.match('/');
-        });
-      })
-    );
-    return;
-  }
-
-  // Stale-While-Revalidate for everything else
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      const fetchPromise = fetch(request).then((response) => {
-        if (response.ok) {
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));
-        }
-        return response;
-      }).catch(() => cached);
-      return cached || fetchPromise;
-    })
-  );
-});
-
-// Push Notifications
-self.addEventListener('push', (event) => {
-  let data = { title: 'KEMET VACATION', body: 'Flash Deal: 20% off Red Sea Yacht Charters!' };
-  if (event.data) {
-    try { data = event.data.json(); } catch { data.body = event.data.text(); }
-  }
-  event.waitUntil(
-    self.registration.showNotification(data.title || 'KEMET VACATION', {
-      body: data.body,
-      icon: '/images/icons/icon-192x192.png',
-      badge: '/favicon.svg',
-      vibrate: [100, 50, 100],
-      data: { dateOfArrival: Date.now() },
-      actions: [
-        { action: 'explore', title: 'View Deal' },
-        { action: 'close', title: 'Close' }
-      ]
-    })
-  );
-});
-
-self.addEventListener('notificationclick', (event) => {
-  event.notification.close();
-  if (event.action === 'explore') {
-    event.waitUntil(clients.openWindow('/'));
-  }
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.map((key) => caches.delete(key)));
+    await self.registration.unregister();
+    const clients = await self.clients.matchAll({ type: 'window' });
+    clients.forEach((client) => client.navigate(client.url));
+  })());
 });

@@ -1,9 +1,9 @@
+import { waLink } from '@/lib/contact';
 import { useState } from 'react';
 import type { Trip } from '@/data/trips';
 import { Calendar, Users, ChevronRight, Phone, CheckCircle2 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { useTranslation } from '@/i18n';
-import { whatsappNumbers } from '@/data/tripsMeta';
 
 export default function BookingEngine({ trip }: { trip: Trip; onClose: () => void }) {
   const [step, setStep] = useState(1);
@@ -13,7 +13,6 @@ export default function BookingEngine({ trip }: { trip: Trip; onClose: () => voi
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language?.split('-')[0] || 'en';
 
-  const whatsappNumber = (whatsappNumbers && whatsappNumbers[0]) ? whatsappNumbers[0].replace('+', '') : '201131312402';
 
   // Generate next 14 days for the date selector
   const dates = Array.from({ length: 14 }).map((_, i) => {
@@ -169,7 +168,7 @@ export default function BookingEngine({ trip }: { trip: Trip; onClose: () => voi
           </button>
         ) : (
           <a
-            href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hi KEMET VACATION! 🇪🇬\n\nI would like to book:\n*${trip.title}*\n\n📅 Date: ${dates[selectedDate || 0].toLocaleDateString(currentLang, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}\n👥 Travelers: ${guests}\n💰 Estimated Price: ${formatPrice(total)}\n\nPlease confirm availability and details!`)}`}
+            href={waLink(`Hi KEMET VACATION! 🇪🇬\n\nI would like to book:\n*${trip.title}*\n\n📅 Date: ${dates[selectedDate || 0].toLocaleDateString(currentLang, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}\n👥 Travelers: ${guests}\n💰 Estimated Price: ${formatPrice(total)}\n\nPlease confirm availability and details!`)}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full min-h-[44px] py-3.5 rounded-xl bg-gradient-to-r from-[#0e7a6e] to-[#128C7E] text-white font-bold text-sm flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all shadow-[0_4px_20px_rgba(37,211,102,0.4)]"
