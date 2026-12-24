@@ -1,0 +1,14 @@
+{
+  // KEMET VACATION — Cloudflare Worker (static assets from dist/).
+  // SPA fallback preserved; worker runs first ONLY for dotfile/config
+  // paths so they return a true 404 instead of homepage HTML.
+  "name": "kemet-vacation-website",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/.*", "/package.json", "/package-lock.json"]
+  }
+}
