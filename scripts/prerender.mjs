@@ -4,7 +4,8 @@
 // For every route in dist/sitemap.xml (plus any trip/blog/city route found
 // in the data files) it writes static HTML derived from dist/index.html
 // with that route's own title, description, canonical, Open Graph/Twitter
-// tags, reciprocal hreflang (31 languages + x-default, no Hebrew),
+// tags, reciprocal hreflang (only real folders: en + ar/de/fr/es/ru on
+// home/city/static routes; en + x-default elsewhere — audit wave 3),
 // JSON-LD schema and a <noscript> summary, so crawlers and AI bots that
 // do not execute JavaScript see the real page instead of the home shell.
 // The React app hydrates/renders exactly as before; design is untouched.
@@ -18,8 +19,10 @@ import { dirname, join } from 'node:path';
 
 const SITE = 'https://kemetvacation.com';
 const DIST = 'dist';
-// Same 31 languages as scripts/generate-seo.mjs (no Hebrew additions).
+// UI languages the switcher offers (schema knowsLanguage only — these are
+// NOT all indexed versions; hreflang below declares real folders only).
 const LANGS = ['en', 'ar', 'de', 'fr', 'es', 'it', 'pt', 'ru', 'zh', 'ja', 'ko', 'tr', 'nl', 'pl', 'sv', 'cs', 'uk', 'hu', 'ro', 'sk', 'da', 'no', 'fi', 'sr', 'bg', 'hi', 'id', 'el', 'vi', 'kk', 'lt'];
+const GUIDE_UPDATED = '2026-12-24'; // wave 3 guide/internal-link update
 const PHONE = '+20 113 131 2402';
 // Clean language folders for top locales on home/city/static routes
 // (real localized meta exists there); trips/blog posts keep ?lang=
@@ -219,7 +222,7 @@ function routeMeta(path, lang = 'en') {
     const label = labels[path] || base.h1;
     return { ...base, title: `${label} | KEMET VACATION`, description: truncate(`${label}. ${loc['seo.description'] || base.description}`), h1: label };
   }
-  if (STATIC_PAGES[path]) return { ...STATIC_PAGES[path], type: 'website', image: '/logo.jpg', crumbs: path === '/' ? [['Home', '/']] : [['Home', '/'], [STATIC_PAGES[path].h1, path]] };
+  if (STATIC_PAGES[path]) return { ...STATIC_PAGES[path], type: 'website', image: '/og-image.jpg', crumbs: path === '/' ? [['Home', '/']] : [['Home', '/'], [STATIC_PAGES[path].h1, path]] };
 
   const tripMatch = path.match(/^\/trip\/(.+)$/);
   if (tripMatch) {
@@ -229,7 +232,7 @@ function routeMeta(path, lang = 'en') {
     return {
       title: `${name} | Luxury Egypt Tours | KEMET VACATION`,
       description: truncate(trip?.description || `Book ${name} with KEMET VACATION: private luxury Egypt tour with licensed guide, hotel pickup and 24/7 concierge support.`),
-      h1: name, type: 'article', image: ogPath(trip?.image) || '/logo.jpg', trip,
+      h1: name, type: 'article', image: ogPath(trip?.image) || '/og-image.jpg', trip,
       crumbs: [['Home', '/'], ...(citySlug && CITY_NAMES[citySlug] ? [[CITY_NAMES[citySlug], `/city/${citySlug}`]] : []), [name, path]],
     };
   }
@@ -242,7 +245,7 @@ function routeMeta(path, lang = 'en') {
     return {
       title: locale[`seo.city.${key}.title`] || `${name} Tours & Excursions | KEMET VACATION`,
       description: locale[`seo.city.${key}.description`] || `Discover the best luxury tours and excursions in ${name}, Egypt, with KEMET VACATION: private guides, VIP transfers and 24/7 concierge.`,
-      h1: `${name} Tours & Excursions`, type: 'website', image: '/logo.jpg', city: name,
+      h1: `${name} Tours & Excursions`, type: 'website', image: '/og-image.jpg', city: name,
       crumbs: [['Home', '/'], [`${name} Experiences`, path]],
     };
   }
@@ -254,7 +257,7 @@ function routeMeta(path, lang = 'en') {
     return {
       title: `${name} | KEMET VACATION`,
       description: truncate(post?.excerpt || `Read the KEMET VACATION guide: ${name}. Egypt travel tips from our Hurghada concierge team.`),
-      h1: name, type: 'article', image: ogPath(post?.image) || '/logo.jpg', post,
+      h1: name, type: 'article', image: ogPath(post?.image) || '/og-image.jpg', post,
       crumbs: [['Home', '/'], ['Blog', '/blog'], [name, path]],
     };
   }
@@ -263,9 +266,32 @@ function routeMeta(path, lang = 'en') {
   return {
     title: `${name} | KEMET VACATION`,
     description: `${name} with KEMET VACATION, luxury Egypt tour operator in Hurghada. Contact ${PHONE}.`,
-    h1: name, type: 'website', image: '/logo.jpg',
+    h1: name, type: 'website', image: '/og-image.jpg',
     crumbs: [['Home', '/'], [name, path]],
   };
+}
+
+// ---- transportation routes (183 routes x 3 vehicle prices, real data) ----
+const transportRoutes = [...readFileSync('src/data/transportation.ts', 'utf8')
+  .matchAll(/from: "([^"]+)",\s*\n\s*to: "([^"]+)",\s*\n\s*sedanPrice: "([^"]+)",\s*\n\s*hiacePrice: "([^"]+)",\s*\n\s*coasterPrice: "([^"]+)"/g)]
+  .map((m) => ({ from: m[1], to: m[2], sedan: m[3], hiace: m[4], coaster: m[5] }));
+
+function faqPairs(lang = 'en') {
+  const src = lang !== 'en' ? (localizedLocales[lang] || locale) : locale;
+  const out = [];
+  for (let i = 1; i <= 6; i += 1) {
+    const q = src[`faq.q${i}`]; const a = src[`faq.a${i}`];
+    if (q && a) out.push([q, a]);
+  }
+  return out;
+}
+const CANCEL_TEXT = 'Standard day-trip cancellations made at least 24 hours before pickup are eligible for rescheduling or refund unless otherwise stated for domestic flights, Nile cruises, or bespoke charters. Specific deposit and cancellation windows are confirmed in writing at booking.';
+function tripFaqs(t) {
+  return [
+    [`How much does ${t.title} cost?`, `${t.price} ${t.currency} per person${t.duration ? ` for ${t.duration}` : ''}. Prices on this site are valid until June 2027; the final price is confirmed in writing on WhatsApp ${PHONE} before booking.`],
+    [`What is included in ${t.title}?`, t.included?.length ? `Included: ${t.included.join('; ')}. Anything not listed is not included unless confirmed in writing before booking.` : 'Inclusions are confirmed in writing on WhatsApp before booking.'],
+    [`What is the cancellation policy for ${t.title}?`, CANCEL_TEXT],
+  ];
 }
 
 function schemaGraph(path, meta, canonical, lang = 'en') {
@@ -277,7 +303,7 @@ function schemaGraph(path, meta, canonical, lang = 'en') {
       alternateName: 'Kemet Vacation Egypt Tours',
       url: `${SITE}/`,
       logo: { '@type': 'ImageObject', url: `${SITE}/logo.png` },
-      image: `${SITE}/logo.jpg`,
+      image: `${SITE}/og-image.jpg`,
       description: lang === 'en' ? 'Luxury Egypt tour operator for private Cairo Pyramids, Luxor, Aswan Nile cruise, Hurghada Red Sea and desert safari trips.' : meta.description,
       inLanguage: lang,
       telephone: PHONE,
@@ -361,7 +387,7 @@ function schemaGraph(path, meta, canonical, lang = 'en') {
     graph.push({
       '@type': 'Article', headline: meta.post.title, description: meta.description,
       image: SITE + ogPath(meta.post.image), datePublished: meta.post.date,
-      dateModified: new Date().toISOString().slice(0, 10), inLanguage: 'en',
+      dateModified: GUIDE_UPDATED > meta.post.date ? GUIDE_UPDATED : meta.post.date, inLanguage: 'en',
       author: { '@id': `${SITE}/#organization` },
       publisher: { '@id': `${SITE}/#organization` }, mainEntityOfPage: canonical,
     });
@@ -370,13 +396,27 @@ function schemaGraph(path, meta, canonical, lang = 'en') {
     graph.push({ '@type': 'FAQPage', mainEntity: meta.post.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   }
   if (path === '/faq' || path === '/') {
-    const faqs = [];
-    for (let i = 1; i <= 6; i += 1) {
-      const src = lang !== 'en' ? (localizedLocales[lang] || locale) : locale;
-      const q = src[`faq.q${i}`]; const a = src[`faq.a${i}`];
-      if (q && a) faqs.push({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } });
-    }
+    const faqs = faqPairs(lang).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }));
     if (faqs.length) graph.push({ '@type': 'FAQPage', mainEntity: faqs });
+  }
+  if (meta.trip && meta.trip.price !== null) {
+    graph.push({ '@type': 'FAQPage', mainEntity: tripFaqs(meta.trip).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+  }
+  if (path === '/transportation') {
+    const popular = transportRoutes.filter((r) => /Hurghada Airport|Cairo|Luxor/.test(r.from)).slice(0, 12);
+    graph.push({
+      '@type': 'Service', name: 'Private airport transfers and chauffeur fleet in Egypt',
+      description: `Private transfers on ${transportRoutes.length} routes across Egypt (sedan, Hiace van and coaster prices listed on this page). Book on WhatsApp ${PHONE}.`,
+      provider: { '@id': `${SITE}/#organization` }, areaServed: { '@type': 'Country', name: 'Egypt' },
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Popular private transfer routes', itemListElement: popular.map((r) => ({
+        '@type': 'Offer', name: `${r.from} to ${r.to} private sedan transfer`,
+        price: r.sedan.replace(/[^0-9.]/g, ''), priceCurrency: 'EUR', url: canonical,
+      })) },
+    });
+    graph.push({ '@type': 'FAQPage', mainEntity: [
+      { '@type': 'Question', name: 'How much is a private transfer from Hurghada Airport to Hurghada hotels?', acceptedAnswer: { '@type': 'Answer', text: `Sedan ${transportRoutes.find((r) => r.from === 'Hurghada Airport' && r.to === 'All Hurghada Hotels')?.sedan || ''}, Hiace van ${transportRoutes.find((r) => r.from === 'Hurghada Airport' && r.to === 'All Hurghada Hotels')?.hiace || ''}, coaster ${transportRoutes.find((r) => r.from === 'Hurghada Airport' && r.to === 'All Hurghada Hotels')?.coaster || ''} per vehicle. All ${transportRoutes.length} route prices are listed on this page; final price confirmed on WhatsApp ${PHONE}.` } },
+      { '@type': 'Question', name: 'How do I book a private transfer?', acceptedAnswer: { '@type': 'Answer', text: `Message KEMET VACATION on WhatsApp ${PHONE} with route, date and passengers. Prices on this site are valid until June 2027.` } },
+    ] });
   }
   return { '@context': 'https://schema.org', '@graph': graph };
 }
@@ -395,7 +435,7 @@ function renderRoute(template, path, lang = 'en') {
   const bareCanonical = path === '/' ? `${SITE}/` : SITE + path;
   const canonical = lang === 'en' ? bareCanonical : `${SITE}/${lang}${path === '/' ? '/' : path}`;
   const imageUrl = meta.image.startsWith('http') ? meta.image : SITE + meta.image;
-  const size = meta.image.startsWith('/') ? imageSize(meta.image) : null;
+  const size = meta.image === '/og-image.jpg' ? { width: 1200, height: 630 } : (meta.image.startsWith('/') ? imageSize(meta.image) : null);
   let html = template;
   html = html.replace(/<html lang="[^"]*"( dir="[^"]*")?/, `<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"`);
   // The static hero shell is home-only; other routes keep the intro shell.
@@ -436,13 +476,15 @@ function renderRoute(template, path, lang = 'en') {
   html = html.replace(/<link rel="preload" as="image"[^>]*>/,
     '<link rel="preload" as="image" href="/intro.webp" imagesrcset="/intro-640.webp 640w, /intro-960.webp 960w, /intro.webp 1600w" imagesizes="100vw" type="image/webp" fetchpriority="high" />');
 
-  // Reciprocal hreflang for this route: 31 languages + x-default, no Hebrew.
+  // Reciprocal hreflang, honest (wave 3): folder routes declare en +
+  // ar/de/fr/es/ru real folders; trip/blog routes declare en only.
+  // x-default always points at the English URL.
   html = html.replace(/\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>/g, '');
-  const hreflang = LANGS.map((l) => {
-    const href = l === 'en' ? bareCanonical
-      : (isFolderRoute(path) && FOLDER_LANGS.includes(l) ? `${SITE}/${l}${path === '/' ? '/' : path}` : `${bareCanonical}?lang=${l}`);
+  const altLangs = isFolderRoute(path) ? ['en', ...FOLDER_LANGS] : ['en'];
+  const hreflang = altLangs.map((l) => {
+    const href = l === 'en' ? bareCanonical : `${SITE}/${l}${path === '/' ? '/' : path}`;
     return `    <link rel="alternate" hreflang="${l}" href="${escAttr(href)}" />`;
-  }).concat(`    <link rel="alternate" hreflang="x-default" href="${canonical}" />`).join('\n');
+  }).concat(`    <link rel="alternate" hreflang="x-default" href="${bareCanonical}" />`).join('\n');
 
   const jsonLd = JSON.stringify(schemaGraph(path, meta, canonical, lang)).replace(/</g, '\\u003c');
   html = html.replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
@@ -464,15 +506,15 @@ function renderRoute(template, path, lang = 'en') {
   const links = [...related.slice(0, 12), ...KEY_LINKS]
     .map(([href, label]) => `          <a href="${href}">${escText(label)}</a>`).join('\n');
   const tripFacts = meta.trip
-    ? `<p>${escText(meta.trip.title)}${meta.trip.location ? ` in ${escText(meta.trip.location)}, Egypt` : ''}${meta.trip.duration ? ` · Duration: ${escText(meta.trip.duration)}` : ''}${meta.trip.price !== null ? ` · Price: ${meta.trip.price} ${escText(meta.trip.currency)} per person` : ''}.</p>` +
+    ? `<h2>Quick answer</h2><p>${escText(meta.trip.title)}${meta.trip.location ? ` in ${escText(meta.trip.location)}, Egypt` : ''} costs ${meta.trip.price} ${escText(meta.trip.currency)} per person${meta.trip.duration ? `, duration ${escText(meta.trip.duration)}` : ''}${meta.trip.groupSize ? `, group size ${escText(meta.trip.groupSize)}` : ''}${meta.trip.availability ? `, availability ${escText(meta.trip.availability)}` : ''}. ${escText(meta.trip.description)} Prices are valid until June 2027 and are confirmed in writing on WhatsApp ${PHONE} before booking.</p>` +
       (meta.trip.highlights.length
         ? `<h2>Highlights</h2><ul>${meta.trip.highlights.map((h) => `<li>${escText(h)}</li>`).join('')}</ul>`
         : '') +
       (meta.trip.included?.length
         ? `<h2>What's included</h2><ul>${meta.trip.included.map((h) => `<li>${escText(h)}</li>`).join('')}</ul>` +
           `<h2>Not included / confirm before booking</h2><p>Anything not listed under What's included (personal expenses, photos, tips) is not included unless confirmed in writing before booking. Pickup area (including El Gouna, Makadi Bay and Sahl Hasheesh for Hurghada trips) and any park or island fees not listed above are confirmed in writing on WhatsApp ${PHONE} before booking — no hidden fees.</p>` +
-          `<h2>Cancellation</h2><p>Standard day-trip cancellations made at least 24 hours before pickup are eligible for rescheduling or refund unless otherwise stated for domestic flights, Nile cruises, or bespoke charters. Specific deposit and cancellation windows are confirmed in writing at booking.</p>` +
-          (meta.trip.groupSize ? `<p>Group size: ${escText(meta.trip.groupSize)}${meta.trip.availability ? ` · Availability: ${escText(meta.trip.availability)}` : ''}.</p>` : '')
+          `<h2>Cancellation</h2><p>${CANCEL_TEXT}</p>` +
+          `<h2>Frequently Asked Questions</h2>${tripFaqs(meta.trip).map(([q, a]) => `<h3>${escText(q)}</h3><p>${escText(a)}</p>`).join('')}`
         : '')
     : '';
   const guideFacts = meta.post?.sections?.length
@@ -481,8 +523,41 @@ function renderRoute(template, path, lang = 'en') {
       + (meta.post.faqs?.length ? `<h2>Frequently Asked Questions</h2>${meta.post.faqs.map(([q, a]) => `<h3>${escText(q)}</h3><p>${escText(a)}</p>`).join('')}` : '')
       + (meta.post.related?.length ? `<nav aria-label="Related guides">${meta.post.related.map(([href, label]) => `<a href="${href}">${escText(label)}</a>`).join(' ')}</nav>` : '')
     : '';
-  const noscript = `<noscript>\n      <main>\n        <h1>${escText(meta.h1)}</h1>\n        <p>${escText(meta.description)} Contact: ${PHONE}.</p>${tripFacts}${guideFacts}\n        <nav aria-label="Key pages">\n${links}\n        </nav>\n      </main>\n    </noscript>`;
-  html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, noscript);
+  const moneyGuides = [...blogPosts.entries()].filter(([, b]) => b.sections?.length);
+  const faqBlock = `<h2>Frequently Asked Questions</h2>${faqPairs(lang).map(([q, a]) => `<h3>${escText(q)}</h3><p>${escText(a)}</p>`).join('')}`;
+  const guideLinks = `<h2>Egypt price guides</h2><ul>${moneyGuides.map(([slug, b]) => `<li><a href="/blog/${slug}">${escText(b.title)}</a> — ${escText(b.excerpt)}</li>`).join('')}</ul>`;
+  let pageFacts = '';
+  if (path === '/') {
+    const popular = ['orange-bay-snorkeling-trip-hurghada', 'paradise-island-snorkeling-trip-hurghada', 'dolphin-house-snorkeling-trip-hurghada', 'cairo-day-trip-hurghada-bus-pyramids-gem', 'luxor-sightseeing-day-trip-hurghada-bus', 'hurghada-super-safari-quad-buggy-jeep-bbq']
+      .map((id) => trips.get(id)).filter(Boolean);
+    pageFacts = `<h2>Popular Egypt trips with prices</h2><ul>${popular.map((t) => `<li><a href="/trip/${t.id}">${escText(t.title)}</a> — ${t.price} ${escText(t.currency)} per person, ${escText(t.duration)}, from ${escText(t.location)}.</li>`).join('')}</ul>`
+      + guideLinks + faqBlock
+      + `<h2>Visit KEMET VACATION in Hurghada</h2><p>El Kawthar, Front of Sindbad Hotel, 1st Floor, Hurghada, Red Sea Governorate, Egypt. WhatsApp and phone: ${PHONE}. Trip and transfer prices on this site are valid until June 2027.</p>`;
+  } else if (path === '/faq') {
+    pageFacts = faqBlock + guideLinks;
+  } else if (path === '/transportation') {
+    pageFacts = `<h2>Private transfer prices: ${transportRoutes.length} routes</h2><p>Per-vehicle prices in EUR for sedan, Hiace van and coaster on every route below (${transportRoutes.length} routes, ${transportRoutes.length * 3} prices). Prices are valid until June 2027; book and confirm on WhatsApp ${PHONE}.</p>`
+      + `<table><thead><tr><th>From</th><th>To</th><th>Sedan</th><th>Hiace van</th><th>Coaster</th></tr></thead><tbody>${transportRoutes.map((r) => `<tr><td>${escText(r.from)}</td><td>${escText(r.to)}</td><td>${escText(r.sedan)}</td><td>${escText(r.hiace)}</td><td>${escText(r.coaster)}</td></tr>`).join('')}</tbody></table>`
+      + `<h2>Frequently Asked Questions</h2><h3>How much is a private transfer from Hurghada Airport to Hurghada hotels?</h3><p>Sedan ${transportRoutes.find((r) => r.from === 'Hurghada Airport' && r.to === 'All Hurghada Hotels')?.sedan || ''} per vehicle; see the full price table above.</p><h3>How do I book?</h3><p>Message KEMET VACATION on WhatsApp ${PHONE} with route, date and passengers.</p>`;
+  } else if (path === '/contact' || path === '/about') {
+    pageFacts = `<h2>Office and contact</h2><p>KEMET VACATION, El Kawthar, Front of Sindbad Hotel, 1st Floor, Hurghada, Red Sea Governorate, Egypt (27.1919, 33.8305). WhatsApp and phone: ${PHONE}. We run Egypt trips from Hurghada, Cairo, Luxor, Aswan, Alexandria and Sharm El Sheikh, plus private transfers on ${transportRoutes.length} routes.</p>` + guideLinks;
+  } else if (path === '/blog') {
+    pageFacts = guideLinks + `<h2>All guides</h2><ul>${[...blogPosts.entries()].map(([slug, b]) => `<li><a href="/blog/${slug}">${escText(b.title)}</a> — ${escText(b.excerpt)}</li>`).join('')}</ul>`;
+  } else if (meta.city) {
+    const cityTrips = [...trips.values()].filter((t) => t.location === meta.city);
+    pageFacts = `<h2>${escText(meta.city)} trips with prices</h2><ul>${cityTrips.map((t) => `<li><a href="/trip/${t.id}">${escText(t.title)}</a> — ${t.price} ${escText(t.currency)} per person, ${escText(t.duration)}.</li>`).join('')}</ul>` + guideLinks;
+  }
+  // Real prerendered text inside #root (React replaces it on mount; no-JS
+  // and non-rendering extractors read the same facts). Home keeps the hero
+  // shell as its single h1, so its prerender block starts at h2.
+  const heading = path === '/' ? '' : `<h1>${escText(meta.h1)}</h1>`;
+  const prerenderBlock = `<section id="kemet-prerender" style="background:#0B1C2C;color:#e2e8f0;padding:2rem 1rem;font-family:Inter,system-ui,sans-serif;line-height:1.6"><main style="max-width:64rem;margin:0 auto">${heading}<p>${escText(meta.description)} Contact: ${PHONE}.</p>${pageFacts}${tripFacts}${guideFacts}<nav aria-label="Key pages">${links}</nav></main></section>`;
+  html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, '');
+  if (html.includes('<!--/hero-shell-->')) {
+    html = html.replace('<!--/hero-shell--></div>', `<!--/hero-shell-->${prerenderBlock}</div>`);
+  } else {
+    html = html.replace('<div id="root"></div>', `<div id="root">${prerenderBlock}</div>`);
+  }
 
   return { html, meta, canonical };
 }
@@ -494,8 +569,8 @@ if (!existsSync(join(DIST, 'index.html'))) {
 }
 const template = readFileSync(join(DIST, 'index.html'), 'utf8');
 const sitemapXml = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
-const sitemapPaths = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)]
-  .map((m) => m[1].trim().replace(SITE, '').split('?')[0].replace(/\/$/, '') || '/');
+const sitemapPaths = [...new Set([...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)]
+  .map((m) => (m[1].trim().replace(SITE, '').split('?')[0].replace(/^\/(ar|de|fr|es|ru)(?=\/|$)/, '').replace(/\/$/, '') || '/')))];
 const derivedPaths = [
   ...Object.keys(STATIC_PAGES),
   ...Object.keys(CITY_NAMES).map((c) => `/city/${c}`),
@@ -538,9 +613,13 @@ for (const [path, lang] of renderJobs) {
   titles.set(titleKey, path);
   if (!html.includes(`<meta name="description" content="${escAttr(meta.description)}"`)) errors.push(`${path}: description meta missing`);
   const hreflangs = [...html.matchAll(/hreflang="([^"]*)"/g)].map((m) => m[1]);
-  if (hreflangs.length !== LANGS.length + 1) errors.push(`${path}: ${hreflangs.length} hreflang links, expected ${LANGS.length + 1}`);
-  if (hreflangs.includes('he')) errors.push(`${path}: Hebrew hreflang present`);
-  for (const l of LANGS) if (!hreflangs.includes(l)) errors.push(`${path}: hreflang ${l} missing`);
+  const expectedAlts = isFolderRoute(path) ? ['en', ...FOLDER_LANGS, 'x-default'] : ['en', 'x-default'];
+  if (JSON.stringify([...hreflangs].sort()) !== JSON.stringify([...expectedAlts].sort())) errors.push(`${path}: hreflang ${JSON.stringify(hreflangs)} != ${JSON.stringify(expectedAlts)}`);
+  if (/hreflang="[^"]*" href="[^"]*\?lang=/.test(html)) errors.push(`${path}: fake ?lang= alternate present`);
+  const h1Count = [...html.matchAll(/<h1[ >]/g)].length;
+  if (h1Count !== 1) errors.push(`${path} (${lang}): ${h1Count} h1 tags, expected 1`);
+  if (!html.includes('id="kemet-prerender"')) errors.push(`${path}: prerender block missing`);
+  if (path === '/transportation' && transportRoutes.length !== 183) errors.push(`transportation: ${transportRoutes.length} routes parsed, expected 183`);
   const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   try { JSON.parse(ld[1]); } catch { errors.push(`${path}: JSON-LD does not parse`); }
   if (!html.includes('href="/intro.webp"')) errors.push(`${path}: intro.webp preload missing`);
@@ -550,4 +629,4 @@ if (errors.length) {
   console.error(`prerender: FAILED verification (${errors.length} error(s)):\n  ${errors.slice(0, 20).join('\n  ')}`);
   process.exit(1);
 }
-console.log(`prerender: ${routes.length} routes + ${renderJobs.length - routes.length} localized folder variants (${sitemapPaths.length} in sitemap, ${trips.size} trips, ${blogPosts.size} blog posts, ${Object.keys(CITY_NAMES).length} cities) -> ${filesWritten} HTML files, unique titles, canonical + ${LANGS.length} hreflang + x-default (no Hebrew), JSON-LD valid`);
+console.log(`prerender: ${routes.length} routes + ${renderJobs.length - routes.length} localized folder variants (${sitemapPaths.length} in sitemap, ${trips.size} trips, ${blogPosts.size} blog posts, ${Object.keys(CITY_NAMES).length} cities) -> ${filesWritten} HTML files, unique titles, canonical + honest hreflang (en+ar/de/fr/es/ru folders, en-only trips/blog), 1 h1/page, JSON-LD valid`);

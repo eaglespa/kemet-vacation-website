@@ -1,4 +1,4 @@
-import { PHONE_DISPLAY, TEL_HREF } from '@/lib/contact';
+import { PHONE_DISPLAY, TEL_HREF, waLink } from '@/lib/contact';
 import { m } from 'framer-motion';
 import { Link, useNavigate } from '@/lib/router';
 import { useApp } from '@/context/AppContext';
@@ -363,6 +363,7 @@ export default function Footer() {
                 { label: 'Privacy Policy', href: '/privacy' },
                 { label: 'Terms of Service', href: '/terms' },
                 { label: 'Cookie Policy', href: '/privacy#cookies' },
+                { label: 'Review your trip', href: waLink('Hello KEMET VACATION, I would like to review my trip.') },
               ].map((link) => (
                 <Link
                   key={link.label}

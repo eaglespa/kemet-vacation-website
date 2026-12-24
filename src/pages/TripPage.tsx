@@ -158,6 +158,21 @@ export default function TripPage() {
                 <p className="text-base sm:text-lg text-white/70 leading-relaxed font-normal">
                   {trip.description}
                 </p>
+                {/* Answer-first summary (audit wave 3): price, duration,
+                    inclusions and cancellation in plain text, matching
+                    the prerendered HTML and FAQ schema. */}
+                <div className="mt-5 p-5 rounded-2xl bg-white/[0.03] border border-gold/25 backdrop-blur-md">
+                  <h2 className="text-sm font-bold uppercase tracking-widest text-gold mb-2">Quick answer</h2>
+                  <p className="text-sm sm:text-base text-white/85 leading-relaxed">
+                    {trip.title} in {trip.location}, Egypt costs {formatPrice(trip.price)} per person,
+                    duration {trip.duration}, group size {trip.groupSize}, availability {trip.availability}.
+                    Included: {trip.included.join('; ')}. Anything not listed as included is not included
+                    unless confirmed in writing before booking. Standard day-trip cancellations at least
+                    24 hours before pickup are eligible for rescheduling or refund unless otherwise stated
+                    for domestic flights, Nile cruises or bespoke charters. Prices are valid until
+                    June 2027 and confirmed in writing on WhatsApp before booking.
+                  </p>
+                </div>
               </div>
 
               {/* GALLERY & MEDIA SECTION */}

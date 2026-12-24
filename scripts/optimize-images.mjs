@@ -150,6 +150,23 @@ async function worker() {
 }
 await Promise.all(Array.from({ length: CONCURRENCY }, worker));
 
+// OG share image: exactly 1200x630 from the existing Red Sea hero photo
+// (was logo.jpg at 1600x592). Generated into dist/ at build time.
+{
+  const ogBuf = await sharp(join(DIST, 'images', 'hero-redsea.jpg'))
+    .rotate()
+    .resize({ width: 1200, height: 630, fit: 'cover', position: 'centre' })
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toBuffer();
+  writeFileSync(join(DIST, 'og-image.jpg'), ogBuf);
+  const meta = await sharp(ogBuf).metadata();
+  if (meta.width !== 1200 || meta.height !== 630) {
+    console.error(`optimize-images: og-image.jpg is ${meta.width}x${meta.height}, expected 1200x630`);
+    process.exit(1);
+  }
+  console.log(`optimize-images: og-image.jpg 1200x630 (${Math.round(ogBuf.length / 1024)} KB)`);
+}
+
 const mb = (n) => `${(n / 1024 / 1024).toFixed(1)} MB`;
 console.log(
   `optimize-images: ${imageFiles.length} source images, ${filesWritten} WebP/icon files written; ` +

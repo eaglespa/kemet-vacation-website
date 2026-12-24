@@ -6,7 +6,7 @@
 // the existing tags in place (no duplicates).
 
 // One default share image for every page (was hard-coded in 9 files).
-export const OG_IMAGE = 'https://kemetvacation.com/logo.jpg';
+export const OG_IMAGE = 'https://kemetvacation.com/og-image.jpg'; // 1200x630, generated at build (optimize-images.mjs)
 
 function upsert(selector: string, create: () => HTMLElement): HTMLElement {
   let el = document.head.querySelector<HTMLElement>(selector);
@@ -47,6 +47,12 @@ export function setAlternate(hreflang: string, href: string) {
     return l;
   });
   el.setAttribute('href', href);
+}
+
+export function removeAlternatesExcept(keep: string[]) {
+  document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => {
+    if (!keep.includes(el.getAttribute('hreflang') || '')) el.remove();
+  });
 }
 
 export function setJsonLd(id: string, data: unknown) {

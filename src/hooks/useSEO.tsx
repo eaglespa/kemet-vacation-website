@@ -1,6 +1,6 @@
 import { PHONE_E164 } from '../lib/contact';
 import { useEffect } from 'react';
-import { setAlternate, setCanonical, setJsonLd, setMeta, setTitle, OG_IMAGE } from '../lib/head';
+import { removeAlternatesExcept, setAlternate, setCanonical, setJsonLd, setMeta, setTitle, OG_IMAGE } from '../lib/head';
 import { useTranslation } from '@/i18n';
 import { supportedLngs } from '../i18n';
 import type { Trip } from '../data/trips';
@@ -38,8 +38,17 @@ export function useSEO(cityName?: string, trip?: Trip) {
     : description;
   const canonicalPath = window.location.pathname.replace(/\/$/, '');
   const canonicalBaseUrl = 'https://kemetvacation.com' + (canonicalPath || '/');
-  // Self-referencing canonical per language; English is the bare URL (x-default).
-  const canonicalUrl = languageCode === 'en' ? canonicalBaseUrl : `${canonicalBaseUrl}?lang=${languageCode}`;
+  // SEO honesty (audit wave 3): only en + ar/de/fr/es/ru have real
+  // localized folders, and only on home/city/static routes. Other UI
+  // languages switch in-page (?lang=) and canonicalize to the English
+  // URL, so they are never declared as hreflang alternates.
+  const FOLDER_LANGS = ['ar', 'de', 'fr', 'es', 'ru'];
+  const barePath = canonicalPath.replace(/^\/(ar|de|fr|es|ru)(?=\/|$)/, '') || '/';
+  const isFolderRoute = ['/', '/transportation', '/about', '/contact', '/faq', '/blog', '/privacy', '/terms'].includes(barePath) || barePath.startsWith('/city/');
+  const enUrl = 'https://kemetvacation.com' + (barePath === '/' ? '/' : barePath);
+  const canonicalUrl = isFolderRoute && FOLDER_LANGS.includes(languageCode)
+    ? `https://kemetvacation.com/${languageCode}${barePath === '/' ? '/' : barePath}`
+    : enUrl;
   const hreflangLngs = supportedLngs.filter((l) => l !== 'he');
   const ogLocales: Record<string, string> = { en: 'en_US', ar: 'ar_EG', de: 'de_DE', fr: 'fr_FR', es: 'es_ES', it: 'it_IT', ru: 'ru_RU', pt: 'pt_PT', nl: 'nl_NL', pl: 'pl_PL', tr: 'tr_TR', zh: 'zh_CN', ja: 'ja_JP', ko: 'ko_KR' };
   const ogLocale = ogLocales[languageCode] || languageCode;
@@ -213,10 +222,12 @@ export function useSEO(cityName?: string, trip?: Trip) {
     setMeta('name', 'twitter:image', ogImage);
     setMeta('name', 'twitter:image:alt', title);
     setCanonical(canonicalUrl);
-    for (const l of hreflangLngs) {
-      setAlternate(l, l === 'en' ? canonicalBaseUrl : `${canonicalBaseUrl}?lang=${l}`);
-    }
-    setAlternate('x-default', canonicalBaseUrl);
+    const alternates: [string, string][] = isFolderRoute
+      ? [['en', enUrl], ...FOLDER_LANGS.map((l): [string, string] => [l, `https://kemetvacation.com/${l}${barePath === '/' ? '/' : barePath}`])]
+      : [['en', enUrl]];
+    removeAlternatesExcept([...alternates.map(([l]) => l), 'x-default']);
+    for (const [l, href] of alternates) setAlternate(l, href);
+    setAlternate('x-default', enUrl);
     jsonLdData.forEach((schemaObj, i) => setJsonLd(`seo-${i}`, schemaObj));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [title, metaDescription, canonicalUrl, canonicalBaseUrl, languageCode, dir, ogLocale, ogImage, jsonLdKey]);
