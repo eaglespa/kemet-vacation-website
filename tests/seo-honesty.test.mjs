@@ -76,3 +76,13 @@ test('review-ask system doc exists with no-incentive rule', () => {
   assert.ok(doc.includes('Never offer money'));
   assert.ok(doc.includes('34883944'));
 });
+
+test('CRO 2026-12-26: EUR schema, honest languages, no absolute safety claim', () => {
+  const all = read('index.html') + read('scripts/prerender.mjs') + read('src/hooks/useSEO.tsx');
+  assert.ok(!all.includes('priceRange":"$$"') && !all.includes("priceRange: '$$'") && !all.includes('"priceRange": "$$"'));
+  assert.ok(all.includes('€€'));
+  const en = read('public/locales/en/translation.json');
+  assert.ok(!en.includes('very safe') && !en.includes('5-Star Experiences'));
+  assert.ok(en.includes('Egypt, planned around you.'));
+  assert.ok(!read('index.html').includes('hello@kemetvacation.com'));
+});

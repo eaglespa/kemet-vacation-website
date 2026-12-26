@@ -2,7 +2,6 @@ import { PHONE_E164 } from '../lib/contact';
 import { useEffect } from 'react';
 import { removeAlternatesExcept, setAlternate, setCanonical, setJsonLd, setMeta, setTitle, OG_IMAGE } from '../lib/head';
 import { useTranslation } from '@/i18n';
-import { supportedLngs } from '../i18n';
 import type { Trip } from '../data/trips';
 import { localizeTrip } from '../data/localizedContent';
 import { useLocalized } from './useLocalized';
@@ -49,7 +48,7 @@ export function useSEO(cityName?: string, trip?: Trip) {
   const canonicalUrl = isFolderRoute && FOLDER_LANGS.includes(languageCode)
     ? `https://kemetvacation.com/${languageCode}${barePath === '/' ? '/' : barePath}`
     : enUrl;
-  const hreflangLngs = supportedLngs.filter((l) => l !== 'he');
+  const hreflangLngs = ['en', ...FOLDER_LANGS]; // proven folder locales only
   const ogLocales: Record<string, string> = { en: 'en_US', ar: 'ar_EG', de: 'de_DE', fr: 'fr_FR', es: 'es_ES', it: 'it_IT', ru: 'ru_RU', pt: 'pt_PT', nl: 'nl_NL', pl: 'pl_PL', tr: 'tr_TR', zh: 'zh_CN', ja: 'ja_JP', ko: 'ko_KR' };
   const ogLocale = ogLocales[languageCode] || languageCode;
   const ogImage = trip
@@ -72,7 +71,9 @@ export function useSEO(cityName?: string, trip?: Trip) {
     "description": description,
     "inLanguage": languageCode,
     "telephone": PHONE_E164,
-    "priceRange": "$$",
+    "priceRange": "€€",
+    "currenciesAccepted": "EUR",
+    "knowsLanguage": ["en", "ar", "de", "fr", "es", "ru"],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "El Kawthar, Front of Sindbad Hotel, 1st Floor",

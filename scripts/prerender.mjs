@@ -21,7 +21,7 @@ const SITE = 'https://kemetvacation.com';
 const DIST = 'dist';
 // UI languages the switcher offers (schema knowsLanguage only — these are
 // NOT all indexed versions; hreflang below declares real folders only).
-const LANGS = ['en', 'ar', 'de', 'fr', 'es', 'it', 'pt', 'ru', 'zh', 'ja', 'ko', 'tr', 'nl', 'pl', 'sv', 'cs', 'uk', 'hu', 'ro', 'sk', 'da', 'no', 'fi', 'sr', 'bg', 'hi', 'id', 'el', 'vi', 'kk', 'lt'];
+const LANGS = ['en', 'ar', 'de', 'fr', 'es', 'ru']; // proven folder locales only (CRO audit 2026-12-26)
 const GUIDE_UPDATED = '2026-12-24'; // wave 3 guide/internal-link update
 const PHONE = '+20 113 131 2402';
 // Clean language folders for top locales on home/city/static routes
@@ -304,11 +304,11 @@ function schemaGraph(path, meta, canonical, lang = 'en') {
       url: `${SITE}/`,
       logo: { '@type': 'ImageObject', url: `${SITE}/logo.png` },
       image: `${SITE}/og-image.jpg`,
-      description: lang === 'en' ? 'Luxury Egypt tour operator for private Cairo Pyramids, Luxor, Aswan Nile cruise, Hurghada Red Sea and desert safari trips.' : meta.description,
+      description: lang === 'en' ? 'Egypt tour operator for Cairo Pyramids, Luxor, Aswan Nile cruise, Hurghada Red Sea and desert safari trips.' : meta.description,
       inLanguage: lang,
       telephone: PHONE,
-      priceRange: '$$',
-      currenciesAccepted: 'USD, EUR, GBP, EGP',
+      priceRange: '€€',
+      currenciesAccepted: 'EUR',
       address: { '@type': 'PostalAddress', streetAddress: 'El Kawthar, Front of Sindbad Hotel, 1st Floor', addressLocality: 'Hurghada', addressRegion: 'Red Sea Governorate', addressCountry: 'EG' },
       geo: { '@type': 'GeoCoordinates', latitude: 27.1919, longitude: 33.8305 },
       hasMap: 'https://www.google.com/maps/search/?api=1&query=27.1919,33.8305',
@@ -317,11 +317,11 @@ function schemaGraph(path, meta, canonical, lang = 'en') {
       sameAs: [
         'https://www.facebook.com/vacationinegypt', 'https://www.instagram.com/vacationinegypt', 'https://www.youtube.com/@vacationinegypt',
       ],
-      contactPoint: { '@type': 'ContactPoint', telephone: PHONE, contactType: 'reservations', areaServed: 'Worldwide', availableLanguage: ['en', 'ar', 'de', 'fr', 'ru', 'es', 'it'] },
+      contactPoint: { '@type': 'ContactPoint', telephone: PHONE, contactType: 'reservations', areaServed: 'Worldwide', availableLanguage: LANGS },
     },
     {
       '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'KEMET VACATION',
-      description: 'Luxury Egypt tours, Cairo Pyramids trips, Nile cruises and Red Sea excursions.',
+      description: 'Egypt tours, Cairo Pyramids trips, Nile cruises and Red Sea excursions.',
       publisher: { '@id': `${SITE}/#organization` }, inLanguage: LANGS,
     },
     {
@@ -350,6 +350,8 @@ function schemaGraph(path, meta, canonical, lang = 'en') {
         { '@type': 'PropertyValue', name: 'Included', value: t.included.join('; ') },
         { '@type': 'PropertyValue', name: 'Not included', value: 'Anything not listed under Included (personal expenses, photos, tips) unless confirmed in writing before booking. Pickup area and any park/island fees not listed under Included are confirmed in writing on WhatsApp before booking.' },
         { '@type': 'PropertyValue', name: 'Cancellation', value: 'Standard day-trip cancellations at least 24 hours before pickup are eligible for rescheduling or refund unless otherwise stated for domestic flights, Nile cruises, or bespoke charters. Specific windows confirmed in writing at booking.' },
+        ...(t.duration ? [{ '@type': 'PropertyValue', name: 'Duration', value: t.duration }] : []),
+        { '@type': 'PropertyValue', name: 'Price basis', value: `${t.price} ${t.currency} per person; final price confirmed in writing on WhatsApp before booking` },
         ...(t.groupSize ? [{ '@type': 'PropertyValue', name: 'Group size', value: t.groupSize }] : []),
         ...(t.availability ? [{ '@type': 'PropertyValue', name: 'Availability', value: t.availability }] : []),
       ] } : {}),

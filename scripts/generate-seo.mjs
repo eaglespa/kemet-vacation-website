@@ -15,8 +15,8 @@ try {
   const FOLDER_LANGS = ['ar', 'de', 'fr', 'es', 'ru'];
   const FOLDER_ROUTES = ['/', '/transportation', '/about', '/contact', '/faq', '/blog', '/privacy', '/terms'];
   const isFolderRoute = (path) => FOLDER_ROUTES.includes(path) || path.startsWith('/city/');
-  const WAVE3_DATE = '2026-12-24';
-  const CHANGED = new Set(['/', '/transportation', '/faq', '/about', '/contact', '/blog']);
+  const WAVE3_DATE = '2026-12-26'; // CRO text/schema update date
+  const CHANGED = new Set(['/', '/faq']); // hero + FAQ copy changed 2026-12-26; trip schema changed too
   const file = 'public/sitemap.xml';
   const xml = readFileSync(file, 'utf8');
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -66,7 +66,7 @@ try {
     || seedPaths.includes(p) || guideSlugs.has(p));
 
   const lastmodFor = (path) => (CHANGED.has(path) || path.startsWith('/trip/')
-    || guideSlugs.has(path) || !prevLastmod.has(path))
+    || !prevLastmod.has(path))
     ? WAVE3_DATE
     : prevLastmod.get(path);
 

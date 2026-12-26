@@ -37,7 +37,7 @@ test('instant intro/hero shells ship in index.html', () => {
   const html = read('index.html');
   assert.match(html, /kemet-intro-shell/);
   assert.match(html, /kemet-hero-shell/);
-  assert.match(html, /Luxury Private Tours of Egypt/);
+  assert.match(html, /Egypt, planned around you\./);
 });
 
 test('trips data split: core is card-level, detail is separate', () => {
