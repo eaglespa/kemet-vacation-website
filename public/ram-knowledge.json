@@ -1,6 +1,6 @@
 {
   "name": "RAM",
-  "generatedAt": "2026-12-25T18:44:57.240Z",
+  "generatedAt": "2026-12-26T05:58:38.163Z",
   "refresh": "twice daily (GitHub Action cron + build-time regeneration + 12h runtime cache)",
   "whatsapp": "+201131312402",
   "priceValidUntil": "2027-06-30",
